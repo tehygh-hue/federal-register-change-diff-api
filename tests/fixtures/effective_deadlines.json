@@ -1,0 +1,1521 @@
+{
+ "description": "Documents with an effective date from 12/23/2026 to 01/22/2027 and of type Rule or Proposed Rule",
+ "count": 25,
+ "total_pages": 1,
+ "results": [
+  {
+   "document_number": "2025-00830",
+   "title": "Color Additive Petition From Center for Science in the Public Interest, et al.; Request To Revoke Color Additive Listing for Use of FD&C Red No. 3 in Food and Ingested Drugs",
+   "type": "Rule",
+   "subtype": null,
+   "publication_date": "2025-01-16",
+   "effective_on": "2027-01-15",
+   "comments_close_on": null,
+   "abstract": "The Food and Drug Administration (FDA or we) is granting a color additive petition submitted by Center for Science in the Public Interest, et al., by repealing the color additive regulations that permit the use of FD&C Red No. 3 in foods (including dietary supplements) and in ingested drugs. The petitioners provided data demonstrating that this additive induces cancer in male rats. Therefore, FDA is revoking the authorized uses in food and ingested drugs of FD&C Red No. 3 in the color additive regulations.",
+   "action": "Final amendment; order.",
+   "dates": "This order is effective January 15, 2027, except for amendatory instruction 4, which is effective January 18, 2028. If any provisions are delayed or stayed by the filing of proper objections, FDA will publish such notification in the Federal Register. Submit either electronic or written objections and requests for a hearing on the order by February 18, 2025. See section X for further information on the filing of objections.",
+   "agencies": [
+    {
+     "raw_name": "DEPARTMENT OF HEALTH AND HUMAN SERVICES",
+     "name": "Health and Human Services Department",
+     "id": 221,
+     "url": "https://www.federalregister.gov/agencies/health-and-human-services-department",
+     "json_url": "https://www.federalregister.gov/api/v1/agencies/221",
+     "parent_id": null,
+     "slug": "health-and-human-services-department"
+    },
+    {
+     "raw_name": "Food and Drug Administration",
+     "name": "Food and Drug Administration",
+     "id": 199,
+     "url": "https://www.federalregister.gov/agencies/food-and-drug-administration",
+     "json_url": "https://www.federalregister.gov/api/v1/agencies/199",
+     "parent_id": 221,
+     "slug": "food-and-drug-administration"
+    }
+   ],
+   "docket_ids": [
+    "Docket No. FDA-2023-N-0437"
+   ],
+   "regulation_id_numbers": [],
+   "cfr_references": [
+    {
+     "chapter": null,
+     "citation_url": null,
+     "part": "74",
+     "title": 21
+    }
+   ],
+   "significant": null,
+   "html_url": "https://www.federalregister.gov/documents/2025/01/16/2025-00830/color-additive-petition-from-center-for-science-in-the-public-interest-et-al-request-to-revoke-color",
+   "pdf_url": "https://www.govinfo.gov/content/pkg/FR-2025-01-16/pdf/2025-00830.pdf",
+   "raw_text_url": "https://www.federalregister.gov/documents/full_text/text/2025/01/16/2025-00830.txt",
+   "citation": "90 FR 4628",
+   "topics": [
+    "Color additives",
+    "Cosmetics",
+    "Drugs"
+   ],
+   "correction_of": null,
+   "president": {
+    "identifier": "joe-biden",
+    "name": "Joseph R. Biden Jr."
+   },
+   "executive_order_number": null
+  },
+  {
+   "document_number": "2025-23796",
+   "title": "Fisheries of the Northeastern United States; 2026 Atlantic Herring Fishery Specifications",
+   "type": "Rule",
+   "subtype": null,
+   "publication_date": "2025-12-23",
+   "effective_on": "2026-12-31",
+   "comments_close_on": null,
+   "abstract": "NMFS is finalizing the 2026 Atlantic herring specifications and river herring and shad catch caps for the Atlantic herring fishery. This action is necessary to implement previously projected 2026 Atlantic herring specifications, including the river herring and shad catch caps. This action is intended to achieve the objectives of the Atlantic Herring Fishery Management Plan, including preventing overfishing, helping rebuild an overfished stock, and achieving optimum yield on a continuing basis.",
+   "action": "Temporary rule; inseason.",
+   "dates": "The 2026 specifications for the Atlantic herring fishery are effective from January 1 through December 31, 2026.",
+   "agencies": [
+    {
+     "raw_name": "DEPARTMENT OF COMMERCE",
+     "name": "Commerce Department",
+     "id": 54,
+     "url": "https://www.federalregister.gov/agencies/commerce-department",
+     "json_url": "https://www.federalregister.gov/api/v1/agencies/54",
+     "parent_id": null,
+     "slug": "commerce-department"
+    },
+    {
+     "raw_name": "National Oceanic and Atmospheric Administration",
+     "name": "National Oceanic and Atmospheric Administration",
+     "id": 361,
+     "url": "https://www.federalregister.gov/agencies/national-oceanic-and-atmospheric-administration",
+     "json_url": "https://www.federalregister.gov/api/v1/agencies/361",
+     "parent_id": 54,
+     "slug": "national-oceanic-and-atmospheric-administration"
+    }
+   ],
+   "docket_ids": [
+    "Docket No. 251208-0181",
+    "RTID 0648-XF413"
+   ],
+   "regulation_id_numbers": [],
+   "cfr_references": [
+    {
+     "chapter": null,
+     "citation_url": null,
+     "part": "648",
+     "title": 50
+    }
+   ],
+   "significant": null,
+   "html_url": "https://www.federalregister.gov/documents/2025/12/23/2025-23796/fisheries-of-the-northeastern-united-states-2026-atlantic-herring-fishery-specifications",
+   "pdf_url": "https://www.govinfo.gov/content/pkg/FR-2025-12-23/pdf/2025-23796.pdf",
+   "raw_text_url": "https://www.federalregister.gov/documents/full_text/text/2025/12/23/2025-23796.txt",
+   "citation": "90 FR 60021",
+   "topics": [],
+   "correction_of": null,
+   "president": {
+    "identifier": "donald-trump",
+    "name": "Donald Trump"
+   },
+   "executive_order_number": null
+  },
+  {
+   "document_number": "2026-01648",
+   "title": "Horse Protection Amendments; Further Postponement of Regulations",
+   "type": "Rule",
+   "subtype": null,
+   "publication_date": "2026-01-28",
+   "effective_on": "2026-12-31",
+   "comments_close_on": null,
+   "abstract": "On May 8, 2024, we published a final rule amending the horse protection regulations. The provisions of the final rule, initially scheduled to go into effect on February 1, 2025, were delayed until April 2, 2025. On March 21, 2025, we published a further delay of the effective date to February 1, 2026, and a request for comment on whether the length of the postponement should be extended. In this document, based on intervening developments since the issuance of the March 21, 2025 delay of effective date, we are further delaying the effective date of the provisions effective February 1, 2026, to December 31, 2026.",
+   "action": "Final rule; further delay of effective date.",
+   "dates": "As of January 28, 2026, the amendments to 9 CFR 11.1 through 11.18 effective February 1, 2025, (89 FR 39194), delayed until April 2, 2025, (90 FR 8253), and further delayed until February 1, 2026 (90 FR 13273), are further delayed until December 31, 2026.",
+   "agencies": [
+    {
+     "raw_name": "DEPARTMENT OF AGRICULTURE",
+     "name": "Agriculture Department",
+     "id": 12,
+     "url": "https://www.federalregister.gov/agencies/agriculture-department",
+     "json_url": "https://www.federalregister.gov/api/v1/agencies/12",
+     "parent_id": null,
+     "slug": "agriculture-department"
+    },
+    {
+     "raw_name": "Animal and Plant Health Inspection Service",
+     "name": "Animal and Plant Health Inspection Service",
+     "id": 22,
+     "url": "https://www.federalregister.gov/agencies/animal-and-plant-health-inspection-service",
+     "json_url": "https://www.federalregister.gov/api/v1/agencies/22",
+     "parent_id": 12,
+     "slug": "animal-and-plant-health-inspection-service"
+    }
+   ],
+   "docket_ids": [
+    "Docket No. APHIS-2022-0004"
+   ],
+   "regulation_id_numbers": [
+    "0579-AE70"
+   ],
+   "cfr_references": [
+    {
+     "chapter": null,
+     "citation_url": null,
+     "part": "11",
+     "title": 9
+    }
+   ],
+   "significant": true,
+   "html_url": "https://www.federalregister.gov/documents/2026/01/28/2026-01648/horse-protection-amendments-further-postponement-of-regulations",
+   "pdf_url": "https://www.govinfo.gov/content/pkg/FR-2026-01-28/pdf/2026-01648.pdf",
+   "raw_text_url": "https://www.federalregister.gov/documents/full_text/text/2026/01/28/2026-01648.txt",
+   "citation": "91 FR 3633",
+   "topics": [],
+   "correction_of": null,
+   "president": {
+    "identifier": "donald-trump",
+    "name": "Donald Trump"
+   },
+   "executive_order_number": null
+  },
+  {
+   "document_number": "2026-05873",
+   "title": "Snapper-Grouper Fishery of the South Atlantic; 2026 Recreational Season Announcement and Closure Date for Golden Tilefish in the South Atlantic",
+   "type": "Rule",
+   "subtype": null,
+   "publication_date": "2026-03-26",
+   "effective_on": "2026-12-31",
+   "comments_close_on": null,
+   "abstract": "NMFS announces the closure date of the 2026 recreational fishing season for golden tilefish in the exclusive economic zone (EEZ) of the South Atlantic. The 2026 recreational fishing season for golden tilefish in the South Atlantic EEZ is closed starting on March 27, 2026. This closure is necessary to prevent recreational landings of golden tilefish in the South Atlantic EEZ from exceeding the recreational annual catch limit (ACL) and to protect the golden tilefish resource from overfishing.",
+   "action": "Temporary rule; closure.",
+   "dates": "This closure is effective from March 27 through December 31, 2026.",
+   "agencies": [
+    {
+     "raw_name": "DEPARTMENT OF COMMERCE",
+     "name": "Commerce Department",
+     "id": 54,
+     "url": "https://www.federalregister.gov/agencies/commerce-department",
+     "json_url": "https://www.federalregister.gov/api/v1/agencies/54",
+     "parent_id": null,
+     "slug": "commerce-department"
+    },
+    {
+     "raw_name": "National Oceanic and Atmospheric Administration",
+     "name": "National Oceanic and Atmospheric Administration",
+     "id": 361,
+     "url": "https://www.federalregister.gov/agencies/national-oceanic-and-atmospheric-administration",
+     "json_url": "https://www.federalregister.gov/api/v1/agencies/361",
+     "parent_id": 54,
+     "slug": "national-oceanic-and-atmospheric-administration"
+    }
+   ],
+   "docket_ids": [
+    "Docket No. 231101-0256"
+   ],
+   "regulation_id_numbers": [],
+   "cfr_references": [
+    {
+     "chapter": null,
+     "citation_url": null,
+     "part": "622",
+     "title": 50
+    }
+   ],
+   "significant": null,
+   "html_url": "https://www.federalregister.gov/documents/2026/03/26/2026-05873/snapper-grouper-fishery-of-the-south-atlantic-2026-recreational-season-announcement-and-closure-date",
+   "pdf_url": "https://www.govinfo.gov/content/pkg/FR-2026-03-26/pdf/2026-05873.pdf",
+   "raw_text_url": "https://www.federalregister.gov/documents/full_text/text/2026/03/26/2026-05873.txt",
+   "citation": "91 FR 14651",
+   "topics": [],
+   "correction_of": null,
+   "president": {
+    "identifier": "donald-trump",
+    "name": "Donald Trump"
+   },
+   "executive_order_number": null
+  },
+  {
+   "document_number": "2026-08044",
+   "title": "Pipeline Safety: Standards Update-ASTM A333/A333M",
+   "type": "Rule",
+   "subtype": null,
+   "publication_date": "2026-04-24",
+   "effective_on": "2027-01-01",
+   "comments_close_on": "2026-06-23",
+   "abstract": "This DFR amends PHMSA's regulations to incorporate by reference an updated edition of industry standard ASTM A333/A333M, Standard Specification for Seamless and Welded Steel Pipe for Low- Temperature Service and Other Applications with Required Notch Toughness. This updated standard will maintain or improve public safety, prevent regulatory confusion, reduce compliance burdens on stakeholders, and satisfy a mandate in the National Technology Transfer and Advancement Act (NTTAA) of 1995.",
+   "action": "Direct final rule (DFR); request for comments.",
+   "dates": "The DFR is effective January 1, 2027, unless adverse comments are received by June 23, 2026. If adverse comments are received, notification will be published in the Federal Register before the effective date withdrawing the rule and publishing a notice of proposed rulemaking to provide an additional opportunity for public comment. Compliance after June 23, 2026 is authorized. The incorporation by reference of certain material listed in this rule is approved by the Director of the Federal Register as of January 1, 2027.",
+   "agencies": [
+    {
+     "raw_name": "DEPARTMENT OF TRANSPORTATION",
+     "name": "Transportation Department",
+     "id": 492,
+     "url": "https://www.federalregister.gov/agencies/transportation-department",
+     "json_url": "https://www.federalregister.gov/api/v1/agencies/492",
+     "parent_id": null,
+     "slug": "transportation-department"
+    },
+    {
+     "raw_name": "Pipeline and Hazardous Materials Safety Administration",
+     "name": "Pipeline and Hazardous Materials Safety Administration",
+     "id": 408,
+     "url": "https://www.federalregister.gov/agencies/pipeline-and-hazardous-materials-safety-administration",
+     "json_url": "https://www.federalregister.gov/api/v1/agencies/408",
+     "parent_id": 492,
+     "slug": "pipeline-and-hazardous-materials-safety-administration"
+    }
+   ],
+   "docket_ids": [
+    "Docket No. PHMSA-2026-1525",
+    "Amdt. Nos. 192-161 and 195-120"
+   ],
+   "regulation_id_numbers": [
+    "2137-AG29"
+   ],
+   "cfr_references": [
+    {
+     "chapter": null,
+     "citation_url": null,
+     "part": "192",
+     "title": 49
+    },
+    {
+     "chapter": null,
+     "citation_url": null,
+     "part": "195",
+     "title": 49
+    }
+   ],
+   "significant": null,
+   "html_url": "https://www.federalregister.gov/documents/2026/04/24/2026-08044/pipeline-safety-standards-update-astm-a333a333m",
+   "pdf_url": "https://www.govinfo.gov/content/pkg/FR-2026-04-24/pdf/2026-08044.pdf",
+   "raw_text_url": "https://www.federalregister.gov/documents/full_text/text/2026/04/24/2026-08044.txt",
+   "citation": "91 FR 22029",
+   "topics": [
+    "Carbon dioxide",
+    "Incorporation by reference",
+    "Natural gas",
+    "Petroleum",
+    "Pipeline safety"
+   ],
+   "correction_of": null,
+   "president": {
+    "identifier": "donald-trump",
+    "name": "Donald Trump"
+   },
+   "executive_order_number": null
+  },
+  {
+   "document_number": "2026-08045",
+   "title": "Pipeline Safety: Standards Update-ASTM F2620",
+   "type": "Rule",
+   "subtype": null,
+   "publication_date": "2026-04-24",
+   "effective_on": "2027-01-01",
+   "comments_close_on": "2026-06-23",
+   "abstract": "This DFR amends PHMSA's regulations to incorporate by reference an updated edition of industry standard ASTM F2620, Standard Practice for Heat Fusion Joining of Polyethylene Pipe and Fittings. This updated standard will maintain or improve public safety, prevent regulatory confusion, reduce compliance burdens on stakeholders, and satisfy a mandate in the National Technology Transfer and Advancement Act (NTTAA) of 1995.",
+   "action": "Direct final rule (DFR); request for comments.",
+   "dates": "The DFR is effective January 1, 2027, unless adverse comments are received by June 23, 2026. If adverse comments are received, notification will be published in the Federal Register before the effective date withdrawing the rule and publishing a notice of proposed rulemaking to provide an additional opportunity for public comment. Compliance after June 23, 2026 is authorized. The incorporation by reference of certain material listed in this rule is approved by the Director of the Federal Register as of January 1, 2027.",
+   "agencies": [
+    {
+     "raw_name": "DEPARTMENT OF TRANSPORTATION",
+     "name": "Transportation Department",
+     "id": 492,
+     "url": "https://www.federalregister.gov/agencies/transportation-department",
+     "json_url": "https://www.federalregister.gov/api/v1/agencies/492",
+     "parent_id": null,
+     "slug": "transportation-department"
+    },
+    {
+     "raw_name": "Pipeline and Hazardous Materials Safety Administration",
+     "name": "Pipeline and Hazardous Materials Safety Administration",
+     "id": 408,
+     "url": "https://www.federalregister.gov/agencies/pipeline-and-hazardous-materials-safety-administration",
+     "json_url": "https://www.federalregister.gov/api/v1/agencies/408",
+     "parent_id": 492,
+     "slug": "pipeline-and-hazardous-materials-safety-administration"
+    }
+   ],
+   "docket_ids": [
+    "Docket No. PHMSA-2026-1527",
+    "Amdt. No. 192-163"
+   ],
+   "regulation_id_numbers": [
+    "2137-AG31"
+   ],
+   "cfr_references": [
+    {
+     "chapter": null,
+     "citation_url": null,
+     "part": "192",
+     "title": 49
+    }
+   ],
+   "significant": null,
+   "html_url": "https://www.federalregister.gov/documents/2026/04/24/2026-08045/pipeline-safety-standards-update-astm-f2620",
+   "pdf_url": "https://www.govinfo.gov/content/pkg/FR-2026-04-24/pdf/2026-08045.pdf",
+   "raw_text_url": "https://www.federalregister.gov/documents/full_text/text/2026/04/24/2026-08045.txt",
+   "citation": "91 FR 22004",
+   "topics": [
+    "Incorporation by reference",
+    "Natural gas",
+    "Pipeline safety"
+   ],
+   "correction_of": null,
+   "president": {
+    "identifier": "donald-trump",
+    "name": "Donald Trump"
+   },
+   "executive_order_number": null
+  },
+  {
+   "document_number": "2026-08046",
+   "title": "Pipeline Safety: Standards Update-ASTM D2513",
+   "type": "Rule",
+   "subtype": null,
+   "publication_date": "2026-04-24",
+   "effective_on": "2027-01-01",
+   "comments_close_on": "2026-06-23",
+   "abstract": "This DFR amends PHMSA's regulations to incorporate by reference an updated edition of industry standard ASTM D2513, Standard Specification for Polyethylene (PE) Gas Pressure Pipe, Tubing, and Fittings. This updated standard will maintain or improve public safety, prevent regulatory confusion, reduce compliance burdens on stakeholders, and satisfy a mandate in the National Technology Transfer and Advancement Act (NTTAA) of 1995.",
+   "action": "Direct final rule (DFR); request for comments.",
+   "dates": "The DFR is effective January 1, 2027, unless adverse comments are received by June 23, 2026. If adverse comments are received, notification will be published in the Federal Register before the effective date withdrawing the rule and publishing a notice of proposed rulemaking to provide an additional opportunity for public comment. Compliance after June 23, 2026 is authorized. The incorporation by reference of certain material listed in this rule is approved by the Director of the Federal Register as of January 1, 2027.",
+   "agencies": [
+    {
+     "raw_name": "DEPARTMENT OF TRANSPORTATION",
+     "name": "Transportation Department",
+     "id": 492,
+     "url": "https://www.federalregister.gov/agencies/transportation-department",
+     "json_url": "https://www.federalregister.gov/api/v1/agencies/492",
+     "parent_id": null,
+     "slug": "transportation-department"
+    },
+    {
+     "raw_name": "Pipeline and Hazardous Materials Safety Administration",
+     "name": "Pipeline and Hazardous Materials Safety Administration",
+     "id": 408,
+     "url": "https://www.federalregister.gov/agencies/pipeline-and-hazardous-materials-safety-administration",
+     "json_url": "https://www.federalregister.gov/api/v1/agencies/408",
+     "parent_id": 492,
+     "slug": "pipeline-and-hazardous-materials-safety-administration"
+    }
+   ],
+   "docket_ids": [
+    "Docket No. PHMSA-2026-1528",
+    "Amdt. No. 192-164"
+   ],
+   "regulation_id_numbers": [
+    "2137-AG32"
+   ],
+   "cfr_references": [
+    {
+     "chapter": null,
+     "citation_url": null,
+     "part": "192",
+     "title": 49
+    }
+   ],
+   "significant": null,
+   "html_url": "https://www.federalregister.gov/documents/2026/04/24/2026-08046/pipeline-safety-standards-update-astm-d2513",
+   "pdf_url": "https://www.govinfo.gov/content/pkg/FR-2026-04-24/pdf/2026-08046.pdf",
+   "raw_text_url": "https://www.federalregister.gov/documents/full_text/text/2026/04/24/2026-08046.txt",
+   "citation": "91 FR 22021",
+   "topics": [
+    "Incorporation by reference",
+    "Natural gas",
+    "Pipeline safety"
+   ],
+   "correction_of": null,
+   "president": {
+    "identifier": "donald-trump",
+    "name": "Donald Trump"
+   },
+   "executive_order_number": null
+  },
+  {
+   "document_number": "2026-08047",
+   "title": "Pipeline Safety: Standards Update-ASTM F2767",
+   "type": "Rule",
+   "subtype": null,
+   "publication_date": "2026-04-24",
+   "effective_on": "2027-01-01",
+   "comments_close_on": "2026-06-23",
+   "abstract": "This DFR amends PHMSA's regulations to incorporate by reference an updated edition of industry standard ASTM F2767, Standard Specification for Electrofusion Type Polyamide-12 Fittings for Outside Diameter Controlled Polyamide-12 Pipe and Tubing for Gas Distribution. This updated standard will maintain or improve public safety, prevent regulatory confusion, reduce compliance burdens on stakeholders, and satisfy a mandate in the National Technology Transfer and Advancement Act (NTTAA) of 1995.",
+   "action": "Direct final rule (DFR); request for comments.",
+   "dates": "The DFR is effective January 1, 2027, unless adverse comments are received by June 23, 2026. If adverse comments are received, notification will be published in the Federal Register before the effective date withdrawing the rule and publishing a notice of proposed rulemaking to provide an additional opportunity for public comment. Compliance after June 23, 2026 is authorized. The incorporation by reference of certain material listed in this rule is approved by the Director of the Federal Register as of January 1, 2027.",
+   "agencies": [
+    {
+     "raw_name": "DEPARTMENT OF TRANSPORTATION",
+     "name": "Transportation Department",
+     "id": 492,
+     "url": "https://www.federalregister.gov/agencies/transportation-department",
+     "json_url": "https://www.federalregister.gov/api/v1/agencies/492",
+     "parent_id": null,
+     "slug": "transportation-department"
+    },
+    {
+     "raw_name": "Pipeline and Hazardous Materials Safety Administration",
+     "name": "Pipeline and Hazardous Materials Safety Administration",
+     "id": 408,
+     "url": "https://www.federalregister.gov/agencies/pipeline-and-hazardous-materials-safety-administration",
+     "json_url": "https://www.federalregister.gov/api/v1/agencies/408",
+     "parent_id": 492,
+     "slug": "pipeline-and-hazardous-materials-safety-administration"
+    }
+   ],
+   "docket_ids": [
+    "Docket No. PHMSA-2026-1529",
+    "Amdt. No. 192-165"
+   ],
+   "regulation_id_numbers": [
+    "2137-AG33"
+   ],
+   "cfr_references": [
+    {
+     "chapter": null,
+     "citation_url": null,
+     "part": "192",
+     "title": 49
+    }
+   ],
+   "significant": null,
+   "html_url": "https://www.federalregister.gov/documents/2026/04/24/2026-08047/pipeline-safety-standards-update-astm-f2767",
+   "pdf_url": "https://www.govinfo.gov/content/pkg/FR-2026-04-24/pdf/2026-08047.pdf",
+   "raw_text_url": "https://www.federalregister.gov/documents/full_text/text/2026/04/24/2026-08047.txt",
+   "citation": "91 FR 22001",
+   "topics": [
+    "Incorporation by reference",
+    "Natural gas",
+    "Pipeline safety"
+   ],
+   "correction_of": null,
+   "president": {
+    "identifier": "donald-trump",
+    "name": "Donald Trump"
+   },
+   "executive_order_number": null
+  },
+  {
+   "document_number": "2026-08048",
+   "title": "Pipeline Safety: Standards Update-ASTM F1973",
+   "type": "Rule",
+   "subtype": null,
+   "publication_date": "2026-04-24",
+   "effective_on": "2027-01-01",
+   "comments_close_on": "2026-06-23",
+   "abstract": "This DFR amends PHMSA's regulations to incorporate by reference an updated edition of industry standard ASTM F1973, Standard Specification for Factory Assembled Anodeless Risers and Transition Fittings in Polyethylene (PE) and Polyamide (PA11) and Polyamide 12 (PA12) Fuel Gas Distribution Systems. This updated standard will maintain or improve public safety, prevent regulatory confusion, reduce compliance burdens on stakeholders, and satisfy a mandate in the National Technology Transfer and Advancement Act (NTTAA) of 1995.",
+   "action": "Direct final rule (DFR); request for comments.",
+   "dates": "The DFR is effective January 1, 2027, unless adverse comments are received by June 23, 2026. If adverse comments are received, notification will be published in the Federal Register before the effective date withdrawing the rule and publishing a notice of proposed rulemaking to provide an additional opportunity for public comment. Compliance after June 23, 2026 is authorized. The incorporation by reference of certain material listed in this rule is approved by the Director of the Federal Register as of January 1, 2027.",
+   "agencies": [
+    {
+     "raw_name": "DEPARTMENT OF TRANSPORTATION",
+     "name": "Transportation Department",
+     "id": 492,
+     "url": "https://www.federalregister.gov/agencies/transportation-department",
+     "json_url": "https://www.federalregister.gov/api/v1/agencies/492",
+     "parent_id": null,
+     "slug": "transportation-department"
+    },
+    {
+     "raw_name": "Pipeline and Hazardous Materials Safety Administration",
+     "name": "Pipeline and Hazardous Materials Safety Administration",
+     "id": 408,
+     "url": "https://www.federalregister.gov/agencies/pipeline-and-hazardous-materials-safety-administration",
+     "json_url": "https://www.federalregister.gov/api/v1/agencies/408",
+     "parent_id": 492,
+     "slug": "pipeline-and-hazardous-materials-safety-administration"
+    }
+   ],
+   "docket_ids": [
+    "Docket No. PHMSA-2026-1530",
+    "Amdt. No. 192-166"
+   ],
+   "regulation_id_numbers": [
+    "2137-AG34"
+   ],
+   "cfr_references": [
+    {
+     "chapter": null,
+     "citation_url": null,
+     "part": "192",
+     "title": 49
+    }
+   ],
+   "significant": null,
+   "html_url": "https://www.federalregister.gov/documents/2026/04/24/2026-08048/pipeline-safety-standards-update-astm-f1973",
+   "pdf_url": "https://www.govinfo.gov/content/pkg/FR-2026-04-24/pdf/2026-08048.pdf",
+   "raw_text_url": "https://www.federalregister.gov/documents/full_text/text/2026/04/24/2026-08048.txt",
+   "citation": "91 FR 22018",
+   "topics": [
+    "Incorporation by reference",
+    "Natural gas",
+    "Pipeline safety"
+   ],
+   "correction_of": null,
+   "president": {
+    "identifier": "donald-trump",
+    "name": "Donald Trump"
+   },
+   "executive_order_number": null
+  },
+  {
+   "document_number": "2026-08049",
+   "title": "Pipeline Safety: Standards Update-ASTM F1055",
+   "type": "Rule",
+   "subtype": null,
+   "publication_date": "2026-04-24",
+   "effective_on": "2027-01-01",
+   "comments_close_on": "2026-06-23",
+   "abstract": "This DFR amends PHMSA's regulations to incorporate by reference an updated edition of industry standard ASTM F1055, Standard Specification for Electrofusion Type Polyethylene Fittings for Outside Diameter Controlled Polyethylene and Crosslinked Polyethylene (PEX) Pipe and Tubing. This updated standard will maintain or improve public safety, prevent regulatory confusion, reduce compliance burdens on stakeholders, and satisfy a mandate in the National Technology Transfer and Advancement Act (NTTAA) of 1995.",
+   "action": "Direct final rule (DFR); request for comments.",
+   "dates": "The DFR is effective January 1, 2027, unless adverse comments are received by June 23, 2026. If adverse comments are received, notification will be published in the Federal Register before the effective date withdrawing the rule and publishing a notice of proposed rulemaking to provide an additional opportunity for public comment. Compliance after June 23, 2026 is authorized. The incorporation by reference of certain material listed in this rule is approved by the Director of the Federal Register as of January 1, 2027.",
+   "agencies": [
+    {
+     "raw_name": "DEPARTMENT OF TRANSPORTATION",
+     "name": "Transportation Department",
+     "id": 492,
+     "url": "https://www.federalregister.gov/agencies/transportation-department",
+     "json_url": "https://www.federalregister.gov/api/v1/agencies/492",
+     "parent_id": null,
+     "slug": "transportation-department"
+    },
+    {
+     "raw_name": "Pipeline and Hazardous Materials Safety Administration",
+     "name": "Pipeline and Hazardous Materials Safety Administration",
+     "id": 408,
+     "url": "https://www.federalregister.gov/agencies/pipeline-and-hazardous-materials-safety-administration",
+     "json_url": "https://www.federalregister.gov/api/v1/agencies/408",
+     "parent_id": 492,
+     "slug": "pipeline-and-hazardous-materials-safety-administration"
+    }
+   ],
+   "docket_ids": [
+    "Docket No. PHMSA-2026-1531",
+    "Amdt. No. 192-167"
+   ],
+   "regulation_id_numbers": [
+    "2137-AG35"
+   ],
+   "cfr_references": [
+    {
+     "chapter": null,
+     "citation_url": null,
+     "part": "192",
+     "title": 49
+    }
+   ],
+   "significant": null,
+   "html_url": "https://www.federalregister.gov/documents/2026/04/24/2026-08049/pipeline-safety-standards-update-astm-f1055",
+   "pdf_url": "https://www.govinfo.gov/content/pkg/FR-2026-04-24/pdf/2026-08049.pdf",
+   "raw_text_url": "https://www.federalregister.gov/documents/full_text/text/2026/04/24/2026-08049.txt",
+   "citation": "91 FR 21997",
+   "topics": [
+    "Incorporation by reference",
+    "Natural gas",
+    "Pipeline safety"
+   ],
+   "correction_of": null,
+   "president": {
+    "identifier": "donald-trump",
+    "name": "Donald Trump"
+   },
+   "executive_order_number": null
+  },
+  {
+   "document_number": "2026-08050",
+   "title": "Pipeline Safety: Standards Update-MSS SP-75",
+   "type": "Rule",
+   "subtype": null,
+   "publication_date": "2026-04-24",
+   "effective_on": "2027-01-01",
+   "comments_close_on": "2026-06-23",
+   "abstract": "This DFR amends PHMSA's regulations to incorporate by reference an updated edition of industry standard MSS SP-75, High- Strength, Wrought, Butt-Welding Fittings. This updated standard will maintain or improve public safety, prevent regulatory confusion, reduce compliance burdens on stakeholders, and satisfy a mandate in the National Technology Transfer and Advancement Act (NTTAA) of 1995.",
+   "action": "Direct final rule (DFR); request for comments.",
+   "dates": "The DFR is effective January 1, 2027, unless adverse comments are received by June 23, 2026. If adverse comments are received, notification will be published in the Federal Register before the effective date withdrawing the rule and publishing a notice of proposed rulemaking to provide an additional opportunity for public comment. Compliance after June 23, 2026 is authorized. The incorporation by reference of certain material listed in this rule is approved by the Director of the Federal Register as of January 1, 2027.",
+   "agencies": [
+    {
+     "raw_name": "DEPARTMENT OF TRANSPORTATION",
+     "name": "Transportation Department",
+     "id": 492,
+     "url": "https://www.federalregister.gov/agencies/transportation-department",
+     "json_url": "https://www.federalregister.gov/api/v1/agencies/492",
+     "parent_id": null,
+     "slug": "transportation-department"
+    },
+    {
+     "raw_name": "Pipeline and Hazardous Materials Safety Administration",
+     "name": "Pipeline and Hazardous Materials Safety Administration",
+     "id": 408,
+     "url": "https://www.federalregister.gov/agencies/pipeline-and-hazardous-materials-safety-administration",
+     "json_url": "https://www.federalregister.gov/api/v1/agencies/408",
+     "parent_id": 492,
+     "slug": "pipeline-and-hazardous-materials-safety-administration"
+    }
+   ],
+   "docket_ids": [
+    "Docket No. PHMSA-2026-1532",
+    "Amdt. No. 195-121"
+   ],
+   "regulation_id_numbers": [
+    "2137-AG36"
+   ],
+   "cfr_references": [
+    {
+     "chapter": null,
+     "citation_url": null,
+     "part": "195",
+     "title": 49
+    }
+   ],
+   "significant": null,
+   "html_url": "https://www.federalregister.gov/documents/2026/04/24/2026-08050/pipeline-safety-standards-update-mss-sp-75",
+   "pdf_url": "https://www.govinfo.gov/content/pkg/FR-2026-04-24/pdf/2026-08050.pdf",
+   "raw_text_url": "https://www.federalregister.gov/documents/full_text/text/2026/04/24/2026-08050.txt",
+   "citation": "91 FR 22043",
+   "topics": [
+    "Carbon dioxide",
+    "Incorporation by reference",
+    "Petroleum",
+    "Pipeline safety"
+   ],
+   "correction_of": null,
+   "president": {
+    "identifier": "donald-trump",
+    "name": "Donald Trump"
+   },
+   "executive_order_number": null
+  },
+  {
+   "document_number": "2026-08051",
+   "title": "Pipeline Safety: Standards Update-NACE SP0502",
+   "type": "Rule",
+   "subtype": null,
+   "publication_date": "2026-04-24",
+   "effective_on": "2027-01-01",
+   "comments_close_on": "2026-06-23",
+   "abstract": "This DFR amends PHMSA's regulations to incorporate by reference an updated edition of industry standard NACE SP0502, Pipeline External Corrosion Direct Assessment Methodology. This updated standard will maintain or improve public safety, prevent regulatory confusion, reduce compliance burdens on stakeholders, and satisfy a mandate in the National Technology Transfer and Advancement Act (NTTAA) of 1995.",
+   "action": "Direct final rule (DFR); request for comments.",
+   "dates": "The DFR is effective January 1, 2027, unless adverse comments are received by June 23, 2026. If adverse comments are received, notification will be published in the Federal Register before the effective date withdrawing the rule and publishing a notice of proposed rulemaking to provide an additional opportunity for public comment. Compliance after June 23, 2026 is authorized. The incorporation by reference of certain material listed in this rule is approved by the Director of the Federal Register as of January 1, 2027.",
+   "agencies": [
+    {
+     "raw_name": "DEPARTMENT OF TRANSPORTATION",
+     "name": "Transportation Department",
+     "id": 492,
+     "url": "https://www.federalregister.gov/agencies/transportation-department",
+     "json_url": "https://www.federalregister.gov/api/v1/agencies/492",
+     "parent_id": null,
+     "slug": "transportation-department"
+    },
+    {
+     "raw_name": "Pipeline and Hazardous Materials Safety Administration",
+     "name": "Pipeline and Hazardous Materials Safety Administration",
+     "id": 408,
+     "url": "https://www.federalregister.gov/agencies/pipeline-and-hazardous-materials-safety-administration",
+     "json_url": "https://www.federalregister.gov/api/v1/agencies/408",
+     "parent_id": 492,
+     "slug": "pipeline-and-hazardous-materials-safety-administration"
+    }
+   ],
+   "docket_ids": [
+    "Docket No. PHMSA-2026-1533",
+    "Amdt. Nos. 192-168 and 195-122"
+   ],
+   "regulation_id_numbers": [
+    "2137-AG37"
+   ],
+   "cfr_references": [
+    {
+     "chapter": null,
+     "citation_url": null,
+     "part": "192",
+     "title": 49
+    },
+    {
+     "chapter": null,
+     "citation_url": null,
+     "part": "195",
+     "title": 49
+    }
+   ],
+   "significant": null,
+   "html_url": "https://www.federalregister.gov/documents/2026/04/24/2026-08051/pipeline-safety-standards-update-nace-sp0502",
+   "pdf_url": "https://www.govinfo.gov/content/pkg/FR-2026-04-24/pdf/2026-08051.pdf",
+   "raw_text_url": "https://www.federalregister.gov/documents/full_text/text/2026/04/24/2026-08051.txt",
+   "citation": "91 FR 22025",
+   "topics": [
+    "Carbon dioxide",
+    "Incorporation by reference",
+    "Natural gas",
+    "Petroleum",
+    "Pipeline safety"
+   ],
+   "correction_of": null,
+   "president": {
+    "identifier": "donald-trump",
+    "name": "Donald Trump"
+   },
+   "executive_order_number": null
+  },
+  {
+   "document_number": "2026-08052",
+   "title": "Pipeline Safety: Standards Update-NACE SP0206",
+   "type": "Rule",
+   "subtype": null,
+   "publication_date": "2026-04-24",
+   "effective_on": "2027-01-01",
+   "comments_close_on": "2026-06-23",
+   "abstract": "This DFR amends PHMSA's regulations to incorporate by reference an updated edition of industry standard NACE SP0206, Internal Corrosion Direct Assessment Methodology for Pipelines Carrying Normally Dry Natural Gas (DG-ICDA). This updated standard will maintain or improve public safety, prevent regulatory confusion, reduce compliance burdens on stakeholders, and satisfy a mandate in the National Technology Transfer and Advancement Act (NTTAA) of 1995.",
+   "action": "Direct final rule (DFR); request for comments.",
+   "dates": "The DFR is effective January 1, 2027, unless adverse comments are received by June 23, 2026. If adverse comments are received, notification will be published in the Federal Register before the effective date withdrawing the rule and publishing a notice of proposed rulemaking to provide an additional opportunity for public comment. Compliance after June 23, 2026 is authorized. The incorporation by reference of certain material listed in this rule is approved by the Director of the Federal Register as of January 1, 2027.",
+   "agencies": [
+    {
+     "raw_name": "DEPARTMENT OF TRANSPORTATION",
+     "name": "Transportation Department",
+     "id": 492,
+     "url": "https://www.federalregister.gov/agencies/transportation-department",
+     "json_url": "https://www.federalregister.gov/api/v1/agencies/492",
+     "parent_id": null,
+     "slug": "transportation-department"
+    },
+    {
+     "raw_name": "Pipeline and Hazardous Materials Safety Administration",
+     "name": "Pipeline and Hazardous Materials Safety Administration",
+     "id": 408,
+     "url": "https://www.federalregister.gov/agencies/pipeline-and-hazardous-materials-safety-administration",
+     "json_url": "https://www.federalregister.gov/api/v1/agencies/408",
+     "parent_id": 492,
+     "slug": "pipeline-and-hazardous-materials-safety-administration"
+    }
+   ],
+   "docket_ids": [
+    "Docket No. PHMSA-2026-1534",
+    "Amdt. No. 192-169"
+   ],
+   "regulation_id_numbers": [
+    "2137-AG38"
+   ],
+   "cfr_references": [
+    {
+     "chapter": null,
+     "citation_url": null,
+     "part": "192",
+     "title": 49
+    }
+   ],
+   "significant": null,
+   "html_url": "https://www.federalregister.gov/documents/2026/04/24/2026-08052/pipeline-safety-standards-update-nace-sp0206",
+   "pdf_url": "https://www.govinfo.gov/content/pkg/FR-2026-04-24/pdf/2026-08052.pdf",
+   "raw_text_url": "https://www.federalregister.gov/documents/full_text/text/2026/04/24/2026-08052.txt",
+   "citation": "91 FR 21993",
+   "topics": [
+    "Incorporation by reference",
+    "Natural gas",
+    "Pipeline safety"
+   ],
+   "correction_of": null,
+   "president": {
+    "identifier": "donald-trump",
+    "name": "Donald Trump"
+   },
+   "executive_order_number": null
+  },
+  {
+   "document_number": "2026-08053",
+   "title": "Pipeline Safety: Standards Update-ASME B31.4",
+   "type": "Rule",
+   "subtype": null,
+   "publication_date": "2026-04-24",
+   "effective_on": "2027-01-01",
+   "comments_close_on": "2026-06-23",
+   "abstract": "This DFR amends PHMSA's regulations to incorporate by reference an updated edition of industry standard ASME B31.4, Pipeline Transportation Systems for Liquids and Slurries: ASME Code for Pressure Piping, B31. This updated standard will maintain or improve public safety, prevent regulatory confusion, reduce compliance burdens on stakeholders, and satisfy a mandate in the National Technology Transfer and Advancement Act (NTTAA) of 1995.",
+   "action": "Direct final rule (DFR); request for comments.",
+   "dates": "The DFR is effective January 1, 2027, unless adverse comments are received by June 23, 2026. If adverse comments are received, notification will be published in the Federal Register before the effective date withdrawing the rule and publishing a notice of proposed rulemaking to provide an additional opportunity for public comment. Compliance after June 23, 2026 is authorized. The incorporation by reference of certain material listed in this rule is approved by the Director of the Federal Register as of January 1, 2027.",
+   "agencies": [
+    {
+     "raw_name": "DEPARTMENT OF TRANSPORTATION",
+     "name": "Transportation Department",
+     "id": 492,
+     "url": "https://www.federalregister.gov/agencies/transportation-department",
+     "json_url": "https://www.federalregister.gov/api/v1/agencies/492",
+     "parent_id": null,
+     "slug": "transportation-department"
+    },
+    {
+     "raw_name": "Pipeline and Hazardous Materials Safety Administration",
+     "name": "Pipeline and Hazardous Materials Safety Administration",
+     "id": 408,
+     "url": "https://www.federalregister.gov/agencies/pipeline-and-hazardous-materials-safety-administration",
+     "json_url": "https://www.federalregister.gov/api/v1/agencies/408",
+     "parent_id": 492,
+     "slug": "pipeline-and-hazardous-materials-safety-administration"
+    }
+   ],
+   "docket_ids": [
+    "Docket No. PHMSA-2026-1535",
+    "Amdt. No. 195-123"
+   ],
+   "regulation_id_numbers": [
+    "2137-AG39"
+   ],
+   "cfr_references": [
+    {
+     "chapter": null,
+     "citation_url": null,
+     "part": "195",
+     "title": 49
+    }
+   ],
+   "significant": null,
+   "html_url": "https://www.federalregister.gov/documents/2026/04/24/2026-08053/pipeline-safety-standards-update-asme-b314",
+   "pdf_url": "https://www.govinfo.gov/content/pkg/FR-2026-04-24/pdf/2026-08053.pdf",
+   "raw_text_url": "https://www.federalregister.gov/documents/full_text/text/2026/04/24/2026-08053.txt",
+   "citation": "91 FR 22039",
+   "topics": [
+    "Carbon dioxide",
+    "Incorporation by reference",
+    "Petroleum",
+    "Pipeline safety"
+   ],
+   "correction_of": null,
+   "president": {
+    "identifier": "donald-trump",
+    "name": "Donald Trump"
+   },
+   "executive_order_number": null
+  },
+  {
+   "document_number": "2026-08069",
+   "title": "Pipeline Safety: Standards Update-ASTM A372/A372M",
+   "type": "Rule",
+   "subtype": null,
+   "publication_date": "2026-04-24",
+   "effective_on": "2027-01-01",
+   "comments_close_on": "2026-06-23",
+   "abstract": "This DFR amends PHMSA's regulations to incorporate by reference an updated edition of industry standard ASTM A372/A372M, Standard Specification for Carbon and Alloy Steel Forgings for Thin- Walled Pressure Vessels. This updated standard will maintain or improve public safety, prevent regulatory confusion, reduce compliance burdens on stakeholders, and satisfy a mandate in the National Technology Transfer and Advancement Act (NTTAA) of 1995.",
+   "action": "Direct final rule (DFR); request for comments.",
+   "dates": "The DFR is effective January 1, 2027, unless adverse comments are received by June 23, 2026. If adverse comments are received, notification will be published in the Federal Register before the effective date withdrawing the rule and publishing a notice of proposed rulemaking to provide an additional opportunity for public comment. Compliance after June 23, 2026 is authorized. The incorporation by reference of certain material listed in this rule is approved by the Director of the Federal Register as of January 1, 2027.",
+   "agencies": [
+    {
+     "raw_name": "DEPARTMENT OF TRANSPORTATION",
+     "name": "Transportation Department",
+     "id": 492,
+     "url": "https://www.federalregister.gov/agencies/transportation-department",
+     "json_url": "https://www.federalregister.gov/api/v1/agencies/492",
+     "parent_id": null,
+     "slug": "transportation-department"
+    },
+    {
+     "raw_name": "Pipeline and Hazardous Materials Safety Administration",
+     "name": "Pipeline and Hazardous Materials Safety Administration",
+     "id": 408,
+     "url": "https://www.federalregister.gov/agencies/pipeline-and-hazardous-materials-safety-administration",
+     "json_url": "https://www.federalregister.gov/api/v1/agencies/408",
+     "parent_id": 492,
+     "slug": "pipeline-and-hazardous-materials-safety-administration"
+    }
+   ],
+   "docket_ids": [
+    "Docket No. PHMSA-2026-1524",
+    "Amdt. No. 192-160"
+   ],
+   "regulation_id_numbers": [
+    "2137-AG28"
+   ],
+   "cfr_references": [
+    {
+     "chapter": null,
+     "citation_url": null,
+     "part": "192",
+     "title": 49
+    }
+   ],
+   "significant": null,
+   "html_url": "https://www.federalregister.gov/documents/2026/04/24/2026-08069/pipeline-safety-standards-update-astm-a372a372m",
+   "pdf_url": "https://www.govinfo.gov/content/pkg/FR-2026-04-24/pdf/2026-08069.pdf",
+   "raw_text_url": "https://www.federalregister.gov/documents/full_text/text/2026/04/24/2026-08069.txt",
+   "citation": "91 FR 22008",
+   "topics": [
+    "Incorporation by reference",
+    "Natural gas",
+    "Pipeline safety"
+   ],
+   "correction_of": null,
+   "president": {
+    "identifier": "donald-trump",
+    "name": "Donald Trump"
+   },
+   "executive_order_number": null
+  },
+  {
+   "document_number": "2026-08071",
+   "title": "Pipeline Safety: Standards Update-ASTM D2564",
+   "type": "Rule",
+   "subtype": null,
+   "publication_date": "2026-04-24",
+   "effective_on": "2027-01-01",
+   "comments_close_on": "2026-06-23",
+   "abstract": "This DFR amends PHMSA's regulations to incorporate by reference an updated edition of industry standard ASTM D2564, Standard Specification for Solvent Cements for Poly (Vinyl Chloride) (PVC) Plastic Piping Systems. This updated standard will maintain or improve public safety, prevent regulatory confusion, reduce compliance burdens on stakeholders, and satisfy a mandate in the National Technology Transfer and Advancement Act (NTTAA) of 1995.",
+   "action": "Direct final rule (DFR); request for comments.",
+   "dates": "The DFR is effective January 1, 2027, unless adverse comments are received by June 23, 2026. If adverse comments are received, notification will be published in the Federal Register before the effective date withdrawing the rule and publishing a notice of proposed rulemaking to provide an additional opportunity for public comment. Compliance after June 23, 2026 is authorized. The incorporation by reference of certain material listed in this rule is approved by the Director of the Federal Register as of January 1, 2027.",
+   "agencies": [
+    {
+     "raw_name": "DEPARTMENT OF TRANSPORTATION",
+     "name": "Transportation Department",
+     "id": 492,
+     "url": "https://www.federalregister.gov/agencies/transportation-department",
+     "json_url": "https://www.federalregister.gov/api/v1/agencies/492",
+     "parent_id": null,
+     "slug": "transportation-department"
+    },
+    {
+     "raw_name": "Pipeline and Hazardous Materials Safety Administration",
+     "name": "Pipeline and Hazardous Materials Safety Administration",
+     "id": 408,
+     "url": "https://www.federalregister.gov/agencies/pipeline-and-hazardous-materials-safety-administration",
+     "json_url": "https://www.federalregister.gov/api/v1/agencies/408",
+     "parent_id": 492,
+     "slug": "pipeline-and-hazardous-materials-safety-administration"
+    }
+   ],
+   "docket_ids": [
+    "Docket No. PHMSA-2026-1526",
+    "Amdt. No. 192-162"
+   ],
+   "regulation_id_numbers": [
+    "2137-AG30"
+   ],
+   "cfr_references": [
+    {
+     "chapter": null,
+     "citation_url": null,
+     "part": "192",
+     "title": 49
+    }
+   ],
+   "significant": null,
+   "html_url": "https://www.federalregister.gov/documents/2026/04/24/2026-08071/pipeline-safety-standards-update-astm-d2564",
+   "pdf_url": "https://www.govinfo.gov/content/pkg/FR-2026-04-24/pdf/2026-08071.pdf",
+   "raw_text_url": "https://www.federalregister.gov/documents/full_text/text/2026/04/24/2026-08071.txt",
+   "citation": "91 FR 21990",
+   "topics": [
+    "Incorporation by reference",
+    "Natural gas",
+    "Pipeline safety"
+   ],
+   "correction_of": null,
+   "president": {
+    "identifier": "donald-trump",
+    "name": "Donald Trump"
+   },
+   "executive_order_number": null
+  },
+  {
+   "document_number": "2026-08072",
+   "title": "Pipeline Safety: Standards Update-NFPA 58",
+   "type": "Rule",
+   "subtype": null,
+   "publication_date": "2026-04-24",
+   "effective_on": "2027-01-01",
+   "comments_close_on": "2026-06-23",
+   "abstract": "This DFR amends PHMSA's regulations to incorporate by reference an updated edition of industry standard NFPA 58, Liquefied Petroleum Gas Code. This updated standard will maintain or improve public safety, prevent regulatory confusion, reduce compliance burdens on stakeholders, and satisfy a mandate in the National Technology Transfer and Advancement Act (NTTAA) of 1995.",
+   "action": "Direct final rule (DFR); request for comments.",
+   "dates": "The DFR is effective January 1, 2027, unless adverse comments are received by June 23, 2026. If adverse comments are received, notification will be published in the Federal Register before the effective date withdrawing the rule and publishing a notice of proposed rulemaking to provide an additional opportunity for public comment. Compliance after June 23, 2026 is authorized. The incorporation by reference of certain material listed in this rule is approved by the Director of the Federal Register as of January 1, 2027.",
+   "agencies": [
+    {
+     "raw_name": "DEPARTMENT OF TRANSPORTATION",
+     "name": "Transportation Department",
+     "id": 492,
+     "url": "https://www.federalregister.gov/agencies/transportation-department",
+     "json_url": "https://www.federalregister.gov/api/v1/agencies/492",
+     "parent_id": null,
+     "slug": "transportation-department"
+    },
+    {
+     "raw_name": "Pipeline and Hazardous Materials Safety Administration",
+     "name": "Pipeline and Hazardous Materials Safety Administration",
+     "id": 408,
+     "url": "https://www.federalregister.gov/agencies/pipeline-and-hazardous-materials-safety-administration",
+     "json_url": "https://www.federalregister.gov/api/v1/agencies/408",
+     "parent_id": 492,
+     "slug": "pipeline-and-hazardous-materials-safety-administration"
+    }
+   ],
+   "docket_ids": [
+    "Docket No. PHMSA-2026-1522",
+    "Amdt. No. 192-158"
+   ],
+   "regulation_id_numbers": [
+    "2137-AG26"
+   ],
+   "cfr_references": [
+    {
+     "chapter": null,
+     "citation_url": null,
+     "part": "192",
+     "title": 49
+    }
+   ],
+   "significant": null,
+   "html_url": "https://www.federalregister.gov/documents/2026/04/24/2026-08072/pipeline-safety-standards-update-nfpa-58",
+   "pdf_url": "https://www.govinfo.gov/content/pkg/FR-2026-04-24/pdf/2026-08072.pdf",
+   "raw_text_url": "https://www.federalregister.gov/documents/full_text/text/2026/04/24/2026-08072.txt",
+   "citation": "91 FR 21986",
+   "topics": [
+    "Incorporation by reference",
+    "Natural gas",
+    "Pipeline safety"
+   ],
+   "correction_of": null,
+   "president": {
+    "identifier": "donald-trump",
+    "name": "Donald Trump"
+   },
+   "executive_order_number": null
+  },
+  {
+   "document_number": "2026-08073",
+   "title": "Pipeline Safety: Standards Update-ASTM A53/A53M",
+   "type": "Rule",
+   "subtype": null,
+   "publication_date": "2026-04-24",
+   "effective_on": "2027-01-01",
+   "comments_close_on": "2026-06-23",
+   "abstract": "This DFR amends PHMSA's regulations to incorporate by reference an updated edition of industry standard ASTM A53/A53M, Standard Specification for Pipe, Steel, Black and Hot-Dipped, Zinc- Coated, Welded and Seamless. This updated standard will maintain or improve public safety, prevent regulatory confusion, reduce compliance burdens on stakeholders, and satisfy a mandate in the National Technology Transfer and Advancement Act (NTTAA) of 1995.",
+   "action": "Direct final rule (DFR); request for comments.",
+   "dates": "The DFR is effective January 1, 2027, unless adverse comments are received by June 23, 2026. If adverse comments are received, notification will be published in the Federal Register before the effective date withdrawing the rule and publishing a notice of proposed rulemaking to provide an additional opportunity for public comment. Compliance after June 23, 2026 is authorized. The incorporation by reference of certain material listed in this rule is approved by the Director of the Federal Register as of January 1, 2027.",
+   "agencies": [
+    {
+     "raw_name": "DEPARTMENT OF TRANSPORTATION",
+     "name": "Transportation Department",
+     "id": 492,
+     "url": "https://www.federalregister.gov/agencies/transportation-department",
+     "json_url": "https://www.federalregister.gov/api/v1/agencies/492",
+     "parent_id": null,
+     "slug": "transportation-department"
+    },
+    {
+     "raw_name": "Pipeline and Hazardous Materials Safety Administration",
+     "name": "Pipeline and Hazardous Materials Safety Administration",
+     "id": 408,
+     "url": "https://www.federalregister.gov/agencies/pipeline-and-hazardous-materials-safety-administration",
+     "json_url": "https://www.federalregister.gov/api/v1/agencies/408",
+     "parent_id": 492,
+     "slug": "pipeline-and-hazardous-materials-safety-administration"
+    }
+   ],
+   "docket_ids": [
+    "Docket No. PHMSA-2026-1523",
+    "Amdt. Nos. 192-159 and 195-119"
+   ],
+   "regulation_id_numbers": [
+    "2137-AG27"
+   ],
+   "cfr_references": [
+    {
+     "chapter": null,
+     "citation_url": null,
+     "part": "192",
+     "title": 49
+    },
+    {
+     "chapter": null,
+     "citation_url": null,
+     "part": "195",
+     "title": 49
+    }
+   ],
+   "significant": null,
+   "html_url": "https://www.federalregister.gov/documents/2026/04/24/2026-08073/pipeline-safety-standards-update-astm-a53a53m",
+   "pdf_url": "https://www.govinfo.gov/content/pkg/FR-2026-04-24/pdf/2026-08073.pdf",
+   "raw_text_url": "https://www.federalregister.gov/documents/full_text/text/2026/04/24/2026-08073.txt",
+   "citation": "91 FR 22032",
+   "topics": [
+    "Carbon dioxide",
+    "Incorporation by reference",
+    "Natural gas",
+    "Petroleum",
+    "Pipeline safety"
+   ],
+   "correction_of": null,
+   "president": {
+    "identifier": "donald-trump",
+    "name": "Donald Trump"
+   },
+   "executive_order_number": null
+  },
+  {
+   "document_number": "2026-08075",
+   "title": "Pipeline Safety: Standards Update-NFPA 59",
+   "type": "Rule",
+   "subtype": null,
+   "publication_date": "2026-04-24",
+   "effective_on": "2027-01-01",
+   "comments_close_on": "2026-06-23",
+   "abstract": "This DFR amends PHMSA's regulations to incorporate by reference an updated edition of industry standard NFPA 59, Utility LP- Gas Plant Code. This updated standard will maintain or improve public safety, prevent regulatory confusion, reduce compliance burdens on stakeholders, and satisfy a mandate in the National Technology Transfer and Advancement Act (NTTAA) of 1995.",
+   "action": "Direct final rule (DFR); request for comments.",
+   "dates": "The DFR is effective January 1, 2027, unless adverse comments are received by June 23, 2026. If adverse comments are received, notification will be published in the Federal Register before the effective date withdrawing the rule and publishing a notice of proposed rulemaking to provide an additional opportunity for public comment. Compliance after June 23, 2026 is authorized. The incorporation by reference of certain material listed in this rule is approved by the Director of the Federal Register as of January 1, 2027.",
+   "agencies": [
+    {
+     "raw_name": "DEPARTMENT OF TRANSPORTATION",
+     "name": "Transportation Department",
+     "id": 492,
+     "url": "https://www.federalregister.gov/agencies/transportation-department",
+     "json_url": "https://www.federalregister.gov/api/v1/agencies/492",
+     "parent_id": null,
+     "slug": "transportation-department"
+    },
+    {
+     "raw_name": "Pipeline and Hazardous Materials Safety Administration",
+     "name": "Pipeline and Hazardous Materials Safety Administration",
+     "id": 408,
+     "url": "https://www.federalregister.gov/agencies/pipeline-and-hazardous-materials-safety-administration",
+     "json_url": "https://www.federalregister.gov/api/v1/agencies/408",
+     "parent_id": 492,
+     "slug": "pipeline-and-hazardous-materials-safety-administration"
+    }
+   ],
+   "docket_ids": [
+    "Docket No. PHMSA-2026-1521",
+    "Amdt. No. 192-157"
+   ],
+   "regulation_id_numbers": [
+    "2137-AG25"
+   ],
+   "cfr_references": [
+    {
+     "chapter": null,
+     "citation_url": null,
+     "part": "192",
+     "title": 49
+    }
+   ],
+   "significant": null,
+   "html_url": "https://www.federalregister.gov/documents/2026/04/24/2026-08075/pipeline-safety-standards-update-nfpa-59",
+   "pdf_url": "https://www.govinfo.gov/content/pkg/FR-2026-04-24/pdf/2026-08075.pdf",
+   "raw_text_url": "https://www.federalregister.gov/documents/full_text/text/2026/04/24/2026-08075.txt",
+   "citation": "91 FR 22012",
+   "topics": [
+    "Incorporation by reference",
+    "Natural gas",
+    "Pipeline safety"
+   ],
+   "correction_of": null,
+   "president": {
+    "identifier": "donald-trump",
+    "name": "Donald Trump"
+   },
+   "executive_order_number": null
+  },
+  {
+   "document_number": "2026-10200",
+   "title": "Fisheries of the Caribbean, Gulf of America, and South Atlantic; Reef Fish Fishery of the Gulf of America; 2026 Recreational Season Announcement and Harvest Closure for Gag",
+   "type": "Rule",
+   "subtype": null,
+   "publication_date": "2026-05-21",
+   "effective_on": "2026-12-31",
+   "comments_close_on": null,
+   "abstract": "NMFS implements an accountability measure (AM) for the recreational harvest of gag in the exclusive economic zone (EEZ) of the Gulf of America (Gulf) for the 2026 fishing year. The recreational fishing season for Gulf gag opens on September 1, and NMFS has projected that recreational landings of gag will reach the annual catch target (ACT) by October 1. Therefore, recreational fishing for gag in the Gulf EEZ will be open from September 1 through September 30 and will close on October 1, 2026. The recreational harvest of Gulf gag will remain closed through the end of the fishing year on December 31, 2026. NMFS implements this recreational AM to protect the gag resource.",
+   "action": "Temporary rule; closure.",
+   "dates": "This temporary rule is effective from October 1 through December 31, 2026.",
+   "agencies": [
+    {
+     "raw_name": "DEPARTMENT OF COMMERCE",
+     "name": "Commerce Department",
+     "id": 54,
+     "url": "https://www.federalregister.gov/agencies/commerce-department",
+     "json_url": "https://www.federalregister.gov/api/v1/agencies/54",
+     "parent_id": null,
+     "slug": "commerce-department"
+    },
+    {
+     "raw_name": "National Oceanic and Atmospheric Administration",
+     "name": "National Oceanic and Atmospheric Administration",
+     "id": 361,
+     "url": "https://www.federalregister.gov/agencies/national-oceanic-and-atmospheric-administration",
+     "json_url": "https://www.federalregister.gov/api/v1/agencies/361",
+     "parent_id": 54,
+     "slug": "national-oceanic-and-atmospheric-administration"
+    }
+   ],
+   "docket_ids": [
+    "Docket No. 240506-0129",
+    "RTID 0648-XF790"
+   ],
+   "regulation_id_numbers": [],
+   "cfr_references": [
+    {
+     "chapter": null,
+     "citation_url": null,
+     "part": "622",
+     "title": 50
+    }
+   ],
+   "significant": null,
+   "html_url": "https://www.federalregister.gov/documents/2026/05/21/2026-10200/fisheries-of-the-caribbean-gulf-of-america-and-south-atlantic-reef-fish-fishery-of-the-gulf-of",
+   "pdf_url": "https://www.govinfo.gov/content/pkg/FR-2026-05-21/pdf/2026-10200.pdf",
+   "raw_text_url": "https://www.federalregister.gov/documents/full_text/text/2026/05/21/2026-10200.txt",
+   "citation": "91 FR 29920",
+   "topics": [],
+   "correction_of": null,
+   "president": {
+    "identifier": "donald-trump",
+    "name": "Donald Trump"
+   },
+   "executive_order_number": null
+  },
+  {
+   "document_number": "2026-12175",
+   "title": "Reef Fish Fishery of the Gulf of America; Shallow-Water Grouper Management Measures",
+   "type": "Rule",
+   "subtype": null,
+   "publication_date": "2026-06-17",
+   "effective_on": "2027-01-01",
+   "comments_close_on": null,
+   "abstract": "NMFS issues regulations to implement management measures described in a framework action under the Fishery Management Plan for the Reef Fish Resources of the Gulf (FMP), as prepared by the Gulf Council (Council). This final rule modifies the Gulf of America (Gulf) Other Shallow-Water Grouper (SWG) complex catch limits and sets a recreational fixed-closed season for Gulf Other SWG. The purpose of this final rule is to reduce harvest of Gulf scamp and yellowmouth grouper while the Council develops Amendment 58A to the FMP (Amendment 58A), which considers additional Other SWG management measures.",
+   "action": "Final rule.",
+   "dates": "This final rule is effective January 1, 2027.",
+   "agencies": [
+    {
+     "raw_name": "DEPARTMENT OF COMMERCE",
+     "name": "Commerce Department",
+     "id": 54,
+     "url": "https://www.federalregister.gov/agencies/commerce-department",
+     "json_url": "https://www.federalregister.gov/api/v1/agencies/54",
+     "parent_id": null,
+     "slug": "commerce-department"
+    },
+    {
+     "raw_name": "National Oceanic and Atmospheric Administration",
+     "name": "National Oceanic and Atmospheric Administration",
+     "id": 361,
+     "url": "https://www.federalregister.gov/agencies/national-oceanic-and-atmospheric-administration",
+     "json_url": "https://www.federalregister.gov/api/v1/agencies/361",
+     "parent_id": 54,
+     "slug": "national-oceanic-and-atmospheric-administration"
+    }
+   ],
+   "docket_ids": [
+    "Docket No. 260611-0142"
+   ],
+   "regulation_id_numbers": [
+    "0648-BN84"
+   ],
+   "cfr_references": [
+    {
+     "chapter": null,
+     "citation_url": null,
+     "part": "622",
+     "title": 50
+    }
+   ],
+   "significant": false,
+   "html_url": "https://www.federalregister.gov/documents/2026/06/17/2026-12175/reef-fish-fishery-of-the-gulf-of-america-shallow-water-grouper-management-measures",
+   "pdf_url": "https://www.govinfo.gov/content/pkg/FR-2026-06-17/pdf/2026-12175.pdf",
+   "raw_text_url": "https://www.federalregister.gov/documents/full_text/text/2026/06/17/2026-12175.txt",
+   "citation": "91 FR 36545",
+   "topics": [
+    "Fisheries",
+    "Fishing"
+   ],
+   "correction_of": null,
+   "president": {
+    "identifier": "donald-trump",
+    "name": "Donald Trump"
+   },
+   "executive_order_number": null
+  },
+  {
+   "document_number": "2026-12190",
+   "title": "Priority Mail Express and Priority Mail Open and Distribute Parcel Mailings Discontinued",
+   "type": "Rule",
+   "subtype": null,
+   "publication_date": "2026-06-17",
+   "effective_on": "2027-01-17",
+   "comments_close_on": null,
+   "abstract": "The Postal Service is amending Mailing Standards of the United States Postal Service, Domestic Mail Manual (DMM[supreg]) in various sections to discontinue the mailing of parcels with Priority Mail Express[supreg] and Priority Mail[supreg] Open and Distribute service.",
+   "action": "Final rule.",
+   "dates": "Effective Date: January 17, 2027.",
+   "agencies": [
+    {
+     "raw_name": "POSTAL SERVICE",
+     "name": "Postal Service",
+     "id": 410,
+     "url": "https://www.federalregister.gov/agencies/postal-service",
+     "json_url": "https://www.federalregister.gov/api/v1/agencies/410",
+     "parent_id": null,
+     "slug": "postal-service"
+    }
+   ],
+   "docket_ids": [],
+   "regulation_id_numbers": [],
+   "cfr_references": [
+    {
+     "chapter": null,
+     "citation_url": null,
+     "part": "111",
+     "title": 39
+    }
+   ],
+   "significant": null,
+   "html_url": "https://www.federalregister.gov/documents/2026/06/17/2026-12190/priority-mail-express-and-priority-mail-open-and-distribute-parcel-mailings-discontinued",
+   "pdf_url": "https://www.govinfo.gov/content/pkg/FR-2026-06-17/pdf/2026-12190.pdf",
+   "raw_text_url": "https://www.federalregister.gov/documents/full_text/text/2026/06/17/2026-12190.txt",
+   "citation": "91 FR 36539",
+   "topics": [
+    "Administrative practice and procedure"
+   ],
+   "correction_of": null,
+   "president": {
+    "identifier": "donald-trump",
+    "name": "Donald Trump"
+   },
+   "executive_order_number": null
+  },
+  {
+   "document_number": "2026-13304",
+   "title": "Rescinding Regulations Related to Nondiscrimination on the Basis of Sex in Education Programs or Activities Receiving Federal Financial Assistance",
+   "type": "Rule",
+   "subtype": null,
+   "publication_date": "2026-07-01",
+   "effective_on": "2026-12-28",
+   "comments_close_on": null,
+   "abstract": "The U.S. Department of Energy (DOE) is further extending the effective date of the direct final rule \"Rescinding Regulations Related to Nondiscrimination on the Basis of Sex in Education Programs or Activities Receiving Federal Financial Assistance,\" published on May 16, 2025.",
+   "action": "Direct final rule; further delay of effective date.",
+   "dates": "As of July 1, 2026, the effective date of the direct final rule published May 16, 2025, at 90 FR 20788, delayed until September 12, 2025 (90 FR 31141), further delayed until December 9, 2025 (90 FR 43540, 90 FR 45317), again delayed until March 9, 2026 (90 FR 56968) and then delayed until July 6, 2026 (91 FR 10955) is further delayed until December 28, 2026.",
+   "agencies": [
+    {
+     "raw_name": "DEPARTMENT OF ENERGY",
+     "name": "Energy Department",
+     "id": 136,
+     "url": "https://www.federalregister.gov/agencies/energy-department",
+     "json_url": "https://www.federalregister.gov/api/v1/agencies/136",
+     "parent_id": null,
+     "slug": "energy-department"
+    }
+   ],
+   "docket_ids": [
+    "DOE-HQ-2025-0025"
+   ],
+   "regulation_id_numbers": [
+    "1903-AA22"
+   ],
+   "cfr_references": [
+    {
+     "chapter": null,
+     "citation_url": null,
+     "part": "1042",
+     "title": 10
+    }
+   ],
+   "significant": false,
+   "html_url": "https://www.federalregister.gov/documents/2026/07/01/2026-13304/rescinding-regulations-related-to-nondiscrimination-on-the-basis-of-sex-in-education-programs-or",
+   "pdf_url": "https://www.govinfo.gov/content/pkg/FR-2026-07-01/pdf/2026-13304.pdf",
+   "raw_text_url": "https://www.federalregister.gov/documents/full_text/text/2026/07/01/2026-13304.txt",
+   "citation": "91 FR 39851",
+   "topics": [],
+   "correction_of": null,
+   "president": {
+    "identifier": "donald-trump",
+    "name": "Donald Trump"
+   },
+   "executive_order_number": null
+  },
+  {
+   "document_number": "2026-13305",
+   "title": "Rescinding Regulations Related to Nondiscrimination in Federally Assisted Programs or Activities (General Provisions)",
+   "type": "Rule",
+   "subtype": null,
+   "publication_date": "2026-07-01",
+   "effective_on": "2026-12-28",
+   "comments_close_on": null,
+   "abstract": "The U.S. Department of Energy (DOE) is further extending the effective date of the direct final rule \"Rescinding Regulations Related to Nondiscrimination in Federally Assisted Programs or Activities (General Provisions),\" published on May 16, 2025.",
+   "action": "Direct final rule; further delay of effective date.",
+   "dates": "As of July 1, 2026, the effective date of the direct final rule published May 16, 2025, at 90 FR 20777, delayed until September 12, 2025 (90 FR 31140), further delayed until December 9, 2025 (90 FR 43539), and again delayed until March 9, 2026 (90 FR 56967) and then delayed until July 6, 2026 (91 FR 10955) is further delayed until December 28, 2026.",
+   "agencies": [
+    {
+     "raw_name": "DEPARTMENT OF ENERGY",
+     "name": "Energy Department",
+     "id": 136,
+     "url": "https://www.federalregister.gov/agencies/energy-department",
+     "json_url": "https://www.federalregister.gov/api/v1/agencies/136",
+     "parent_id": null,
+     "slug": "energy-department"
+    }
+   ],
+   "docket_ids": [
+    "DOE-HQ-2025-0024"
+   ],
+   "regulation_id_numbers": [
+    "1903-AA20"
+   ],
+   "cfr_references": [
+    {
+     "chapter": null,
+     "citation_url": null,
+     "part": "1040",
+     "title": 10
+    }
+   ],
+   "significant": false,
+   "html_url": "https://www.federalregister.gov/documents/2026/07/01/2026-13305/rescinding-regulations-related-to-nondiscrimination-in-federally-assisted-programs-or-activities",
+   "pdf_url": "https://www.govinfo.gov/content/pkg/FR-2026-07-01/pdf/2026-13305.pdf",
+   "raw_text_url": "https://www.federalregister.gov/documents/full_text/text/2026/07/01/2026-13305.txt",
+   "citation": "91 FR 39851",
+   "topics": [],
+   "correction_of": null,
+   "president": {
+    "identifier": "donald-trump",
+    "name": "Donald Trump"
+   },
+   "executive_order_number": null
+  },
+  {
+   "document_number": "2026-13347",
+   "title": "Rescinding New Construction Requirements Related to Nondiscrimination in Federally Assisted Programs or Activities",
+   "type": "Rule",
+   "subtype": null,
+   "publication_date": "2026-07-01",
+   "effective_on": "2026-12-28",
+   "comments_close_on": null,
+   "abstract": "The U.S. Department of Energy (DOE) is further extending the effective date of the direct final rule \"Rescinding Construction Requirements Related to Nondiscrimination in Federally Assisted Programs or Activities,\" published on May 16, 2025.",
+   "action": "Direct final rule; further delay of effective date.",
+   "dates": "As of July 1, 2026, the effective date of the direct final rule published May 16, 2025, at 90 FR 20783, delayed until September 12, 2025 (90 FR 31140), further delayed until December 10, 2025 (90 FR 43907), again delayed until March 9, 2026 (90 FR 56968) and then delayed until July 6, 2026 (91 FR 10954) is further delayed until December 28, 2026.",
+   "agencies": [
+    {
+     "raw_name": "DEPARTMENT OF ENERGY",
+     "name": "Energy Department",
+     "id": 136,
+     "url": "https://www.federalregister.gov/agencies/energy-department",
+     "json_url": "https://www.federalregister.gov/api/v1/agencies/136",
+     "parent_id": null,
+     "slug": "energy-department"
+    }
+   ],
+   "docket_ids": [
+    "DOE-HQ-2025-0015"
+   ],
+   "regulation_id_numbers": [
+    "1903-AA24"
+   ],
+   "cfr_references": [
+    {
+     "chapter": null,
+     "citation_url": null,
+     "part": "1040",
+     "title": 10
+    }
+   ],
+   "significant": false,
+   "html_url": "https://www.federalregister.gov/documents/2026/07/01/2026-13347/rescinding-new-construction-requirements-related-to-nondiscrimination-in-federally-assisted-programs",
+   "pdf_url": "https://www.govinfo.gov/content/pkg/FR-2026-07-01/pdf/2026-13347.pdf",
+   "raw_text_url": "https://www.federalregister.gov/documents/full_text/text/2026/07/01/2026-13347.txt",
+   "citation": "91 FR 39850",
+   "topics": [],
+   "correction_of": null,
+   "president": {
+    "identifier": "donald-trump",
+    "name": "Donald Trump"
+   },
+   "executive_order_number": null
+  }
+ ]
+}

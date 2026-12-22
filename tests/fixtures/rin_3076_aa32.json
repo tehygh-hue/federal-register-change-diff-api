@@ -1,0 +1,104 @@
+{
+ "description": "Documents associated with RIN 3076-AA32 - ",
+ "count": 2,
+ "total_pages": 1,
+ "results": [
+  {
+   "document_number": "2026-25981",
+   "title": "Federal Sector Labor Arbitration; Correction and Extension of Comment Period",
+   "type": "Proposed Rule",
+   "subtype": null,
+   "publication_date": "2026-12-22",
+   "effective_on": null,
+   "comments_close_on": "2027-01-19",
+   "abstract": "On December 4, 2026, the Federal Mediation and Conciliation Service (FMCS) published in the Federal Register a proposed rule to establish a Roster of Federal Arbitrators for Federal sector labor disputes and to make related amendments to its arbitration services regulations. This document corrects errors in the preamble and the proposed regulatory text, announces the availability of corrected versions of the three information collection forms that accompany the proposed rule, requests comment on the date on which the proposed Federal sector panel procedures would apply, and extends the comment period.",
+   "action": "Proposed rule; correction and extension of comment period.",
+   "dates": "The comment period for the proposed rule published December 4, 2026, at 91 FR 79562, is extended from January 4, 2027, to January 19, 2027. Comments must be received on or before January 19, 2027.",
+   "agencies": [
+    {
+     "raw_name": "FEDERAL MEDIATION AND CONCILIATION SERVICE",
+     "name": "Federal Mediation and Conciliation Service",
+     "id": 179,
+     "url": "https://www.federalregister.gov/agencies/federal-mediation-and-conciliation-service",
+     "json_url": "https://www.federalregister.gov/api/v1/agencies/179",
+     "parent_id": null,
+     "slug": "federal-mediation-and-conciliation-service"
+    }
+   ],
+   "docket_ids": [],
+   "regulation_id_numbers": [
+    "3076-AA32"
+   ],
+   "cfr_references": [
+    {
+     "chapter": null,
+     "citation_url": null,
+     "part": "1404",
+     "title": 29
+    }
+   ],
+   "significant": null,
+   "html_url": "https://www.federalregister.gov/documents/2026/12/22/2026-25981/federal-sector-labor-arbitration-correction-and-extension-of-comment-period",
+   "pdf_url": "https://www.govinfo.gov/content/pkg/FR-2026-12-22/pdf/2026-25981.pdf",
+   "raw_text_url": "https://www.federalregister.gov/documents/full_text/text/2026/12/22/2026-25981.txt",
+   "citation": "91 FR 84556",
+   "topics": [],
+   "correction_of": null,
+   "president": {
+    "identifier": "donald-trump",
+    "name": "Donald Trump"
+   },
+   "executive_order_number": null
+  },
+  {
+   "document_number": "2026-24660",
+   "title": "Federal Sector Labor Arbitration",
+   "type": "Proposed Rule",
+   "subtype": null,
+   "publication_date": "2026-12-04",
+   "effective_on": null,
+   "comments_close_on": "2027-01-04",
+   "abstract": "The Federal Mediation and Conciliation Service (FMCS) proposes to amend its arbitration services regulations to establish and administer a Roster of Federal Arbitrators for Federal sector labor disputes; create a Federal Arbitrator Review Board; revise qualification, listing, fee, suspension, and removal standards; and update procedures for requesting panels, selecting arbitrators, conducting hearings, reporting awards, and handling fee disputes in matters involving Federal agencies and labor organizations representing Federal employees. There are three information collection requests accompanying this rule.",
+   "action": "Proposed rule.",
+   "dates": "Comments must be received on or before January 4, 2027.",
+   "agencies": [
+    {
+     "raw_name": "FEDERAL MEDIATION AND CONCILIATION SERVICE",
+     "name": "Federal Mediation and Conciliation Service",
+     "id": 179,
+     "url": "https://www.federalregister.gov/agencies/federal-mediation-and-conciliation-service",
+     "json_url": "https://www.federalregister.gov/api/v1/agencies/179",
+     "parent_id": null,
+     "slug": "federal-mediation-and-conciliation-service"
+    }
+   ],
+   "docket_ids": [],
+   "regulation_id_numbers": [
+    "3076-AA32"
+   ],
+   "cfr_references": [
+    {
+     "chapter": null,
+     "citation_url": null,
+     "part": "1404",
+     "title": 29
+    }
+   ],
+   "significant": null,
+   "html_url": "https://www.federalregister.gov/documents/2026/12/04/2026-24660/federal-sector-labor-arbitration",
+   "pdf_url": "https://www.govinfo.gov/content/pkg/FR-2026-12-04/pdf/2026-24660.pdf",
+   "raw_text_url": "https://www.federalregister.gov/documents/full_text/text/2026/12/04/2026-24660.txt",
+   "citation": "91 FR 79562",
+   "topics": [
+    "Administrative practice and procedure",
+    "Labor management relations"
+   ],
+   "correction_of": null,
+   "president": {
+    "identifier": "donald-trump",
+    "name": "Donald Trump"
+   },
+   "executive_order_number": null
+  }
+ ]
+}

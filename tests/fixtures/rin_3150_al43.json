@@ -1,0 +1,347 @@
+{
+ "description": "Documents associated with RIN 3150-AL43 - ",
+ "count": 4,
+ "total_pages": 1,
+ "results": [
+  {
+   "document_number": "2026-25489",
+   "title": "Advisory Committee on Reactor Safeguards; Correction",
+   "type": "Proposed Rule",
+   "subtype": null,
+   "publication_date": "2026-12-15",
+   "effective_on": "2026-12-15",
+   "comments_close_on": null,
+   "abstract": "The U.S. Nuclear Regulatory Commission (NRC) is correcting a proposed rule that appeared in the Federal Register on November 17, 2026. This document makes corrections to the preamble.",
+   "action": "Proposed rule; correction.",
+   "dates": "This correction is effective December 15, 2026.",
+   "agencies": [
+    {
+     "raw_name": "NUCLEAR REGULATORY COMMISSION",
+     "name": "Nuclear Regulatory Commission",
+     "id": 383,
+     "url": "https://www.federalregister.gov/agencies/nuclear-regulatory-commission",
+     "json_url": "https://www.federalregister.gov/api/v1/agencies/383",
+     "parent_id": null,
+     "slug": "nuclear-regulatory-commission"
+    }
+   ],
+   "docket_ids": [
+    "NRC-2025-0974"
+   ],
+   "regulation_id_numbers": [
+    "3150-AL43"
+   ],
+   "cfr_references": [
+    {
+     "chapter": null,
+     "citation_url": null,
+     "part": "1",
+     "title": 10
+    },
+    {
+     "chapter": null,
+     "citation_url": null,
+     "part": "2",
+     "title": 10
+    },
+    {
+     "chapter": null,
+     "citation_url": null,
+     "part": "50",
+     "title": 10
+    },
+    {
+     "chapter": null,
+     "citation_url": null,
+     "part": "52",
+     "title": 10
+    },
+    {
+     "chapter": null,
+     "citation_url": null,
+     "part": "53",
+     "title": 10
+    },
+    {
+     "chapter": null,
+     "citation_url": null,
+     "part": "54",
+     "title": 10
+    }
+   ],
+   "significant": null,
+   "html_url": "https://www.federalregister.gov/documents/2026/12/15/2026-25489/advisory-committee-on-reactor-safeguards-correction",
+   "pdf_url": "https://www.govinfo.gov/content/pkg/FR-2026-12-15/pdf/2026-25489.pdf",
+   "raw_text_url": "https://www.federalregister.gov/documents/full_text/text/2026/12/15/2026-25489.txt",
+   "citation": "91 FR 82715",
+   "topics": [],
+   "correction_of": null,
+   "president": {
+    "identifier": "donald-trump",
+    "name": "Donald Trump"
+   },
+   "executive_order_number": null
+  },
+  {
+   "document_number": "2026-25488",
+   "title": "Advisory Committee on Reactor Safeguards; Correction",
+   "type": "Rule",
+   "subtype": null,
+   "publication_date": "2026-12-15",
+   "effective_on": "2027-02-01",
+   "comments_close_on": null,
+   "abstract": "The U.S. Nuclear Regulatory Commission (NRC) is correcting a direct final rule that appeared in the Federal Register on November 17, 2026. This document makes corrections to the preamble and corrects amendatory instructions to accurately reflect the scope of the amendment.",
+   "action": "Direct final rule; correction.",
+   "dates": "This correction is effective on February 1, 2027.",
+   "agencies": [
+    {
+     "raw_name": "NUCLEAR REGULATORY COMMISSION",
+     "name": "Nuclear Regulatory Commission",
+     "id": 383,
+     "url": "https://www.federalregister.gov/agencies/nuclear-regulatory-commission",
+     "json_url": "https://www.federalregister.gov/api/v1/agencies/383",
+     "parent_id": null,
+     "slug": "nuclear-regulatory-commission"
+    }
+   ],
+   "docket_ids": [
+    "NRC-2025-0974"
+   ],
+   "regulation_id_numbers": [
+    "3150-AL43"
+   ],
+   "cfr_references": [
+    {
+     "chapter": null,
+     "citation_url": null,
+     "part": "1",
+     "title": 10
+    },
+    {
+     "chapter": null,
+     "citation_url": null,
+     "part": "2",
+     "title": 10
+    },
+    {
+     "chapter": null,
+     "citation_url": null,
+     "part": "50",
+     "title": 10
+    },
+    {
+     "chapter": null,
+     "citation_url": null,
+     "part": "52",
+     "title": 10
+    },
+    {
+     "chapter": null,
+     "citation_url": null,
+     "part": "53",
+     "title": 10
+    },
+    {
+     "chapter": null,
+     "citation_url": null,
+     "part": "54",
+     "title": 10
+    }
+   ],
+   "significant": null,
+   "html_url": "https://www.federalregister.gov/documents/2026/12/15/2026-25488/advisory-committee-on-reactor-safeguards-correction",
+   "pdf_url": "https://www.govinfo.gov/content/pkg/FR-2026-12-15/pdf/2026-25488.pdf",
+   "raw_text_url": "https://www.federalregister.gov/documents/full_text/text/2026/12/15/2026-25488.txt",
+   "citation": "91 FR 82642",
+   "topics": [],
+   "correction_of": null,
+   "president": {
+    "identifier": "donald-trump",
+    "name": "Donald Trump"
+   },
+   "executive_order_number": null
+  },
+  {
+   "document_number": "2026-23343",
+   "title": "Advisory Committee on Reactor Safeguards Functions",
+   "type": "Rule",
+   "subtype": null,
+   "publication_date": "2026-11-17",
+   "effective_on": "2027-02-01",
+   "comments_close_on": "2026-12-17",
+   "abstract": "The U.S. Nuclear Regulatory Commission (NRC) is amending its regulations in response to section 4.(b) of Executive Order (E.O.) 14300, \"Ordering the Reform of the Nuclear Regulatory Commission.\" Specifically, this direct final rule revises the NRC's regulations to reduce the personnel and functions of the Advisory Committee on Reactor Safeguards (ACRS) to the minimum necessary to fulfill the ACRS's statutory obligations.",
+   "action": "Direct final rule.",
+   "dates": "The final rule is effective on February 1, 2027, unless significant adverse comments are received. Comments must be submitted electronically using https://www.regulations.gov by 11:59 p.m. eastern time on December 17, 2026. If the direct final rule is withdrawn as a result of such comments, timely notice of the withdrawal will be published in the Federal Register. Comments received on this direct final rule will also be considered to be comments on the companion proposed rule published in the Proposed Rules section of this issue of the Federal Register.",
+   "agencies": [
+    {
+     "raw_name": "NUCLEAR REGULATORY COMMISSION",
+     "name": "Nuclear Regulatory Commission",
+     "id": 383,
+     "url": "https://www.federalregister.gov/agencies/nuclear-regulatory-commission",
+     "json_url": "https://www.federalregister.gov/api/v1/agencies/383",
+     "parent_id": null,
+     "slug": "nuclear-regulatory-commission"
+    }
+   ],
+   "docket_ids": [
+    "NRC-2025-0974"
+   ],
+   "regulation_id_numbers": [
+    "3150-AL43"
+   ],
+   "cfr_references": [
+    {
+     "chapter": null,
+     "citation_url": null,
+     "part": "1",
+     "title": 10
+    },
+    {
+     "chapter": null,
+     "citation_url": null,
+     "part": "2",
+     "title": 10
+    },
+    {
+     "chapter": null,
+     "citation_url": null,
+     "part": "50",
+     "title": 10
+    },
+    {
+     "chapter": null,
+     "citation_url": null,
+     "part": "52",
+     "title": 10
+    },
+    {
+     "chapter": null,
+     "citation_url": null,
+     "part": "53",
+     "title": 10
+    },
+    {
+     "chapter": null,
+     "citation_url": null,
+     "part": "54",
+     "title": 10
+    }
+   ],
+   "significant": null,
+   "html_url": "https://www.federalregister.gov/documents/2026/11/17/2026-23343/advisory-committee-on-reactor-safeguards-functions",
+   "pdf_url": "https://www.govinfo.gov/content/pkg/FR-2026-11-17/pdf/2026-23343.pdf",
+   "raw_text_url": "https://www.federalregister.gov/documents/full_text/text/2026/11/17/2026-23343.txt",
+   "citation": "91 FR 73647",
+   "topics": [
+    "Administrative practice and procedure",
+    "Antitrust",
+    "Classified information",
+    "Confidential business information",
+    "Education",
+    "Environmental protection",
+    "Fees",
+    "Fire prevention",
+    "Flags",
+    "Freedom of information",
+    "Hazardous waste",
+    "Intergovernmental relations",
+    "Nuclear energy",
+    "Nuclear materials",
+    "Nuclear power plants and reactors",
+    "Organization and functions (Government agencies)",
+    "Penalties",
+    "Radiation protection",
+    "Reporting and recordkeeping requirements",
+    "Seals and insignia",
+    "Sex discrimination",
+    "Waste treatment and disposal",
+    "Whistleblowing"
+   ],
+   "correction_of": null,
+   "president": {
+    "identifier": "donald-trump",
+    "name": "Donald Trump"
+   },
+   "executive_order_number": null
+  },
+  {
+   "document_number": "2026-23342",
+   "title": "Advisory Committee on Reactor Safeguards Functions",
+   "type": "Proposed Rule",
+   "subtype": null,
+   "publication_date": "2026-11-17",
+   "effective_on": null,
+   "comments_close_on": "2026-12-17",
+   "abstract": "The U.S. Nuclear Regulatory Commission (NRC) is proposing to amend its regulations in response to Section 4.(b) of Executive Order (E.O.) 14300, \"Ordering the Reform of the Nuclear Regulatory Commission.\" Specifically, this proposed rule revises the NRC's regulations to reduce the personnel and functions of the Advisory Committee on Reactor Safeguards (ACRS) to the minimum necessary to fulfill the ACRS's statutory obligations.",
+   "action": "Proposed rule.",
+   "dates": "Comments must be submitted using https://www.regulations.gov by 11:59 p.m. eastern time on December 17, 2026. Please include Docket ID NRC-2025-0974 in your comment submission.",
+   "agencies": [
+    {
+     "raw_name": "NUCLEAR REGULATORY COMMISSION",
+     "name": "Nuclear Regulatory Commission",
+     "id": 383,
+     "url": "https://www.federalregister.gov/agencies/nuclear-regulatory-commission",
+     "json_url": "https://www.federalregister.gov/api/v1/agencies/383",
+     "parent_id": null,
+     "slug": "nuclear-regulatory-commission"
+    }
+   ],
+   "docket_ids": [
+    "NRC-2025-0974"
+   ],
+   "regulation_id_numbers": [
+    "3150-AL43"
+   ],
+   "cfr_references": [
+    {
+     "chapter": null,
+     "citation_url": null,
+     "part": "1",
+     "title": 10
+    },
+    {
+     "chapter": null,
+     "citation_url": null,
+     "part": "2",
+     "title": 10
+    },
+    {
+     "chapter": null,
+     "citation_url": null,
+     "part": "50",
+     "title": 10
+    },
+    {
+     "chapter": null,
+     "citation_url": null,
+     "part": "52",
+     "title": 10
+    },
+    {
+     "chapter": null,
+     "citation_url": null,
+     "part": "53",
+     "title": 10
+    },
+    {
+     "chapter": null,
+     "citation_url": null,
+     "part": "54",
+     "title": 10
+    }
+   ],
+   "significant": null,
+   "html_url": "https://www.federalregister.gov/documents/2026/11/17/2026-23342/advisory-committee-on-reactor-safeguards-functions",
+   "pdf_url": "https://www.govinfo.gov/content/pkg/FR-2026-11-17/pdf/2026-23342.pdf",
+   "raw_text_url": "https://www.federalregister.gov/documents/full_text/text/2026/11/17/2026-23342.txt",
+   "citation": "91 FR 73703",
+   "topics": [],
+   "correction_of": null,
+   "president": {
+    "identifier": "donald-trump",
+    "name": "Donald Trump"
+   },
+   "executive_order_number": null
+  }
+ ]
+}

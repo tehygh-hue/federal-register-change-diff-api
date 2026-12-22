@@ -1,0 +1,196 @@
+{
+ "description": "Documents associated with RIN 2137-AF45 - Pipeline Safety: Amendments to Liquefied Natural Gas Facilities",
+ "count": 3,
+ "total_pages": 1,
+ "results": [
+  {
+   "document_number": "2026-25324",
+   "title": "Pipeline Safety: Amendments to Liquefied Natural Gas Facilities; Extension of Comment Period",
+   "type": "Proposed Rule",
+   "subtype": null,
+   "publication_date": "2026-12-14",
+   "effective_on": null,
+   "comments_close_on": "2027-01-19",
+   "abstract": "On November 3, 2026, PHMSA published a notice of proposed rulemaking (NPRM), titled \"Pipeline Safety: Amendments to Liquefied Natural Gas Facilities,\" in the Federal Register which proposes updates to regulations for liquefied natural gas (LNG) facilities by incorporating by reference the most recent industry safety standards and making other changes to account for more than two decades of improvements and technological advancements. The rulemaking also responds to Congressional mandates directing PHMSA to integrate risk- based regulatory approaches for certain LNG facilities. PHMSA originally scheduled the public comment period for the proposed rule to close on January 4, 2027. PHMSA received two requests from three stakeholders to extend the comment period an additional 30 days. Based on those requests, PHMSA is extending the comment period an additional 15 days, from January 4, 2027 to January 19, 2027.",
+   "action": "Notice of proposed rulemaking (NPRM); extension of comment period.",
+   "dates": "The closing date for filing comments on the NPRM is January 19, 2027.",
+   "agencies": [
+    {
+     "raw_name": "DEPARTMENT OF TRANSPORTATION",
+     "name": "Transportation Department",
+     "id": 492,
+     "url": "https://www.federalregister.gov/agencies/transportation-department",
+     "json_url": "https://www.federalregister.gov/api/v1/agencies/492",
+     "parent_id": null,
+     "slug": "transportation-department"
+    },
+    {
+     "raw_name": "Pipeline and Hazardous Materials Safety Administration",
+     "name": "Pipeline and Hazardous Materials Safety Administration",
+     "id": 408,
+     "url": "https://www.federalregister.gov/agencies/pipeline-and-hazardous-materials-safety-administration",
+     "json_url": "https://www.federalregister.gov/api/v1/agencies/408",
+     "parent_id": 492,
+     "slug": "pipeline-and-hazardous-materials-safety-administration"
+    }
+   ],
+   "docket_ids": [
+    "Docket No. PHMSA-2019-0091"
+   ],
+   "regulation_id_numbers": [
+    "2137-AF45"
+   ],
+   "cfr_references": [
+    {
+     "chapter": null,
+     "citation_url": null,
+     "part": "191",
+     "title": 49
+    },
+    {
+     "chapter": null,
+     "citation_url": null,
+     "part": "193",
+     "title": 49
+    }
+   ],
+   "significant": true,
+   "html_url": "https://www.federalregister.gov/documents/2026/12/14/2026-25324/pipeline-safety-amendments-to-liquefied-natural-gas-facilities-extension-of-comment-period",
+   "pdf_url": "https://www.govinfo.gov/content/pkg/FR-2026-12-14/pdf/2026-25324.pdf",
+   "raw_text_url": "https://www.federalregister.gov/documents/full_text/text/2026/12/14/2026-25324.txt",
+   "citation": "91 FR 82180",
+   "topics": [],
+   "correction_of": null,
+   "president": {
+    "identifier": "donald-trump",
+    "name": "Donald Trump"
+   },
+   "executive_order_number": null
+  },
+  {
+   "document_number": "2026-22396",
+   "title": "Pipeline Safety: Amendments to Liquefied Natural Gas Facilities",
+   "type": "Proposed Rule",
+   "subtype": null,
+   "publication_date": "2026-11-03",
+   "effective_on": null,
+   "comments_close_on": "2027-01-04",
+   "abstract": "PHMSA proposes updating its regulations for liquefied natural gas (LNG) facilities to incorporate by reference the most recent industry safety standards and to make other changes to account for more than two decades of improvements and technological advancements. This rulemaking also responds to congressional mandates directing PHMSA to integrate risk-based regulatory approaches for certain LNG facilities.",
+   "action": "Notice of proposed rulemaking (NPRM).",
+   "dates": "Comments on this NPRM must be submitted by January 4, 2027. A public meeting of PHMSA's statutory advisory committees will be held on a date to be announced in the Federal Register.",
+   "agencies": [
+    {
+     "raw_name": "DEPARTMENT OF TRANSPORTATION",
+     "name": "Transportation Department",
+     "id": 492,
+     "url": "https://www.federalregister.gov/agencies/transportation-department",
+     "json_url": "https://www.federalregister.gov/api/v1/agencies/492",
+     "parent_id": null,
+     "slug": "transportation-department"
+    },
+    {
+     "raw_name": "Pipeline and Hazardous Materials Safety Administration",
+     "name": "Pipeline and Hazardous Materials Safety Administration",
+     "id": 408,
+     "url": "https://www.federalregister.gov/agencies/pipeline-and-hazardous-materials-safety-administration",
+     "json_url": "https://www.federalregister.gov/api/v1/agencies/408",
+     "parent_id": 492,
+     "slug": "pipeline-and-hazardous-materials-safety-administration"
+    }
+   ],
+   "docket_ids": [
+    "Docket No. PHMSA-2019-0091"
+   ],
+   "regulation_id_numbers": [
+    "2137-AF45"
+   ],
+   "cfr_references": [
+    {
+     "chapter": null,
+     "citation_url": null,
+     "part": "191",
+     "title": 49
+    },
+    {
+     "chapter": null,
+     "citation_url": null,
+     "part": "193",
+     "title": 49
+    }
+   ],
+   "significant": true,
+   "html_url": "https://www.federalregister.gov/documents/2026/11/03/2026-22396/pipeline-safety-amendments-to-liquefied-natural-gas-facilities",
+   "pdf_url": "https://www.govinfo.gov/content/pkg/FR-2026-11-03/pdf/2026-22396.pdf",
+   "raw_text_url": "https://www.federalregister.gov/documents/full_text/text/2026/11/03/2026-22396.txt",
+   "citation": "91 FR 69314",
+   "topics": [
+    "Incorporation by reference",
+    "Pipeline safety"
+   ],
+   "correction_of": null,
+   "president": {
+    "identifier": "donald-trump",
+    "name": "Donald Trump"
+   },
+   "executive_order_number": null
+  },
+  {
+   "document_number": "2025-07606",
+   "title": "Pipeline Safety: Amendments to Liquefied Natural Gas Facilities",
+   "type": "Proposed Rule",
+   "subtype": null,
+   "publication_date": "2025-05-05",
+   "effective_on": null,
+   "comments_close_on": "2025-07-07",
+   "abstract": "PHMSA is publishing this advance notice of proposed rulemaking (ANPRM) to solicit stakeholder feedback on potential amendments to the pipeline safety regulations governing liquefied natural gas (LNG).",
+   "action": "Advance notice of proposed rulemaking (ANPRM).",
+   "dates": "Comments on this ANPRM must be submitted by July 7, 2025.",
+   "agencies": [
+    {
+     "raw_name": "DEPARTMENT OF TRANSPORTATION",
+     "name": "Transportation Department",
+     "id": 492,
+     "url": "https://www.federalregister.gov/agencies/transportation-department",
+     "json_url": "https://www.federalregister.gov/api/v1/agencies/492",
+     "parent_id": null,
+     "slug": "transportation-department"
+    },
+    {
+     "raw_name": "Pipeline and Hazardous Materials Safety Administration",
+     "name": "Pipeline and Hazardous Materials Safety Administration",
+     "id": 408,
+     "url": "https://www.federalregister.gov/agencies/pipeline-and-hazardous-materials-safety-administration",
+     "json_url": "https://www.federalregister.gov/api/v1/agencies/408",
+     "parent_id": 492,
+     "slug": "pipeline-and-hazardous-materials-safety-administration"
+    }
+   ],
+   "docket_ids": [
+    "Docket No. PHMSA-2019-0091"
+   ],
+   "regulation_id_numbers": [
+    "2137-AF45"
+   ],
+   "cfr_references": [
+    {
+     "chapter": null,
+     "citation_url": null,
+     "part": "193",
+     "title": 49
+    }
+   ],
+   "significant": true,
+   "html_url": "https://www.federalregister.gov/documents/2025/05/05/2025-07606/pipeline-safety-amendments-to-liquefied-natural-gas-facilities",
+   "pdf_url": "https://www.govinfo.gov/content/pkg/FR-2025-05-05/pdf/2025-07606.pdf",
+   "raw_text_url": "https://www.federalregister.gov/documents/full_text/text/2025/05/05/2025-07606.txt",
+   "citation": "90 FR 18949",
+   "topics": [],
+   "correction_of": null,
+   "president": {
+    "identifier": "donald-trump",
+    "name": "Donald Trump"
+   },
+   "executive_order_number": null
+  }
+ ]
+}

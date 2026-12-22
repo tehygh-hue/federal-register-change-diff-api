@@ -1,0 +1,885 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Federal Register Change-Diff Decision API",
+    "description": "\n**Detect what actually changed in a U.S. federal rulemaking — effective dates, comment deadlines,\ndelays, corrections — and get one compliance-urgency score an AI agent or regulatory team can act on.**\n\nFederal Register Change-Diff Decision API sits on top of the **official, keyless Federal Register API v1**\n(public-domain U.S. government data). Instead of returning another search list, it groups documents into\n**rulemaking families** (RIN → docket → document), compares each document against the earlier document in its\nfamily and returns **typed change events + day deltas + a 0–100 `compliance_urgency_score`**.\n\n### What you get\n\n- **`change_types[]`** — `effective_date_changed`, `comment_deadline_changed`, `delay_notice`, `correction`,\n  `new` (first document in the family timeline), `related_action` (follow-up in the same family).\n- **`effective_date_change` / `comment_deadline_change`** — previous date, current date, `delta_days`,\n  `direction` (`delayed` / `accelerated`, `extended` / `shortened`) and the source document.\n- **`compliance_urgency_score` (0–100)** + `urgency_band`\n  (`critical` 85–100 · `high` 60–84 · `medium` 40–59 · `low` 20–39 · `informational` 0–19) with an auditable\n  `urgency.components` breakdown:\n  `score = min(100, base_event + timing_pressure + scope_boost)`\n  - `base_event`: effective date accelerated 50 · delayed 45 · comment deadline shortened 55 · extended 30 ·\n    delay notice 45 · correction 35 · new 20 · related action 15 (strongest event wins)\n  - `timing_pressure`: days remaining to the effective date (in effect 20 · 0–7 d 50 · 8–14 d 40 · 15–30 d 28 ·\n    31–60 d 15 · 61–90 d 8 · 90+ d 0) or to the comment deadline (0–3 d 45 · 4–7 d 35 · 8–14 d 22 · 15–30 d 12 ·\n    31–60 d 5 · 60+ d 0) — the larger applies\n  - `scope_boost`: E.O. 12866 significant +15 · final rule (RULE) +5 (cap 20)\n- **`action_required`** — `ACT_NOW` → `REVIEW_NOW` → `PLAN_ACTION` → `MONITOR` → `INFORMATIONAL` with concrete steps.\n- **`days_until_effective` / `effective_status`** and **`days_until_comment_close` / `comment_status`** on every record.\n- **`rin_ids` / `docket_ids` / `cfr_references` / `agencies`** for routing to the right owner, plus `html_url`,\n  `pdf_url`, `citation` and an abstract/action excerpt.\n\n### Endpoints\n\n| Method | Path | operationId (MCP tool name) | Purpose |\n| --- | --- | --- | --- |\n| GET | `/health` | `health_check` | Liveness probe |\n| GET | `/` | `service_index` | Service metadata, scoring model, endpoint list |\n| GET | `/v1/changes` | `federal_register_changes` | Changed / new documents in a publication window, ranked by compliance urgency |\n| GET | `/v1/rin-timeline` | `rin_change_timeline` | Full document timeline for one RIN with per-document diffs and deltas |\n| GET | `/v1/deadlines` | `regulatory_deadline_radar` | Upcoming effective dates and comment deadlines within N days |\n\n### How the diff works (stateless)\n\n1. Pull documents from `documents.json` for the requested window (default 30 days, RULE + PRORULE).\n2. Group them into **rulemaking families**: the RIN (regulation identifier number); when one RIN carries two or\n   more different dockets in the batch (umbrella RINs such as FAA Airworthiness Directives) the family is split\n   by docket; otherwise the primary docket; otherwise the document itself.\n3. Walk each family chronologically and diff `effective_on` / `comments_close_on` against the previous\n   non-empty value; flag delay/postponement/stay/suspend/withdraw/rescind/vacatur/defer/toll language (plus\n   extension/reopen of a comment period, deadline or effective date) as `delay_notice`, and correction documents\n   (`correction_of` set or action/title ending in \"Correction\") as `correction`.\n4. For families with only one document inside the window, `/v1/changes` looks up the earlier history by RIN\n   (or docket) — bounded by `max_history_lookups` (default 40) — so a delay notice published today is still\n   diffed against the rule it delays.\n5. Score with the deterministic model above and sort by urgency. Records whose structured date conflicts with the\n   document wording carry `data_warnings[]` plus the raw `dates_text` / `action`.\n\n### Notes and honest limits\n\n- **Informational only — not legal advice.** Always verify against the linked Federal Register document.\n- Dates are whatever the Federal Register API publishes (it can be empty, or a proposed-rule correction can set its\n  own effective date). Deltas are computed from those published fields; a missing date is never invented.\n- `/v1/deadlines` comment deadlines are scanned locally from documents published in the last `lookback_days`\n  (default 60) days and selected document types (default RULE, PRORULE) — the Federal Register API has no\n  comment-close-date filter. Effective dates use the API's own `conditions[effective_date]` filter.\n- Public-domain U.S. government data from the official Federal Register API; no login, no API key.\n  Independent tool, not affiliated with the U.S. Office of the Federal Register or GPO.\n",
+    "contact": {
+      "name": "Federal Register Change-Diff Decision API"
+    },
+    "license": {
+      "name": "Commercial API - RapidAPI / API.market listing"
+    },
+    "version": "1.0.0"
+  },
+  "servers": [
+    {
+      "url": "/",
+      "description": "Current host (RapidAPI / API.market gateway or direct deployment)"
+    }
+  ],
+  "paths": {
+    "/": {
+      "get": {
+        "tags": [
+          "health"
+        ],
+        "summary": "Service index",
+        "description": "Service metadata, version, endpoint list, scoring model and usage notes.",
+        "operationId": "service_index",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "type": "object",
+                  "title": "Response Service Index"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/health": {
+      "get": {
+        "tags": [
+          "health"
+        ],
+        "summary": "Health check",
+        "description": "Liveness probe. Returns status, service name, version and the live source list.",
+        "operationId": "health_check",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "type": "object",
+                  "title": "Response Health Check"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/changes": {
+      "get": {
+        "tags": [
+          "changes"
+        ],
+        "summary": "Recent Federal Register changes ranked by compliance urgency",
+        "description": "Scan documents published in a window (default: last 30 days, document types RULE + PRORULE), group them into rulemaking families (RIN -> docket -> document), diff each document's `effective_on` and `comments_close_on` against the earlier document in its family, classify change types (`effective_date_changed`, `comment_deadline_changed`, `delay_notice`, `correction`, `new`, `related_action`), compute day deltas and a `compliance_urgency_score` (0-100), and return the records sorted by urgency. Single-document families are diffed against their RIN/docket history when `resolve_history` is true (bounded by `max_history_lookups`).",
+        "operationId": "federal_register_changes",
+        "parameters": [
+          {
+            "name": "rin",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "maxLength": 20
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Filter to one RIN (regulation identifier number), e.g. `3076-AA32`.",
+              "examples": [
+                "3076-AA32"
+              ],
+              "title": "Rin"
+            },
+            "description": "Filter to one RIN (regulation identifier number), e.g. `3076-AA32`."
+          },
+          {
+            "name": "agency",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "maxLength": 300
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Agency slug(s), comma-separated — e.g. `transportation-department` or `securities-and-exchange-commission,commodity-futures-trading-commission`.",
+              "title": "Agency"
+            },
+            "description": "Agency slug(s), comma-separated — e.g. `transportation-department` or `securities-and-exchange-commission,commodity-futures-trading-commission`."
+          },
+          {
+            "name": "cfr_title",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "integer",
+                  "maximum": 50,
+                  "minimum": 1
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "CFR title number filter (e.g. 29 for 29 CFR).",
+              "title": "Cfr Title"
+            },
+            "description": "CFR title number filter (e.g. 29 for 29 CFR)."
+          },
+          {
+            "name": "cfr_part",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "maxLength": 20
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "CFR part filter (use with `cfr_title`).",
+              "title": "Cfr Part"
+            },
+            "description": "CFR part filter (use with `cfr_title`)."
+          },
+          {
+            "name": "keyword",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "maxLength": 120
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Full-text phrase filter (quoted, Federal Register search).",
+              "title": "Keyword"
+            },
+            "description": "Full-text phrase filter (quoted, Federal Register search)."
+          },
+          {
+            "name": "document_type",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "description": "Comma-separated Federal Register document types: RULE, PRORULE, NOTICE, PRESDOC or ALL. Default `RULE,PRORULE`.",
+              "default": "RULE,PRORULE",
+              "title": "Document Type"
+            },
+            "description": "Comma-separated Federal Register document types: RULE, PRORULE, NOTICE, PRESDOC or ALL. Default `RULE,PRORULE`."
+          },
+          {
+            "name": "days",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 365,
+              "minimum": 1,
+              "description": "Publication window length in days ending at `until` (default 30). Ignored when `since` is given.",
+              "default": 30,
+              "title": "Days"
+            },
+            "description": "Publication window length in days ending at `until` (default 30). Ignored when `since` is given."
+          },
+          {
+            "name": "since",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "format": "date"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Window start publication date (YYYY-MM-DD). Overrides `days`.",
+              "title": "Since"
+            },
+            "description": "Window start publication date (YYYY-MM-DD). Overrides `days`."
+          },
+          {
+            "name": "until",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "format": "date"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Window end publication date (YYYY-MM-DD). Default: reference date (`as_of` or today ET).",
+              "title": "Until"
+            },
+            "description": "Window end publication date (YYYY-MM-DD). Default: reference date (`as_of` or today ET)."
+          },
+          {
+            "name": "significant_only",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "boolean",
+              "description": "Only E.O. 12866 significant documents.",
+              "default": false,
+              "title": "Significant Only"
+            },
+            "description": "Only E.O. 12866 significant documents."
+          },
+          {
+            "name": "change_type",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Comma-separated change-type filter: new, related_action, effective_date_changed, comment_deadline_changed, delay_notice, correction.",
+              "examples": [
+                "effective_date_changed,comment_deadline_changed,delay_notice,correction"
+              ],
+              "title": "Change Type"
+            },
+            "description": "Comma-separated change-type filter: new, related_action, effective_date_changed, comment_deadline_changed, delay_notice, correction."
+          },
+          {
+            "name": "min_urgency",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 100,
+              "minimum": 0,
+              "description": "Only return documents with compliance_urgency_score >= this value.",
+              "default": 0,
+              "title": "Min Urgency"
+            },
+            "description": "Only return documents with compliance_urgency_score >= this value."
+          },
+          {
+            "name": "resolve_history",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "boolean",
+              "description": "For families with a single document in the window, look up earlier family history (by RIN or docket) to diff against.",
+              "default": true,
+              "title": "Resolve History"
+            },
+            "description": "For families with a single document in the window, look up earlier family history (by RIN or docket) to diff against."
+          },
+          {
+            "name": "max_history_lookups",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 50,
+              "minimum": 0,
+              "description": "Maximum upstream history lookups when resolve_history is true (default 40, 0 disables them).",
+              "default": 40,
+              "title": "Max History Lookups"
+            },
+            "description": "Maximum upstream history lookups when resolve_history is true (default 40, 0 disables them)."
+          },
+          {
+            "name": "max_documents",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 500,
+              "minimum": 1,
+              "description": "Maximum Federal Register documents scanned in the window (default 500).",
+              "default": 500,
+              "title": "Max Documents"
+            },
+            "description": "Maximum Federal Register documents scanned in the window (default 500)."
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 100,
+              "minimum": 1,
+              "description": "Maximum change records returned (default 25).",
+              "default": 25,
+              "title": "Limit"
+            },
+            "description": "Maximum change records returned (default 25)."
+          },
+          {
+            "name": "as_of",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "format": "date"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Reference date for days-remaining math (YYYY-MM-DD). Default: today in U.S. Eastern Time.",
+              "title": "As Of"
+            },
+            "description": "Reference date for days-remaining math (YYYY-MM-DD). Default: today in U.S. Eastern Time."
+          },
+          {
+            "name": "X-RapidAPI-Proxy-Secret",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Rapidapi-Proxy-Secret"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Summary counts, urgency-ranked change records (change_types, date deltas, compliance_urgency_score, urgency band/breakdown, action_required) and evidence.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true,
+                  "title": "Response Federal Register Changes"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/rin-timeline": {
+      "get": {
+        "tags": [
+          "rin-timeline"
+        ],
+        "summary": "Document timeline and change diffs for one RIN",
+        "description": "Return every document published under one RIN (regulation identifier number) in chronological order, with `change_types`, `effective_date_change` / `comment_deadline_change` (previous, current, delta_days, direction), `compliance_urgency_score` per document, a `changes[]` list of documents that actually moved a date (or are delay/correction notices), `latest_change` and a `summary` with the current effective-date and comment-period status. Pass `docket` to narrow an umbrella RIN (e.g. FAA Airworthiness Directives) to one rulemaking.",
+        "operationId": "rin_change_timeline",
+        "parameters": [
+          {
+            "name": "rin",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 7,
+              "maxLength": 12,
+              "description": "Regulation identifier number (RIN) — 4 digits, hyphen, 2 letters, 2 digits. Example: `3076-AA32`.",
+              "examples": [
+                "3076-AA32"
+              ],
+              "title": "Rin"
+            },
+            "description": "Regulation identifier number (RIN) — 4 digits, hyphen, 2 letters, 2 digits. Example: `3076-AA32`."
+          },
+          {
+            "name": "docket",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "maxLength": 60
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Optional docket ID filter (e.g. `FAA-2026-15302`) to narrow an umbrella RIN to one rulemaking.",
+              "title": "Docket"
+            },
+            "description": "Optional docket ID filter (e.g. `FAA-2026-15302`) to narrow an umbrella RIN to one rulemaking."
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 200,
+              "minimum": 1,
+              "description": "Maximum documents fetched (newest first), default 100.",
+              "default": 100,
+              "title": "Limit"
+            },
+            "description": "Maximum documents fetched (newest first), default 100."
+          },
+          {
+            "name": "min_urgency",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 100,
+              "minimum": 0,
+              "description": "Only return `changes[]` records with compliance_urgency_score >= this value.",
+              "default": 0,
+              "title": "Min Urgency"
+            },
+            "description": "Only return `changes[]` records with compliance_urgency_score >= this value."
+          },
+          {
+            "name": "as_of",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "format": "date"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Reference date for days-remaining math (YYYY-MM-DD). Default: today in U.S. Eastern Time.",
+              "title": "As Of"
+            },
+            "description": "Reference date for days-remaining math (YYYY-MM-DD). Default: today in U.S. Eastern Time."
+          },
+          {
+            "name": "X-RapidAPI-Proxy-Secret",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Rapidapi-Proxy-Secret"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "RIN summary, latest change, changed documents and the full compact timeline.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true,
+                  "title": "Response Rin Change Timeline"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/deadlines": {
+      "get": {
+        "tags": [
+          "deadlines"
+        ],
+        "summary": "Upcoming effective dates and comment deadlines",
+        "description": "Deadline radar for the next `days_ahead` days: `effective_deadlines[]` (documents whose published `effective_on` falls inside the window — from the Federal Register API's effective-date filter) and `comment_deadlines[]` (documents with an open comment period closing inside the window — scanned from documents published in the last `lookback_days` days). Every item carries `deadline_type`, `deadline_date`, `days_remaining`, `compliance_urgency_score`, `urgency_band`, the auditable `urgency` breakdown and `action_required` steps, sorted by urgency then by date.",
+        "operationId": "regulatory_deadline_radar",
+        "parameters": [
+          {
+            "name": "days_ahead",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 180,
+              "minimum": 1,
+              "description": "How many days ahead to look for deadlines (default 30).",
+              "default": 30,
+              "title": "Days Ahead"
+            },
+            "description": "How many days ahead to look for deadlines (default 30)."
+          },
+          {
+            "name": "lookback_days",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 180,
+              "minimum": 7,
+              "description": "How far back to scan publications for open comment periods (default 60).",
+              "default": 60,
+              "title": "Lookback Days"
+            },
+            "description": "How far back to scan publications for open comment periods (default 60)."
+          },
+          {
+            "name": "agency",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "maxLength": 300
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Agency slug(s), comma-separated.",
+              "title": "Agency"
+            },
+            "description": "Agency slug(s), comma-separated."
+          },
+          {
+            "name": "cfr_title",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "integer",
+                  "maximum": 50,
+                  "minimum": 1
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "CFR title number filter.",
+              "title": "Cfr Title"
+            },
+            "description": "CFR title number filter."
+          },
+          {
+            "name": "cfr_part",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "maxLength": 20
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "CFR part filter (use with `cfr_title`).",
+              "title": "Cfr Part"
+            },
+            "description": "CFR part filter (use with `cfr_title`)."
+          },
+          {
+            "name": "keyword",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "maxLength": 120
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Full-text phrase filter.",
+              "title": "Keyword"
+            },
+            "description": "Full-text phrase filter."
+          },
+          {
+            "name": "rin",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "maxLength": 20
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Filter to one RIN (e.g. `3076-AA32`).",
+              "title": "Rin"
+            },
+            "description": "Filter to one RIN (e.g. `3076-AA32`)."
+          },
+          {
+            "name": "document_type",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "description": "Comma-separated Federal Register document types: RULE, PRORULE, NOTICE, PRESDOC or ALL. Default `RULE,PRORULE`.",
+              "default": "RULE,PRORULE",
+              "title": "Document Type"
+            },
+            "description": "Comma-separated Federal Register document types: RULE, PRORULE, NOTICE, PRESDOC or ALL. Default `RULE,PRORULE`."
+          },
+          {
+            "name": "significant_only",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "boolean",
+              "description": "Only E.O. 12866 significant documents.",
+              "default": false,
+              "title": "Significant Only"
+            },
+            "description": "Only E.O. 12866 significant documents."
+          },
+          {
+            "name": "include_effective",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "boolean",
+              "description": "Include effective-date deadlines.",
+              "default": true,
+              "title": "Include Effective"
+            },
+            "description": "Include effective-date deadlines."
+          },
+          {
+            "name": "include_comment",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "boolean",
+              "description": "Include comment-period deadlines.",
+              "default": true,
+              "title": "Include Comment"
+            },
+            "description": "Include comment-period deadlines."
+          },
+          {
+            "name": "min_urgency",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 100,
+              "minimum": 0,
+              "description": "Only return items with compliance_urgency_score >= this value.",
+              "default": 0,
+              "title": "Min Urgency"
+            },
+            "description": "Only return items with compliance_urgency_score >= this value."
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 100,
+              "minimum": 1,
+              "description": "Maximum items per deadline list (default 25).",
+              "default": 25,
+              "title": "Limit"
+            },
+            "description": "Maximum items per deadline list (default 25)."
+          },
+          {
+            "name": "as_of",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "format": "date"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Reference date for days-remaining math (YYYY-MM-DD). Default: today in U.S. Eastern Time.",
+              "title": "As Of"
+            },
+            "description": "Reference date for days-remaining math (YYYY-MM-DD). Default: today in U.S. Eastern Time."
+          },
+          {
+            "name": "X-RapidAPI-Proxy-Secret",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Rapidapi-Proxy-Secret"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Urgency-ranked effective-date and comment-period deadlines with summary counts and evidence.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true,
+                  "title": "Response Regulatory Deadline Radar"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "HTTPValidationError": {
+        "properties": {
+          "detail": {
+            "items": {
+              "$ref": "#/components/schemas/ValidationError"
+            },
+            "type": "array",
+            "title": "Detail"
+          }
+        },
+        "type": "object",
+        "title": "HTTPValidationError"
+      },
+      "ValidationError": {
+        "properties": {
+          "loc": {
+            "items": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "integer"
+                }
+              ]
+            },
+            "type": "array",
+            "title": "Location"
+          },
+          "msg": {
+            "type": "string",
+            "title": "Message"
+          },
+          "type": {
+            "type": "string",
+            "title": "Error Type"
+          },
+          "input": {
+            "title": "Input"
+          },
+          "ctx": {
+            "type": "object",
+            "title": "Context"
+          }
+        },
+        "type": "object",
+        "required": [
+          "loc",
+          "msg",
+          "type"
+        ],
+        "title": "ValidationError"
+      }
+    }
+  },
+  "tags": [
+    {
+      "name": "health",
+      "description": "Liveness and service info"
+    },
+    {
+      "name": "changes",
+      "description": "Change-diff across recent Federal Register documents (ranked by urgency)"
+    },
+    {
+      "name": "rin-timeline",
+      "description": "Timeline and per-document diffs for one RIN (rulemaking family)"
+    },
+    {
+      "name": "deadlines",
+      "description": "Upcoming effective dates and comment deadlines"
+    }
+  ]
+}
