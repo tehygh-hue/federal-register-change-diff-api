@@ -7,14 +7,14 @@
       "name": "Federal Register Change-Diff Decision API"
     },
     "license": {
-      "name": "Commercial API - RapidAPI / API.market listing"
+      "name": "Commercial API - API.market listing"
     },
     "version": "1.0.0"
   },
   "servers": [
     {
       "url": "/",
-      "description": "Current host (RapidAPI / API.market gateway or direct deployment)"
+      "description": "Current host (API.market gateway or direct deployment)"
     }
   ],
   "paths": {
@@ -35,6 +35,69 @@
                   "additionalProperties": true,
                   "type": "object",
                   "title": "Response Service Index"
+                },
+                "example": {
+                  "service": "federal-register-change-diff",
+                  "name": "Federal Register Change-Diff Decision API",
+                  "version": "1.0.0",
+                  "description": "Rulemaking-family diffs on the official Federal Register API: effective-date and comment-deadline changes, delay/corr...",
+                  "docs": "/docs",
+                  "openapi": "/openapi.json",
+                  "endpoints": [
+                    "GET /health",
+                    "GET /v1/changes"
+                  ],
+                  "sources": [
+                    "federalregister.gov/api/v1/documents.json"
+                  ],
+                  "change_types": [
+                    "new",
+                    "related_action"
+                  ],
+                  "scoring": {
+                    "formula": "compliance_urgency_score = min(100, base_event + timing_pressure + scope_boost)",
+                    "event_points": {
+                      "effective_date_accelerated": 50,
+                      "effective_date_delayed": 45,
+                      "comment_deadline_shortened": 55,
+                      "comment_deadline_extended": 30,
+                      "delay_notice": 45,
+                      "withdrawn": 35,
+                      "correction": 35,
+                      "new": 20,
+                      "related_action": 15
+                    },
+                    "timing_effective_days_remaining": {
+                      "in_effect_or_passed": 20,
+                      "0-7": 50,
+                      "8-14": 40,
+                      "15-30": 28,
+                      "31-60": 15,
+                      "61-90": 8,
+                      "90+": 0
+                    },
+                    "timing_comment_days_remaining": {
+                      "0-3": 45,
+                      "4-7": 35,
+                      "8-14": 22,
+                      "15-30": 12,
+                      "31-60": 5,
+                      "60+": 0
+                    },
+                    "scope_boost": {
+                      "significant_eo_12866": 15,
+                      "final_rule_RULE": 5,
+                      "cap": 20
+                    },
+                    "deadline_radar_base": {
+                      "effective_date": 20,
+                      "comment_close": 20
+                    },
+                    "bands": "critical 85-100 · high 60-84 · medium 40-59 · low 20-39 · informational 0-19",
+                    "actions": "critical ACT_NOW · high REVIEW_NOW · medium PLAN_ACTION · low MONITOR · informational INFORMATIONAL"
+                  },
+                  "reference_date_timezone": "America/New_York (override with `as_of`)",
+                  "disclaimer": "Informational only — not legal advice. Data from the official Federal Register API (public domain). Independent tool,..."
                 }
               }
             }
@@ -59,6 +122,14 @@
                   "additionalProperties": true,
                   "type": "object",
                   "title": "Response Health Check"
+                },
+                "example": {
+                  "status": "ok",
+                  "service": "federal-register-change-diff",
+                  "version": "1.0.0",
+                  "sources": [
+                    "federalregister.gov/api/v1/documents.json"
+                  ]
                 }
               }
             }
@@ -357,22 +428,6 @@
               "title": "As Of"
             },
             "description": "Reference date for days-remaining math (YYYY-MM-DD). Default: today in U.S. Eastern Time."
-          },
-          {
-            "name": "X-RapidAPI-Proxy-Secret",
-            "in": "header",
-            "required": false,
-            "schema": {
-              "anyOf": [
-                {
-                  "type": "string"
-                },
-                {
-                  "type": "null"
-                }
-              ],
-              "title": "X-Rapidapi-Proxy-Secret"
-            }
           }
         ],
         "responses": {
@@ -384,6 +439,267 @@
                   "type": "object",
                   "additionalProperties": true,
                   "title": "Response Federal Register Changes"
+                },
+                "example": {
+                  "api_version": "1.0.0",
+                  "service": "federal-register-change-diff",
+                  "endpoint": "federal_register_changes",
+                  "request_id": "d9cb7161ab72",
+                  "generated_at": "2026-12-24T15:06:50Z",
+                  "query": {
+                    "rin": null,
+                    "agencies": [],
+                    "cfr_title": null,
+                    "cfr_part": null,
+                    "keyword": null,
+                    "document_types": [
+                      "RULE"
+                    ],
+                    "since": "2026-11-24",
+                    "until": "2026-12-24",
+                    "days": 30,
+                    "significant_only": false,
+                    "change_type": null,
+                    "min_urgency": 0,
+                    "resolve_history": true,
+                    "max_history_lookups": 40,
+                    "max_documents": 500,
+                    "limit": 10
+                  },
+                  "window": {
+                    "since": "2026-11-24",
+                    "until": "2026-12-24"
+                  },
+                  "summary": {
+                    "documents_scanned": 435,
+                    "upstream_document_count": 435,
+                    "families": 428,
+                    "matched_documents": 435,
+                    "documents_returned": 10,
+                    "change_type_counts": {
+                      "new": 392,
+                      "related_action": 43,
+                      "effective_date_changed": 5,
+                      "comment_deadline_changed": 13,
+                      "delay_notice": 13,
+                      "withdrawn": 6,
+                      "correction": 21
+                    },
+                    "urgency_band_counts": {
+                      "critical": 0,
+                      "high": 72,
+                      "medium": 222,
+                      "low": 141,
+                      "informational": 0
+                    },
+                    "highest_urgency_score": 80,
+                    "critical_count": 0,
+                    "high_or_above_count": 72,
+                    "history_resolved_documents": 36
+                  },
+                  "changes": [
+                    {
+                      "document_number": "2026-24609",
+                      "title": "Water Quality Standards To Protect Human Health in Florida",
+                      "type": "Rule",
+                      "type_code": "RULE",
+                      "publication_date": "2026-12-04",
+                      "citation": "91 FR 79499",
+                      "effective_on": "2027-01-04",
+                      "days_until_effective": 11,
+                      "effective_status": "effective_soon",
+                      "comments_close_on": "",
+                      "days_until_comment_close": null,
+                      "comment_status": "none",
+                      "significant": true,
+                      "agencies": [
+                        "Environmental Protection Agency"
+                      ],
+                      "agency_slugs": [
+                        "environmental-protection-agency"
+                      ],
+                      "docket_ids": [
+                        "EPA-HQ-OW-2023-0378"
+                      ],
+                      "primary_docket": "EPA-HQ-OW-2023-0378",
+                      "rin_ids": [
+                        "2040-AG31"
+                      ],
+                      "cfr_references": [
+                        "40 CFR 131"
+                      ],
+                      "topics": [
+                        "Environmental protection"
+                      ],
+                      "family_key": "rin:2040-AG31",
+                      "family_basis": "rin",
+                      "family_document_count": 1,
+                      "change_types": [
+                        "new"
+                      ],
+                      "previous_document_number": "",
+                      "effective_date_change": null,
+                      "comment_deadline_change": null,
+                      "delay_signal_terms": [],
+                      "is_correction": false,
+                      "correction_of": "",
+                      "history": null,
+                      "data_warnings": [],
+                      "compliance_urgency_score": 80,
+                      "urgency_band": "high",
+                      "urgency": {
+                        "compliance_urgency_score": 80,
+                        "urgency_band": "high",
+                        "components": {
+                          "base_event": {
+                            "points": 20,
+                            "event": "new",
+                            "reason": "first document in the rulemaking family timeline"
+                          },
+                          "timing_pressure": {
+                            "points": 40,
+                            "field": "effective_on",
+                            "basis": "effective date in 11 day(s)"
+                          },
+                          "scope_boost": {
+                            "points": 20,
+                            "reasons": [
+                              "E.O. 12866 significant"
+                            ]
+                          },
+                          "raw_total": 80,
+                          "capped": false
+                        },
+                        "reasons": [
+                          "first document in the rulemaking family timeline"
+                        ]
+                      },
+                      "action_required": {
+                        "code": "REVIEW_NOW",
+                        "priority": "P1",
+                        "urgency_band": "high",
+                        "summary": "Review now: a date/deadline change or a significant rule needs an owner this week.",
+                        "steps": [
+                          "Review the document summary and confirm whether it applies to your organization."
+                        ]
+                      },
+                      "abstract": "The U.S. Environmental Protection Agency (EPA) is finalizing new and revised human health criteria (HHC) for certain ...",
+                      "action": "Final rule.",
+                      "dates_text": "This final rule is effective on January 4, 2027.",
+                      "html_url": "https://www.federalregister.gov/documents/2026/12/04/2026-24609/water-quality-standards-to-protect-human-health-in-fl...",
+                      "pdf_url": "https://www.govinfo.gov/content/pkg/FR-2026-12-04/pdf/2026-24609.pdf",
+                      "raw_text_url": "https://www.federalregister.gov/documents/full_text/text/2026/12/04/2026-24609.txt"
+                    },
+                    {
+                      "document_number": "2026-24421",
+                      "title": "Special Registrations for Telemedicine and Limited State Telemedicine Registrations",
+                      "type": "Rule",
+                      "type_code": "RULE",
+                      "publication_date": "2026-12-02",
+                      "citation": "91 FR 77660",
+                      "effective_on": "2027-01-01",
+                      "days_until_effective": 8,
+                      "effective_status": "effective_soon",
+                      "comments_close_on": "",
+                      "days_until_comment_close": null,
+                      "comment_status": "none",
+                      "significant": true,
+                      "agencies": [
+                        "Justice Department"
+                      ],
+                      "agency_slugs": [
+                        "justice-department"
+                      ],
+                      "docket_ids": [
+                        "Docket No. DEA-407"
+                      ],
+                      "primary_docket": "Docket No. DEA-407",
+                      "rin_ids": [
+                        "1117-AB40"
+                      ],
+                      "cfr_references": [
+                        "21 CFR 1300"
+                      ],
+                      "topics": [
+                        "Administrative practice and procedure"
+                      ],
+                      "family_key": "rin:1117-AB40",
+                      "family_basis": "rin",
+                      "family_document_count": 1,
+                      "change_types": [
+                        "new"
+                      ],
+                      "previous_document_number": "",
+                      "effective_date_change": null,
+                      "comment_deadline_change": null,
+                      "delay_signal_terms": [],
+                      "is_correction": false,
+                      "correction_of": "",
+                      "history": null,
+                      "data_warnings": [],
+                      "compliance_urgency_score": 80,
+                      "urgency_band": "high",
+                      "urgency": {
+                        "compliance_urgency_score": 80,
+                        "urgency_band": "high",
+                        "components": {
+                          "base_event": {
+                            "points": 20,
+                            "event": "new",
+                            "reason": "first document in the rulemaking family timeline"
+                          },
+                          "timing_pressure": {
+                            "points": 40,
+                            "field": "effective_on",
+                            "basis": "effective date in 8 day(s)"
+                          },
+                          "scope_boost": {
+                            "points": 20,
+                            "reasons": [
+                              "E.O. 12866 significant"
+                            ]
+                          },
+                          "raw_total": 80,
+                          "capped": false
+                        },
+                        "reasons": [
+                          "first document in the rulemaking family timeline"
+                        ]
+                      },
+                      "action_required": {
+                        "code": "REVIEW_NOW",
+                        "priority": "P1",
+                        "urgency_band": "high",
+                        "summary": "Review now: a date/deadline change or a significant rule needs an owner this week.",
+                        "steps": [
+                          "Review the document summary and confirm whether it applies to your organization."
+                        ]
+                      },
+                      "abstract": "The Ryan Haight Online Pharmacy Consumer Protection Act of 2008 (the Ryan Haight Act) generally requires an in-person...",
+                      "action": "Final rule.",
+                      "dates_text": "Effective dates: This Final Rule is effective January 1, 2027. Temporary Authority to Prescribe Pursuant to Practitio...",
+                      "html_url": "https://www.federalregister.gov/documents/2026/12/02/2026-24421/special-registrations-for-telemedicine-and-limited-st...",
+                      "pdf_url": "https://www.govinfo.gov/content/pkg/FR-2026-12-02/pdf/2026-24421.pdf",
+                      "raw_text_url": "https://www.federalregister.gov/documents/full_text/text/2026/12/02/2026-24421.txt"
+                    }
+                  ],
+                  "evidence": {
+                    "sources_checked": [
+                      "https://www.federalregister.gov/api/v1/documents.json"
+                    ],
+                    "as_of_date": "2026-12-24",
+                    "api_requests": 45,
+                    "cache_hits": 0,
+                    "pages_fetched": 5,
+                    "upstream_document_count": 435,
+                    "upstream_total_pages": 5,
+                    "truncated": false,
+                    "history_lookups": 40,
+                    "history_resolved_documents": 36,
+                    "history_candidates": 384,
+                    "scoring_model": "v1.0"
+                  },
+                  "disclaimer": "Informational regulatory-change data from the official Federal Register API (public domain). Not legal advice — verif..."
                 }
               }
             }
@@ -491,22 +807,6 @@
               "title": "As Of"
             },
             "description": "Reference date for days-remaining math (YYYY-MM-DD). Default: today in U.S. Eastern Time."
-          },
-          {
-            "name": "X-RapidAPI-Proxy-Secret",
-            "in": "header",
-            "required": false,
-            "schema": {
-              "anyOf": [
-                {
-                  "type": "string"
-                },
-                {
-                  "type": "null"
-                }
-              ],
-              "title": "X-Rapidapi-Proxy-Secret"
-            }
           }
         ],
         "responses": {
@@ -518,6 +818,301 @@
                   "type": "object",
                   "additionalProperties": true,
                   "title": "Response Rin Change Timeline"
+                },
+                "example": {
+                  "api_version": "1.0.0",
+                  "service": "federal-register-change-diff",
+                  "endpoint": "rin_change_timeline",
+                  "request_id": "8573e9d6c0b0",
+                  "generated_at": "2026-12-24T15:08:01Z",
+                  "query": {
+                    "rin": "3076-AA32",
+                    "docket": null,
+                    "limit": 100,
+                    "min_urgency": 0
+                  },
+                  "summary": {
+                    "rin": "3076-AA32",
+                    "docket_filter": null,
+                    "document_count": 2,
+                    "upstream_document_count": 2,
+                    "truncated": false,
+                    "first_publication_date": "2026-12-04",
+                    "last_publication_date": "2026-12-22",
+                    "agencies": [
+                      "Federal Mediation and Conciliation Service"
+                    ],
+                    "cfr_references": [
+                      "29 CFR 1404"
+                    ],
+                    "docket_ids": [],
+                    "latest_title": "Federal Sector Labor Arbitration; Correction and Extension of Comment Period",
+                    "latest_document_number": "2026-25981",
+                    "latest_effective_on": null,
+                    "latest_comments_close_on": "2027-01-19",
+                    "change_event_count": 1,
+                    "change_type_counts": {
+                      "effective_date_changed": 0,
+                      "comment_deadline_changed": 1,
+                      "delay_notice": 0,
+                      "withdrawn": 0,
+                      "correction": 0
+                    },
+                    "highest_urgency_score": 42,
+                    "latest_effective_status": "unknown",
+                    "latest_comment_status": "open",
+                    "days_until_effective": null,
+                    "days_until_comment_close": 26
+                  },
+                  "latest_change": {
+                    "document_number": "2026-25981",
+                    "title": "Federal Sector Labor Arbitration; Correction and Extension of Comment Period",
+                    "type": "Proposed Rule",
+                    "type_code": "PRORULE",
+                    "publication_date": "2026-12-22",
+                    "citation": "91 FR 84556",
+                    "effective_on": "",
+                    "days_until_effective": null,
+                    "effective_status": "unknown",
+                    "comments_close_on": "2027-01-19",
+                    "days_until_comment_close": 26,
+                    "comment_status": "open",
+                    "significant": null,
+                    "agencies": [
+                      "Federal Mediation and Conciliation Service"
+                    ],
+                    "agency_slugs": [
+                      "federal-mediation-and-conciliation-service"
+                    ],
+                    "docket_ids": [],
+                    "primary_docket": "",
+                    "rin_ids": [
+                      "3076-AA32"
+                    ],
+                    "cfr_references": [
+                      "29 CFR 1404"
+                    ],
+                    "topics": [],
+                    "family_key": "rin:3076-AA32",
+                    "family_basis": "rin",
+                    "family_document_count": 2,
+                    "change_types": [
+                      "related_action"
+                    ],
+                    "previous_document_number": "2026-24660",
+                    "effective_date_change": null,
+                    "comment_deadline_change": {
+                      "previous": "2027-01-04",
+                      "current": "2027-01-19",
+                      "delta_days": 15,
+                      "direction": "extended",
+                      "previous_document_number": "2026-24660"
+                    },
+                    "delay_signal_terms": [
+                      "extension"
+                    ],
+                    "is_correction": false,
+                    "correction_of": "",
+                    "history": null,
+                    "data_warnings": [],
+                    "compliance_urgency_score": 42,
+                    "urgency_band": "medium",
+                    "urgency": {
+                      "compliance_urgency_score": 42,
+                      "urgency_band": "medium",
+                      "components": {
+                        "base_event": {
+                          "points": 30,
+                          "event": "comment_deadline_extended",
+                          "reason": "comment deadline EXTENDED 2027-01-04 -> 2027-01-19 (+15 days)"
+                        },
+                        "timing_pressure": {
+                          "points": 12,
+                          "field": "comments_close_on",
+                          "basis": "comment deadline in 26 day(s)"
+                        },
+                        "scope_boost": {
+                          "points": 0,
+                          "reasons": []
+                        },
+                        "raw_total": 42,
+                        "capped": false
+                      },
+                      "reasons": [
+                        "comment deadline EXTENDED 2027-01-04 -> 2027-01-19 (+15 days)"
+                      ]
+                    },
+                    "action_required": {
+                      "code": "PLAN_ACTION",
+                      "priority": "P2",
+                      "urgency_band": "medium",
+                      "summary": "Plan action: schedule a review of the changed date or deadline and update compliance tracking.",
+                      "steps": [
+                        "Comment deadline EXTENDED from 2027-01-04 to 2027-01-19 (+15 days). Update your comment plan; new deadline 2027-01-19."
+                      ]
+                    },
+                    "abstract": "On December 4, 2026, the Federal Mediation and Conciliation Service (FMCS) published in the Federal Register a propos...",
+                    "action": "Proposed rule; correction and extension of comment period.",
+                    "dates_text": "The comment period for the proposed rule published December 4, 2026, at 91 FR 79562, is extended from January 4, 2027...",
+                    "html_url": "https://www.federalregister.gov/documents/2026/12/22/2026-25981/federal-sector-labor-arbitration-correction-and-exten...",
+                    "pdf_url": "https://www.govinfo.gov/content/pkg/FR-2026-12-22/pdf/2026-25981.pdf",
+                    "raw_text_url": "https://www.federalregister.gov/documents/full_text/text/2026/12/22/2026-25981.txt"
+                  },
+                  "changes": [
+                    {
+                      "document_number": "2026-25981",
+                      "title": "Federal Sector Labor Arbitration; Correction and Extension of Comment Period",
+                      "type": "Proposed Rule",
+                      "type_code": "PRORULE",
+                      "publication_date": "2026-12-22",
+                      "citation": "91 FR 84556",
+                      "effective_on": "",
+                      "days_until_effective": null,
+                      "effective_status": "unknown",
+                      "comments_close_on": "2027-01-19",
+                      "days_until_comment_close": 26,
+                      "comment_status": "open",
+                      "significant": null,
+                      "agencies": [
+                        "Federal Mediation and Conciliation Service"
+                      ],
+                      "agency_slugs": [
+                        "federal-mediation-and-conciliation-service"
+                      ],
+                      "docket_ids": [],
+                      "primary_docket": "",
+                      "rin_ids": [
+                        "3076-AA32"
+                      ],
+                      "cfr_references": [
+                        "29 CFR 1404"
+                      ],
+                      "topics": [],
+                      "family_key": "rin:3076-AA32",
+                      "family_basis": "rin",
+                      "family_document_count": 2,
+                      "change_types": [
+                        "related_action"
+                      ],
+                      "previous_document_number": "2026-24660",
+                      "effective_date_change": null,
+                      "comment_deadline_change": {
+                        "previous": "2027-01-04",
+                        "current": "2027-01-19",
+                        "delta_days": 15,
+                        "direction": "extended",
+                        "previous_document_number": "2026-24660"
+                      },
+                      "delay_signal_terms": [
+                        "extension"
+                      ],
+                      "is_correction": false,
+                      "correction_of": "",
+                      "history": null,
+                      "data_warnings": [],
+                      "compliance_urgency_score": 42,
+                      "urgency_band": "medium",
+                      "urgency": {
+                        "compliance_urgency_score": 42,
+                        "urgency_band": "medium",
+                        "components": {
+                          "base_event": {
+                            "points": 30,
+                            "event": "comment_deadline_extended",
+                            "reason": "comment deadline EXTENDED 2027-01-04 -> 2027-01-19 (+15 days)"
+                          },
+                          "timing_pressure": {
+                            "points": 12,
+                            "field": "comments_close_on",
+                            "basis": "comment deadline in 26 day(s)"
+                          },
+                          "scope_boost": {
+                            "points": 0,
+                            "reasons": []
+                          },
+                          "raw_total": 42,
+                          "capped": false
+                        },
+                        "reasons": [
+                          "comment deadline EXTENDED 2027-01-04 -> 2027-01-19 (+15 days)"
+                        ]
+                      },
+                      "action_required": {
+                        "code": "PLAN_ACTION",
+                        "priority": "P2",
+                        "urgency_band": "medium",
+                        "summary": "Plan action: schedule a review of the changed date or deadline and update compliance tracking.",
+                        "steps": [
+                          "Comment deadline EXTENDED from 2027-01-04 to 2027-01-19 (+15 days). Update your comment plan; new deadline 2027-01-19."
+                        ]
+                      },
+                      "abstract": "On December 4, 2026, the Federal Mediation and Conciliation Service (FMCS) published in the Federal Register a propos...",
+                      "action": "Proposed rule; correction and extension of comment period.",
+                      "dates_text": "The comment period for the proposed rule published December 4, 2026, at 91 FR 79562, is extended from January 4, 2027...",
+                      "html_url": "https://www.federalregister.gov/documents/2026/12/22/2026-25981/federal-sector-labor-arbitration-correction-and-exten...",
+                      "pdf_url": "https://www.govinfo.gov/content/pkg/FR-2026-12-22/pdf/2026-25981.pdf",
+                      "raw_text_url": "https://www.federalregister.gov/documents/full_text/text/2026/12/22/2026-25981.txt"
+                    }
+                  ],
+                  "timeline": [
+                    {
+                      "publication_date": "2026-12-04",
+                      "document_number": "2026-24660",
+                      "type": "Proposed Rule",
+                      "type_code": "PRORULE",
+                      "title": "Federal Sector Labor Arbitration",
+                      "effective_on": "",
+                      "comments_close_on": "2027-01-04",
+                      "change_types": [
+                        "new"
+                      ],
+                      "effective_date_change": null,
+                      "comment_deadline_change": null,
+                      "previous_document_number": "",
+                      "compliance_urgency_score": 42,
+                      "urgency_band": "medium",
+                      "html_url": "https://www.federalregister.gov/documents/2026/12/04/2026-24660/federal-sector-labor-arbitration"
+                    },
+                    {
+                      "publication_date": "2026-12-22",
+                      "document_number": "2026-25981",
+                      "type": "Proposed Rule",
+                      "type_code": "PRORULE",
+                      "title": "Federal Sector Labor Arbitration; Correction and Extension of Comment Period",
+                      "effective_on": "",
+                      "comments_close_on": "2027-01-19",
+                      "change_types": [
+                        "related_action"
+                      ],
+                      "effective_date_change": null,
+                      "comment_deadline_change": {
+                        "previous": "2027-01-04",
+                        "current": "2027-01-19",
+                        "delta_days": 15,
+                        "direction": "extended",
+                        "previous_document_number": "2026-24660"
+                      },
+                      "previous_document_number": "2026-24660",
+                      "compliance_urgency_score": 42,
+                      "urgency_band": "medium",
+                      "html_url": "https://www.federalregister.gov/documents/2026/12/22/2026-25981/federal-sector-labor-arbitration-correction-and-exten..."
+                    }
+                  ],
+                  "warnings": [],
+                  "evidence": {
+                    "sources_checked": [
+                      "https://www.federalregister.gov/api/v1/documents.json"
+                    ],
+                    "as_of_date": "2026-12-24",
+                    "api_requests": 1,
+                    "cache_hits": 0,
+                    "pages_fetched": 1,
+                    "upstream_document_count": 2,
+                    "upstream_total_pages": 1,
+                    "truncated": false,
+                    "scoring_model": "v1.0"
+                  },
+                  "disclaimer": "Informational regulatory-change data from the official Federal Register API (public domain). Not legal advice — verif..."
                 }
               }
             }
@@ -762,22 +1357,6 @@
               "title": "As Of"
             },
             "description": "Reference date for days-remaining math (YYYY-MM-DD). Default: today in U.S. Eastern Time."
-          },
-          {
-            "name": "X-RapidAPI-Proxy-Secret",
-            "in": "header",
-            "required": false,
-            "schema": {
-              "anyOf": [
-                {
-                  "type": "string"
-                },
-                {
-                  "type": "null"
-                }
-              ],
-              "title": "X-Rapidapi-Proxy-Secret"
-            }
           }
         ],
         "responses": {
@@ -789,6 +1368,353 @@
                   "type": "object",
                   "additionalProperties": true,
                   "title": "Response Regulatory Deadline Radar"
+                },
+                "example": {
+                  "api_version": "1.0.0",
+                  "service": "federal-register-change-diff",
+                  "endpoint": "regulatory_deadline_radar",
+                  "request_id": "ddcc544cd1d0",
+                  "generated_at": "2026-12-24T15:08:06Z",
+                  "query": {
+                    "days_ahead": 30,
+                    "lookback_days": 60,
+                    "agencies": [],
+                    "cfr_title": null,
+                    "cfr_part": null,
+                    "keyword": null,
+                    "rin": null,
+                    "document_types": [
+                      "RULE"
+                    ],
+                    "significant_only": false,
+                    "include_effective": true,
+                    "include_comment": true,
+                    "min_urgency": 0,
+                    "limit": 10
+                  },
+                  "as_of": {
+                    "date": "2026-12-24",
+                    "window_end": "2027-01-23",
+                    "comment_scan_publication_from": "2026-10-25",
+                    "comment_scan_publication_to": "2026-12-24"
+                  },
+                  "summary": {
+                    "effective_deadline_count": 181,
+                    "comment_deadline_count": 160,
+                    "effective_within_7_days": 52,
+                    "comments_closing_within_7_days": 38,
+                    "urgency_band_counts": {
+                      "critical": 3,
+                      "high": 135,
+                      "medium": 125,
+                      "low": 78,
+                      "informational": 0
+                    },
+                    "critical_count": 3,
+                    "high_or_above_count": 138
+                  },
+                  "effective_deadlines": [
+                    {
+                      "deadline_type": "effective_date",
+                      "deadline_date": "2026-12-28",
+                      "days_remaining": 4,
+                      "document_number": "2026-21943",
+                      "title": "Health Data, Technology, and Interoperability: ONC Deregulatory Actions To Unleash Prosperity",
+                      "type": "Rule",
+                      "type_code": "RULE",
+                      "publication_date": "2026-10-28",
+                      "citation": "91 FR 67916",
+                      "effective_on": "2026-12-28",
+                      "comments_close_on": "",
+                      "significant": true,
+                      "agencies": [
+                        "Health and Human Services Department"
+                      ],
+                      "agency_slugs": [
+                        "health-and-human-services-department"
+                      ],
+                      "docket_ids": [],
+                      "rin_ids": [
+                        "0955-AA09"
+                      ],
+                      "cfr_references": [
+                        "45 CFR 170"
+                      ],
+                      "family_key": "",
+                      "compliance_urgency_score": 90,
+                      "urgency_band": "critical",
+                      "urgency": {
+                        "compliance_urgency_score": 90,
+                        "urgency_band": "critical",
+                        "components": {
+                          "base_event": {
+                            "points": 20,
+                            "event": "effective_deadline",
+                            "reason": "effective date 2026-12-28 on the calendar"
+                          },
+                          "timing_pressure": {
+                            "points": 50,
+                            "field": "effective_on",
+                            "basis": "effective date in 4 day(s)"
+                          },
+                          "scope_boost": {
+                            "points": 20,
+                            "reasons": [
+                              "E.O. 12866 significant"
+                            ]
+                          },
+                          "raw_total": 90,
+                          "capped": false
+                        },
+                        "reasons": [
+                          "effective date 2026-12-28 on the calendar"
+                        ]
+                      },
+                      "action_required": {
+                        "code": "ACT_NOW",
+                        "priority": "P0",
+                        "urgency_band": "critical",
+                        "summary": "Immediate action: a compliance date or deadline is in effect or lands within days, or a final rule was just changed.",
+                        "steps": [
+                          "Effective date 2026-12-28 (4 day(s) away). Confirm implementation readiness and ownership now."
+                        ]
+                      },
+                      "abstract": "This final rule focuses on deregulatory actions identified in HHS regulations regarding health information technology...",
+                      "html_url": "https://www.federalregister.gov/documents/2026/10/28/2026-21943/health-data-technology-and-interoperability-onc-dereg..."
+                    },
+                    {
+                      "deadline_type": "effective_date",
+                      "deadline_date": "2026-12-28",
+                      "days_remaining": 4,
+                      "document_number": "2026-25282",
+                      "title": "Health Data, Technology, and Interoperability: ONC Deregulatory Actions To Unleash Prosperity; Correction",
+                      "type": "Rule",
+                      "type_code": "RULE",
+                      "publication_date": "2026-12-11",
+                      "citation": "91 FR 81404",
+                      "effective_on": "2026-12-28",
+                      "comments_close_on": "",
+                      "significant": true,
+                      "agencies": [
+                        "Health and Human Services Department"
+                      ],
+                      "agency_slugs": [
+                        "health-and-human-services-department"
+                      ],
+                      "docket_ids": [],
+                      "rin_ids": [
+                        "0955-AA09"
+                      ],
+                      "cfr_references": [
+                        "45 CFR 170"
+                      ],
+                      "family_key": "",
+                      "compliance_urgency_score": 90,
+                      "urgency_band": "critical",
+                      "urgency": {
+                        "compliance_urgency_score": 90,
+                        "urgency_band": "critical",
+                        "components": {
+                          "base_event": {
+                            "points": 20,
+                            "event": "effective_deadline",
+                            "reason": "effective date 2026-12-28 on the calendar"
+                          },
+                          "timing_pressure": {
+                            "points": 50,
+                            "field": "effective_on",
+                            "basis": "effective date in 4 day(s)"
+                          },
+                          "scope_boost": {
+                            "points": 20,
+                            "reasons": [
+                              "E.O. 12866 significant"
+                            ]
+                          },
+                          "raw_total": 90,
+                          "capped": false
+                        },
+                        "reasons": [
+                          "effective date 2026-12-28 on the calendar"
+                        ]
+                      },
+                      "action_required": {
+                        "code": "ACT_NOW",
+                        "priority": "P0",
+                        "urgency_band": "critical",
+                        "summary": "Immediate action: a compliance date or deadline is in effect or lands within days, or a final rule was just changed.",
+                        "steps": [
+                          "Effective date 2026-12-28 (4 day(s) away). Confirm implementation readiness and ownership now."
+                        ]
+                      },
+                      "abstract": "This document corrects a technical error in the regulation text of the final rule entitled, \"Health Data, Technology,...",
+                      "html_url": "https://www.federalregister.gov/documents/2026/12/11/2026-25282/health-data-technology-and-interoperability-onc-dereg..."
+                    }
+                  ],
+                  "comment_deadlines": [
+                    {
+                      "deadline_type": "comment_close",
+                      "deadline_date": "2026-12-24",
+                      "days_remaining": 0,
+                      "document_number": "2026-23859",
+                      "title": "Oil and Gas and Sulfur Operations in the Outer Continental Shelf-Documents Incorporated by Reference",
+                      "type": "Proposed Rule",
+                      "type_code": "PRORULE",
+                      "publication_date": "2026-11-24",
+                      "citation": "91 FR 75789",
+                      "effective_on": "",
+                      "comments_close_on": "2026-12-24",
+                      "significant": true,
+                      "agencies": [
+                        "Interior Department"
+                      ],
+                      "agency_slugs": [
+                        "interior-department"
+                      ],
+                      "docket_ids": [
+                        "Docket ID: MMA-2026-0166 EEAA021000 278E1700D2 ET1SF0000.EAQ000"
+                      ],
+                      "rin_ids": [
+                        "1014-AA56"
+                      ],
+                      "cfr_references": [
+                        "30 CFR 250"
+                      ],
+                      "family_key": "",
+                      "compliance_urgency_score": 80,
+                      "urgency_band": "high",
+                      "urgency": {
+                        "compliance_urgency_score": 80,
+                        "urgency_band": "high",
+                        "components": {
+                          "base_event": {
+                            "points": 20,
+                            "event": "comment_deadline",
+                            "reason": "comment period closes 2026-12-24"
+                          },
+                          "timing_pressure": {
+                            "points": 45,
+                            "field": "comments_close_on",
+                            "basis": "comment deadline in 0 day(s)"
+                          },
+                          "scope_boost": {
+                            "points": 15,
+                            "reasons": [
+                              "E.O. 12866 significant"
+                            ]
+                          },
+                          "raw_total": 80,
+                          "capped": false
+                        },
+                        "reasons": [
+                          "comment period closes 2026-12-24"
+                        ]
+                      },
+                      "action_required": {
+                        "code": "REVIEW_NOW",
+                        "priority": "P1",
+                        "urgency_band": "high",
+                        "summary": "Review now: a date/deadline change or a significant rule needs an owner this week.",
+                        "steps": [
+                          "Comment period closes 2026-12-24 (0 day(s) away). Submit or update your comment."
+                        ]
+                      },
+                      "abstract": "The Department of the Interior (DOI or Department), through Marine Minerals Administration (MMA), is incorporating by...",
+                      "html_url": "https://www.federalregister.gov/documents/2026/11/24/2026-23859/oil-and-gas-and-sulfur-operations-in-the-outer-contin..."
+                    },
+                    {
+                      "deadline_type": "comment_close",
+                      "deadline_date": "2026-12-24",
+                      "days_remaining": 0,
+                      "document_number": "2026-23926",
+                      "title": "Airworthiness Directives; The Boeing Company Airplanes",
+                      "type": "Rule",
+                      "type_code": "RULE",
+                      "publication_date": "2026-11-24",
+                      "citation": "91 FR 75749",
+                      "effective_on": "2026-12-01",
+                      "comments_close_on": "2026-12-24",
+                      "significant": false,
+                      "agencies": [
+                        "Transportation Department"
+                      ],
+                      "agency_slugs": [
+                        "transportation-department"
+                      ],
+                      "docket_ids": [
+                        "Docket No. FAA-2026-13828"
+                      ],
+                      "rin_ids": [
+                        "2120-AA64"
+                      ],
+                      "cfr_references": [
+                        "14 CFR 39"
+                      ],
+                      "family_key": "",
+                      "compliance_urgency_score": 70,
+                      "urgency_band": "high",
+                      "urgency": {
+                        "compliance_urgency_score": 70,
+                        "urgency_band": "high",
+                        "components": {
+                          "base_event": {
+                            "points": 20,
+                            "event": "comment_deadline",
+                            "reason": "comment period closes 2026-12-24"
+                          },
+                          "timing_pressure": {
+                            "points": 45,
+                            "field": "comments_close_on",
+                            "basis": "comment deadline in 0 day(s)"
+                          },
+                          "scope_boost": {
+                            "points": 5,
+                            "reasons": [
+                              "final rule (binding)"
+                            ]
+                          },
+                          "raw_total": 70,
+                          "capped": false
+                        },
+                        "reasons": [
+                          "comment period closes 2026-12-24"
+                        ]
+                      },
+                      "action_required": {
+                        "code": "REVIEW_NOW",
+                        "priority": "P1",
+                        "urgency_band": "high",
+                        "summary": "Review now: a date/deadline change or a significant rule needs an owner this week.",
+                        "steps": [
+                          "Comment period closes 2026-12-24 (0 day(s) away). Submit or update your comment."
+                        ]
+                      },
+                      "abstract": "The FAA is superseding Airworthiness Directive (AD) 2026-21- 08, which applied to certain The Boeing Company Model 73...",
+                      "html_url": "https://www.federalregister.gov/documents/2026/11/24/2026-23926/airworthiness-directives-the-boeing-company-airplanes"
+                    }
+                  ],
+                  "evidence": {
+                    "sources_checked": [
+                      "https://www.federalregister.gov/api/v1/documents.json"
+                    ],
+                    "as_of_date": "2026-12-24",
+                    "api_requests": 10,
+                    "cache_hits": 0,
+                    "effective_scan": {
+                      "documents_scanned": 181,
+                      "pages_fetched": 2,
+                      "upstream_count": 181,
+                      "truncated": false
+                    },
+                    "comment_scan": {
+                      "documents_scanned": 788,
+                      "pages_fetched": 8,
+                      "upstream_count": 788,
+                      "truncated": false
+                    },
+                    "scoring_model": "v1.0"
+                  },
+                  "disclaimer": "Informational deadline radar from the official Federal Register API (public domain). Comment deadlines are scanned fr..."
                 }
               }
             }
@@ -883,3 +1809,4 @@
     }
   ]
 }
+

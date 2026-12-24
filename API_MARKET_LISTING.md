@@ -1,5 +1,7 @@
 # API.market Listing — Federal Register Change-Diff Decision API
 
+> Status (2026-12-25): submitted to API.market — **In Review** (re-submitted 2026-12-24). Active plans: **Free trial** $0 · 50 calls / 7 days (HARD) · **Pro** $19/mo · 1,000 · **Ultra** $49/mo · 5,000. Live health: https://federal-register-change-diff-api.onrender.com/health · Catalog: https://tehygh-hue.github.io/b2b-api-mcp-hub/#federal-register-change-diff
+
 English listing copy for API.market (20% fee, same-day payout, auto-generated MCP endpoint from OpenAPI).
 
 ## Listing fields
@@ -93,7 +95,7 @@ for days-remaining math (default: today in U.S. Eastern Time — the Federal Reg
 
 | Plan | Price | Quota | Notes |
 | --- | --- | --- | --- |
-| **Free** | $0 / mo | 20 requests / month | Evaluation, single RIN / deadline lookups |
+| **Free trial** | $0 | 50 calls / 7 days (HARD) | Evaluation, single RIN / deadline lookups |
 | **Pro** | $19 / mo | 1,000 requests / month | Regulatory-affairs teams, weekly change sweeps, Slack bots |
 | **Ultra** | $49 / mo | 5,000 requests / month | Legal/compliance automation, daily agent polling |
 
@@ -300,7 +302,7 @@ actions:  critical ACT_NOW · high REVIEW_NOW · medium PLAN_ACTION · low MONIT
 2. In API.market dashboard: **Create API → Import from OpenAPI** and upload `docs/openapi.json` (or paste the deployed `/openapi.json`).
 3. Set base URL to `https://<service>` and configure auth as API.market requires.
 4. Check that API.market auto-generated the MCP endpoint and exposes the 4 tools (`health_check`, `federal_register_changes`, `rin_change_timeline`, `regulatory_deadline_radar`).
-5. Create the plans (Free 20/mo · Pro $19 1,000/mo · Ultra $49 5,000/mo).
+5. Create the plans (Free trial $0 · 50 calls / 7 days HARD limit · Pro $19 1,000/mo · Ultra $49 5,000/mo).
 6. Test an end-to-end call through the marketplace and through the MCP endpoint.
 
 ## Notes
