@@ -189,6 +189,10 @@ class SourceClient:
                     with self._lock:
                         self.errors += 1
                     raise SourceError("Federal Register API returned invalid JSON.") from exc
+                if isinstance(data, dict) and data.get("results") is None and "count" in data:
+                    # Unknown RIN / no matches: the API answers {"description": ..., "count": 0} without `results`.
+                    data["results"] = []
+                    data.setdefault("total_pages", 0)
                 if not isinstance(data, dict) or not isinstance(data.get("results"), list):
                     with self._lock:
                         self.errors += 1

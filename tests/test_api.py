@@ -526,11 +526,13 @@ def test_annotate_timeline_comment_and_effective_changes():
     D.annotate_timeline(docs2)
     last = docs2[-1]
     assert last["document_number"] == "2026-25489"
-    assert last["effective_date_change"]["direction"] == "accelerated"
-    assert last["effective_date_change"]["delta_days"] == -48
+    # reviewer note 2026-12-24: a correction's own effective_on is NOT a change to the earlier rule's date
+    assert last["effective_date_change"] is None
+    assert "effective_date_changed" not in last["change_types"]
     assert "correction" in last["change_types"]
     assert docs2[2]["document_number"] == "2026-25488"
     assert "correction" in docs2[2]["change_types"]
+    assert "effective_date_changed" not in docs2[2]["change_types"]
 
 
 def test_annotate_timeline_truncated_start_has_no_new_label():
@@ -698,12 +700,13 @@ def test_changes_envelope_and_summary(api):
     assert s["change_type_counts"] == {
         "new": 7,
         "related_action": 6,
-        "effective_date_changed": 1,
+        "effective_date_changed": 0,
         "comment_deadline_changed": 4,
         "delay_notice": 0,
+        "withdrawn": 0,
         "correction": 3,
     }
-    assert s["highest_urgency_score"] == 70
+    assert s["highest_urgency_score"] == 65
     assert body["window"] == {"since": "2026-11-23", "until": "2026-12-23"}
     assert body["query"]["document_types"] == ["RULE", "PRORULE"]
     assert body["evidence"]["pages_fetched"] == 1
@@ -768,18 +771,17 @@ def test_changes_history_resolution_by_docket(api):
     assert rec["family_key"] == "docket:epa-r04-oar-2017-0359"
 
 
-def test_changes_history_resolution_effective_date_change(api):
+def test_changes_history_resolution_correction_has_no_effective_date_change(api):
+    # reviewer note 2026-12-24: a correction must not report its own effective_on as a date change
     body = api.get("/v1/changes", params={"days": 30, "as_of": AS_OF}).json()
     rec = by_doc(body["changes"])["2026-25489"]
-    assert rec["change_types"] == ["related_action", "correction", "effective_date_changed"]
-    ch = rec["effective_date_change"]
-    assert ch["previous"] == "2027-02-01"
-    assert ch["current"] == "2026-12-15"
-    assert ch["delta_days"] == -48
-    assert ch["direction"] == "accelerated"
-    assert rec["compliance_urgency_score"] == 70
-    assert rec["urgency_band"] == "high"
-    assert rec["action_required"]["code"] == "REVIEW_NOW"
+    assert rec["change_types"] == ["related_action", "correction"]
+    assert rec["effective_date_change"] is None
+    assert rec["comment_deadline_change"] is None
+    # correction base 35; its own effective date is not timing pressure (was 70 + accelerated before the fix)
+    assert rec["compliance_urgency_score"] == 35
+    assert rec["urgency_band"] == "low"
+    assert rec["action_required"]["code"] == "MONITOR"
 
 
 def test_changes_umbrella_rin_split_by_docket(api):
@@ -821,7 +823,7 @@ def test_changes_sorted_by_urgency_descending(api):
     body = api.get("/v1/changes", params={"days": 30, "as_of": AS_OF}).json()
     scores = [r["compliance_urgency_score"] for r in body["changes"]]
     assert scores == sorted(scores, reverse=True)
-    assert scores[0] == 70
+    assert scores[0] == 65
 
 
 def test_changes_filter_by_change_type(api):
@@ -834,15 +836,17 @@ def test_changes_filter_by_change_type(api):
 
 
 def test_changes_filter_by_change_type_effective_only(api):
+    # no genuine effective-date change in the mocked 30-day window (the old hit was a correction)
     body = api.get("/v1/changes", params={"days": 30, "change_type": "effective_date_changed", "as_of": AS_OF}).json()
-    assert [x["document_number"] for x in body["changes"]] == ["2026-25489"]
+    assert body["changes"] == []
+    assert body["summary"]["matched_documents"] == 0
 
 
 def test_changes_min_urgency_filter(api):
     body = api.get("/v1/changes", params={"days": 30, "min_urgency": 60, "as_of": AS_OF}).json()
-    assert len(body["changes"]) == 5
+    assert len(body["changes"]) == 3  # 2026-26085, 2026-25892, 2026-24778 at 65
     assert all(x["compliance_urgency_score"] >= 60 for x in body["changes"])
-    assert body["summary"]["matched_documents"] == 5
+    assert body["summary"]["matched_documents"] == 3
 
 
 def test_changes_limit(api):
@@ -1090,26 +1094,25 @@ def test_rin_timeline_2137_af45(api):
     timeline = body["timeline"]
     assert [t["document_number"] for t in timeline] == ["2025-07606", "2026-22396", "2026-25324"]
     assert timeline[0]["change_types"] == ["new"]
-    assert "comment_deadline_changed" in timeline[1]["change_types"]
-    assert timeline[1]["comment_deadline_change"]["delta_days"] == 546
+    # the NPRM starts its own comment period; it does not "change" the ANPRM's deadline
+    assert timeline[1]["change_types"] == ["related_action"]
+    assert timeline[1]["comment_deadline_change"] is None
     assert timeline[2]["comment_deadline_change"]["delta_days"] == 15
-    assert body["summary"]["change_event_count"] == 2
+    assert body["summary"]["change_event_count"] == 1
     assert body["latest_change"]["document_number"] == "2026-25324"
-    # changes[] is sorted by urgency, not by date
-    assert [c["document_number"] for c in body["changes"]] == ["2026-22396", "2026-25324"]
+    assert [c["document_number"] for c in body["changes"]] == ["2026-25324"]
     assert body["summary"]["latest_effective_status"] == "unknown"
 
 
-def test_rin_timeline_3150_al43_effective_date_and_correction(api):
+def test_rin_timeline_3150_al43_corrections_only(api):
     body = api.get("/v1/rin-timeline", params={"rin": "3150-AL43", "as_of": AS_OF}).json()
     timeline = body["timeline"]
     assert len(timeline) == 4
     last = timeline[-1]
     assert last["document_number"] == "2026-25489"
-    assert set(last["change_types"]) == {"related_action", "effective_date_changed", "correction"}
-    assert last["effective_date_change"]["direction"] == "accelerated"
-    assert last["effective_date_change"]["delta_days"] == -48
-    assert last["compliance_urgency_score"] == 70
+    assert set(last["change_types"]) == {"related_action", "correction"}
+    assert last["effective_date_change"] is None
+    assert last["compliance_urgency_score"] == 35
     assert body["summary"]["change_event_count"] == 2  # 25488 correction + 25489
 
 
@@ -1152,7 +1155,7 @@ def test_rin_timeline_docket_filter_is_forwarded(client_factory):
 
 def test_rin_timeline_min_urgency_filters_changes_only(api):
     body = api.get("/v1/rin-timeline", params={"rin": "2137-AF45", "min_urgency": 60, "as_of": AS_OF}).json()
-    assert [c["document_number"] for c in body["changes"]] == ["2026-22396"]
+    assert body["changes"] == []  # 2026-25324 scores 57, below 60
     assert body["latest_change"]["document_number"] == "2026-25324"
     assert len(body["timeline"]) == 3  # timeline is not filtered
 
@@ -1321,12 +1324,20 @@ def test_live_rin_timeline_comment_extension(live_api):
 
 
 @pytest.mark.live
-def test_live_rin_timeline_effective_date_change(live_api):
-    r = live_api.get("/v1/rin-timeline", params={"rin": "3150-AL43", "as_of": AS_OF})
+def test_live_rin_timeline_delay_reads_new_date_from_dates_text(live_api):
+    # reviewer note 2026-12-24: 2026-23818 (Horse Protection) API effective_on is a placeholder
+    # (2025-02-01); the dates text says "further delayed until December 31, 2027".
+    r = live_api.get("/v1/rin-timeline", params={"rin": "0579-AE70", "as_of": AS_OF})
     assert r.status_code == 200
     body = r.json()
     assert body["summary"]["document_count"] >= 3
-    assert any("effective_date_changed" in t["change_types"] for t in body["timeline"])
+    by_num = {t["document_number"]: t for t in body["timeline"]}
+    horse = by_num.get("2026-23818")
+    assert horse is not None
+    assert horse["effective_on"] == "2027-12-31"
+    assert "delay_notice" in horse["change_types"]
+    assert "effective_date_changed" in horse["change_types"]
+    assert horse["effective_date_change"]["direction"] == "delayed"
 
 
 @pytest.mark.live
@@ -1344,3 +1355,121 @@ def test_live_upstream_rejects_unknown_field_is_422(live_api):
     # live API sanity: our query builder is accepted for a normal request
     r = live_api.get("/v1/changes", params={"days": 3, "limit": 1, "resolve_history": "false", "as_of": AS_OF})
     assert r.status_code == 200
+
+
+# --------------------------------------------------------------------------- #
+# reviewer fixes (2026-12-24): withdrawal, postponement dates from `dates` text,
+# no comparison with documents whose effective date is not changed, withdrawn type
+# --------------------------------------------------------------------------- #
+
+def _reviewer_doc(docnum: str) -> dict[str, Any]:
+    data = fixture("reviewer_cases_2026-12-24.json")
+    doc = D.normalize_document(copy.deepcopy(data[docnum]), TODAY)
+    assert doc is not None
+    return doc
+
+
+def test_reviewer_withdrawal_is_withdrawn_type_with_no_effective_date_change():
+    prior = _reviewer_doc("2026-25001")   # EPA direct final rule, eff 2026-12-21
+    wd = _reviewer_doc("2026-25691")       # "Withdrawal of direct final rule.", eff 2026-12-17
+    docs = [prior, wd]
+    D.build_families(docs)
+    D.annotate_timeline(docs)
+    assert wd["is_withdrawal"] is True
+    assert "withdrawn" in wd["change_types"]
+    assert "delay_notice" not in wd["change_types"]
+    assert wd["effective_date_change"] is None
+    assert "effective_date_changed" not in wd["change_types"]
+
+    D.score_change(wd)
+    assert wd["urgency"]["components"]["base_event"]["event"] == "withdrawn"
+    assert wd["action_required"]["code"] != "ACT_NOW"
+    assert any("withdrawn" in s.lower() for s in wd["action_required"]["steps"])
+    assert wd["compliance_urgency_score"] < 85
+
+
+def test_reviewer_postponement_date_read_from_dates_text():
+    prev = _reviewer_doc("2026-01648")   # eff 2026-12-31 (dates: further delayed until December 31, 2026)
+    cur = _reviewer_doc("2026-23818")    # API effective_on 2025-02-01 (placeholder); dates: further delayed until December 31, 2027
+    assert cur["effective_on"] == "2027-12-31"
+    assert cur["effective_on_from_dates"] is True
+    docs = [prev, cur]
+    D.build_families(docs)
+    D.annotate_timeline(docs)
+    ch = cur["effective_date_change"]
+    assert ch is not None
+    assert ch["previous"] == "2026-12-31"
+    assert ch["current"] == "2027-12-31"
+    assert ch["direction"] == "delayed"
+    assert ch["delta_days"] == 365
+    assert "effective_date_changed" in cur["change_types"]
+    assert any("read from the `dates` text" in w for w in cur["data_warnings"])
+
+
+def test_reviewer_postponement_without_parseable_date_has_no_delta_and_warning():
+    prev = _reviewer_doc("2026-01648")
+    cur = _reviewer_doc("2026-23818")
+    # simulate an export whose dates text has delay language but no readable new date
+    cur["effective_on"] = "2025-02-01"
+    cur["effective_on_from_dates"] = False
+    cur["dates_text"] = "Effective February 1, 2025; the postponement applies until further notice."
+    docs = [prev, cur]
+    D.build_families(docs)
+    D.annotate_timeline(docs)
+    assert cur["effective_date_change"] is None
+    assert "effective_date_changed" not in cur["change_types"]
+    assert "delay_notice" in cur["change_types"]
+    assert any("no new effective date" in w for w in cur["data_warnings"])
+
+
+def test_reviewer_correction_and_deadline_extension_do_not_change_effective_date():
+    corr_prev = _reviewer_doc("2015-28214")
+    corr = _reviewer_doc("2026-23617")   # Correcting amendment.; eff 2026-11-19
+    docs = [corr_prev, corr]
+    D.build_families(docs)
+    D.annotate_timeline(docs)
+    assert "correction" in corr["change_types"]
+    assert "effective_date_changed" not in corr["change_types"]
+    assert corr["effective_date_change"] is None
+
+    ext_prev = _reviewer_doc("2026-13571")
+    ext = _reviewer_doc("2026-25913")    # Extension of Application Deadline; eff 2026-12-21
+    docs2 = [ext_prev, ext]
+    D.build_families(docs2)
+    D.annotate_timeline(docs2)
+    assert "effective_date_changed" not in ext["change_types"]
+    assert ext["effective_date_change"] is None
+
+
+def test_reviewer_minor_correction_score_is_not_act_now():
+    doc = _reviewer_doc("2026-23617")
+    doc["change_types"] = ["related_action", "correction"]
+    doc["is_correction"] = True
+    doc["days_until_effective"] = 0  # correction effective today
+    doc["significant"] = True
+    D.score_change(doc)
+    # correction 35 + no timing pressure + significant 15 + final rule 5 = 55 (medium), not 100 ACT_NOW
+    assert doc["compliance_urgency_score"] == 55
+    assert doc["urgency_band"] == "medium"
+    assert doc["action_required"]["code"] == "PLAN_ACTION"
+
+
+def test_reviewer_change_type_filter_accepts_withdrawn(api):
+    r = api.get("/v1/changes", params={"days": 30, "change_type": "withdrawn", "as_of": AS_OF})
+    assert r.status_code == 200
+    body = r.json()
+    assert body["query"]["change_type"] == ["withdrawn"]
+
+
+def test_reviewer_unknown_rin_returns_200_empty(client_factory):
+    def handler(request: httpx.Request) -> httpx.Response:
+        # the live Federal Register API answers unknown RINs with {"description": ..., "count": 0} and no `results`
+        return httpx.Response(200, json={"description": "Documents associated with RIN 0000-ZZ00 - ", "count": 0})
+
+    client = client_factory(handler)
+    r = client.get("/v1/rin-timeline", params={"rin": "0000-ZZ00", "as_of": AS_OF})
+    assert r.status_code == 200
+    body = r.json()
+    assert body["timeline"] == []
+    assert body["changes"] == []
+    assert body["summary"]["document_count"] == 0

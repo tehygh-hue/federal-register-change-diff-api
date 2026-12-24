@@ -1,0 +1,1031 @@
+{
+ "2026-25691": {
+  "abstract": "Because the EPA received adverse comment, we are withdrawing the direct final rule titled, \"Nevada: Codification and Incorporation by Reference of Approved Underground Storage Tank Program,\" published on October 22, 2026.",
+  "action": "Withdrawal of direct final rule.",
+  "agencies": [
+   {
+    "raw_name": "ENVIRONMENTAL PROTECTION AGENCY",
+    "name": "Environmental Protection Agency",
+    "id": 145,
+    "url": "https://www.federalregister.gov/agencies/environmental-protection-agency",
+    "json_url": "https://www.federalregister.gov/api/v1/agencies/145",
+    "parent_id": null,
+    "slug": "environmental-protection-agency"
+   }
+  ],
+  "body_html_url": "https://www.federalregister.gov/documents/full_text/html/2026/12/17/2026-25691.html",
+  "cfr_references": [
+   {
+    "chapter": null,
+    "citation_url": null,
+    "part": "282",
+    "title": 40
+   }
+  ],
+  "citation": "91 FR 83196",
+  "comment_url": null,
+  "comments_close_on": null,
+  "correction_of": null,
+  "corrections": [],
+  "dates": "Effective December 17, 2026, the EPA withdraws the direct final rule published at 91 FR 66652, on October 22, 2026.",
+  "disposition_notes": null,
+  "docket_ids": [
+   "EPA-R09-UST-2025-0703",
+   "FRL-12910-03-R9"
+  ],
+  "dockets": [
+   {
+    "supporting_documents": [
+     {
+      "title": "Nevada Statutory Requirements Applicable to the Underground Storage Tank Program",
+      "document_id": "EPA-R09-UST-2025-0703-0004"
+     },
+     {
+      "title": "Nevada Regulatory Requirements Applicable to the Underground Storage Tank Program with Strikethroughs",
+      "document_id": "EPA-R09-UST-2025-0703-0003"
+     }
+    ],
+    "agency_name": "EPA",
+    "documents": [
+     {
+      "comment_count": 0,
+      "comment_start_date": "2026-12-17",
+      "updated_at": "2026-12-17T12:57:11.217-05:00",
+      "comment_url": "https://www.regulations.gov/commenton/EPA-R09-UST-2025-0703-0006",
+      "allow_late_comments": false,
+      "id": "EPA-R09-UST-2025-0703-0006",
+      "comment_end_date": null,
+      "regulations_dot_gov_open_for_comment": false
+     }
+    ],
+    "supporting_documents_count": 2,
+    "id": "EPA-R09-UST-2025-0703",
+    "title": "Nevada: Codification and Incorporation by Reference of State Underground Storage Tank State Program Approval"
+   }
+  ],
+  "document_number": "2026-25691",
+  "effective_on": "2026-12-17",
+  "end_page": 83197,
+  "executive_order_notes": null,
+  "executive_order_number": null,
+  "full_text_xml_url": "https://www.federalregister.gov/documents/full_text/xml/2026/12/17/2026-25691.xml",
+  "html_url": "https://www.federalregister.gov/documents/2026/12/17/2026-25691/nevada-codification-and-incorporation-by-reference-of-approved-underground-storage-tank-program",
+  "images": {},
+  "images_metadata": {},
+  "json_url": "https://www.federalregister.gov/api/v1/documents/2026-25691?publication_date=2026-12-17",
+  "mods_url": "https://www.govinfo.gov/metadata/granule/FR-2026-12-17/2026-25691/mods.xml",
+  "not_received_for_publication": null,
+  "page_length": 2,
+  "page_views": {
+   "count": 124,
+   "last_updated": "2026-12-24 02:15:06 -0500"
+  },
+  "pdf_url": "https://www.govinfo.gov/content/pkg/FR-2026-12-17/pdf/2026-25691.pdf",
+  "presidential_document_number": null,
+  "proclamation_number": null,
+  "public_inspection_pdf_url": "https://public-inspection.federalregister.gov/2026-25691.pdf?1797428714",
+  "publication_date": "2026-12-17",
+  "raw_text_url": "https://www.federalregister.gov/documents/full_text/text/2026/12/17/2026-25691.txt",
+  "regulation_id_number_info": {},
+  "regulation_id_numbers": [],
+  "regulations_dot_gov_info": {
+   "supporting_documents": [
+    {
+     "title": "Nevada Statutory Requirements Applicable to the Underground Storage Tank Program",
+     "document_id": "EPA-R09-UST-2025-0703-0004"
+    },
+    {
+     "title": "Nevada Regulatory Requirements Applicable to the Underground Storage Tank Program with Strikethroughs",
+     "document_id": "EPA-R09-UST-2025-0703-0003"
+    }
+   ],
+   "comments_count": 0,
+   "agency_id": "EPA",
+   "comments_url": "https://www.regulations.gov/docketBrowser?rpp=50&so=DESC&sb=postedDate&po=0&dct=PS&D=EPA-R09-UST-2025-0703",
+   "supporting_documents_count": 2,
+   "docket_id": "EPA-R09-UST-2025-0703",
+   "document_id": "EPA-R09-UST-2025-0703-0006",
+   "regulation_id_number": null,
+   "title": "Nevada: Codification and Incorporation by Reference of State Underground Storage Tank State Program Approval",
+   "checked_regulationsdotgov_at": "2026-12-18T21:55:04Z"
+  },
+  "regulations_dot_gov_url": null,
+  "significant": null,
+  "signing_date": null,
+  "start_page": 83196,
+  "subtype": null,
+  "title": "Nevada: Codification and Incorporation by Reference of Approved Underground Storage Tank Program; Withdrawal",
+  "toc_doc": "Nevada; Approved Underground Storage Tank Program; Withdrawal",
+  "toc_subject": "Codification and Incorporation by Reference",
+  "topics": [
+   "Administrative practice and procedure",
+   "Environmental protection",
+   "Hazardous substances",
+   "Incorporation by reference",
+   "Petroleum",
+   "Reporting and recordkeeping requirements"
+  ],
+  "type": "Rule",
+  "volume": 91
+ },
+ "2026-23818": {
+  "abstract": "On May 8, 2024, we published a final rule amending the horse protection regulations. The final rule was initially scheduled to go into effect on February 1, 2025, except for Sec. 11.19, which was effective on June 7, 2024. On January 28, 2025, we published a postponement of the effective date of the remaining provisions from February 1, 2025, to April 2, 2025. On March 21, 2025, we published a further delay of the effective date to February 1, 2026, and a request for comment on whether the length of the postponement should be extended. On January 28, 2026, based on developments following the issuance of the March 21, 2025, delay of effective date, we published a document further delaying the effective date of the final rule to December 31, 2026. On November 13, 2026, we published a proposed rule to remove parts of the 2024 Horse Protection final rule that were vacated by Court order from the regulations, as well as proposing to withdraw the non-vacated parts and update the regulations. As a consequence, in this document, we are issuing an extension of the postponement of the effective date of the final rule to December 31, 2027.",
+  "action": "Final rule; extension of postponement of regulations.",
+  "agencies": [
+   {
+    "raw_name": "DEPARTMENT OF AGRICULTURE",
+    "name": "Agriculture Department",
+    "id": 12,
+    "url": "https://www.federalregister.gov/agencies/agriculture-department",
+    "json_url": "https://www.federalregister.gov/api/v1/agencies/12",
+    "parent_id": null,
+    "slug": "agriculture-department"
+   },
+   {
+    "raw_name": "Animal and Plant Health Inspection Service",
+    "name": "Animal and Plant Health Inspection Service",
+    "id": 22,
+    "url": "https://www.federalregister.gov/agencies/animal-and-plant-health-inspection-service",
+    "json_url": "https://www.federalregister.gov/api/v1/agencies/22",
+    "parent_id": 12,
+    "slug": "animal-and-plant-health-inspection-service"
+   }
+  ],
+  "body_html_url": "https://www.federalregister.gov/documents/full_text/html/2026/11/23/2026-23818.html",
+  "cfr_references": [
+   {
+    "chapter": null,
+    "citation_url": null,
+    "part": "11",
+    "title": 9
+   }
+  ],
+  "citation": "91 FR 75439",
+  "comment_url": null,
+  "comments_close_on": null,
+  "correction_of": null,
+  "corrections": [],
+  "dates": "The amendments to 9 CFR 11.1 through 11.18 effective February 1, 2025, (89 FR 39194), delayed until April 2, 2025, (90 FR 8253), further delayed until February 1, 2026 (90 FR 13273), and further delayed until December 31, 2026 (91 FR 3633), are further delayed until December 31, 2027.",
+  "disposition_notes": null,
+  "docket_ids": [
+   "Docket No. APHIS-2022-0004"
+  ],
+  "dockets": [
+   {
+    "supporting_documents": [
+     {
+      "title": "Regulatory Impact Analysis and Final Regulatory Flexibility Analysis, Final Rule:  APHIS-2022-0004, Horse Protection Amendments, April 2024",
+      "document_id": "APHIS-2022-0004-8795"
+     },
+     {
+      "title": "Everett, James.  Effects of stacked wedge pads and chains applied to the forefeet of Tennessee Walking Horses for a five-day period on behavioral and biochemical indicators of pain, stress, and inflammation.  Am J Vet Res 2018;79:21–32",
+      "document_id": "APHIS-2022-0004-8794"
+     },
+     {
+      "title": "Information Collection Request, Supporting Statement:  HPA Amendments, Proposed Rule",
+      "document_id": "APHIS-2022-0004-0008"
+     },
+     {
+      "title": "National Academies of Sciences, Engineering, and Medicine. 2021. A Review of Methods for Detecting Soreness in Horses. Washington, DC: The National Academies Press.",
+      "document_id": "APHIS-2022-0004-0007"
+     },
+     {
+      "title": "Expert Elicitation in Support of the Economic Analysis of the Tennessee Walking and Racking Horse Industry, Final Report.  Contract No. AG-6395-D-12-0343. Prepared for USDA-APHIS by Melanie Ball and Mary K. Muth for RTI International, November 2012.",
+      "document_id": "APHIS-2022-0004-0006"
+     },
+     {
+      "title": "Clayton, Hillary, “Rehabilitation for Horses.”  Paper presented at American Association of Equine Practitioners,  July 2014",
+      "document_id": "APHIS-2022-0004-0005"
+     },
+     {
+      "title": "HPA Regulatory Impact Analysis & Initial Regulatory Flexibility Analysis, August 2023",
+      "document_id": "APHIS-2022-0004-0004"
+     },
+     {
+      "title": "Thermography in Diagnosis of Inflammatory Processes in Horses in Response to Various Chemical and Physical Factors (Summary of the Research From September 1978 to December 1982).  Submitted to USDA by Dr. Ram C. Purohit, Associate Professor, Department of Large\nAnimal Surgery and Medicine School of Veterinary Medicine, Auburn University.",
+      "document_id": "APHIS-2022-0004-0003"
+     },
+     {
+      "title": "OIG Audit Report: Administration of the Horse Protection Program and the Slaughter Horse Transport Program, September 2010",
+      "document_id": "APHIS-2022-0004-0002"
+     }
+    ],
+    "agency_name": "APHIS",
+    "documents": [
+     {
+      "comment_count": 0,
+      "comment_start_date": "2026-11-23",
+      "updated_at": "2026-11-23T11:56:04.359-05:00",
+      "comment_url": "https://www.regulations.gov/commenton/APHIS-2022-0004-14924",
+      "allow_late_comments": false,
+      "id": "APHIS-2022-0004-14924",
+      "comment_end_date": null,
+      "regulations_dot_gov_open_for_comment": false
+     }
+    ],
+    "supporting_documents_count": 9,
+    "id": "APHIS-2022-0004",
+    "title": "Amendments to the Horse Protection Regulations"
+   }
+  ],
+  "document_number": "2026-23818",
+  "effective_on": "2025-02-01",
+  "end_page": 75441,
+  "executive_order_notes": null,
+  "executive_order_number": null,
+  "full_text_xml_url": "https://www.federalregister.gov/documents/full_text/xml/2026/11/23/2026-23818.xml",
+  "html_url": "https://www.federalregister.gov/documents/2026/11/23/2026-23818/horse-protection-amendments-extension-of-postponement-of-regulations",
+  "images": {},
+  "images_metadata": {},
+  "json_url": "https://www.federalregister.gov/api/v1/documents/2026-23818?publication_date=2026-11-23",
+  "mods_url": "https://www.govinfo.gov/metadata/granule/FR-2026-11-23/2026-23818/mods.xml",
+  "not_received_for_publication": null,
+  "page_length": 3,
+  "page_views": {
+   "count": 355,
+   "last_updated": "2026-12-24 02:15:06 -0500"
+  },
+  "pdf_url": "https://www.govinfo.gov/content/pkg/FR-2026-11-23/pdf/2026-23818.pdf",
+  "presidential_document_number": null,
+  "proclamation_number": null,
+  "public_inspection_pdf_url": "https://public-inspection.federalregister.gov/2026-23818.pdf?1795182318",
+  "publication_date": "2026-11-23",
+  "raw_text_url": "https://www.federalregister.gov/documents/full_text/text/2026/11/23/2026-23818.txt",
+  "regulation_id_number_info": {
+   "0579-AE70": {
+    "issue": "202310",
+    "html_url": "https://www.federalregister.gov/regulations/0579-AE70/revision-to-horse-protection-act-regulations",
+    "title": "Revision to Horse Protection Act Regulations",
+    "xml_url": "http://www.reginfo.gov/public/do/eAgendaViewRule?pubId=202310&RIN=0579-AE70&operation=OPERATION_EXPORT_XML",
+    "priority_category": "Other Significant"
+   }
+  },
+  "regulation_id_numbers": [
+   "0579-AE70"
+  ],
+  "regulations_dot_gov_info": {
+   "supporting_documents": [
+    {
+     "title": "Regulatory Impact Analysis and Final Regulatory Flexibility Analysis, Final Rule:  APHIS-2022-0004, Horse Protection Amendments, April 2024",
+     "document_id": "APHIS-2022-0004-8795"
+    },
+    {
+     "title": "Everett, James.  Effects of stacked wedge pads and chains applied to the forefeet of Tennessee Walking Horses for a five-day period on behavioral and biochemical indicators of pain, stress, and inflammation.  Am J Vet Res 2018;79:21–32",
+     "document_id": "APHIS-2022-0004-8794"
+    },
+    {
+     "title": "Information Collection Request, Supporting Statement:  HPA Amendments, Proposed Rule",
+     "document_id": "APHIS-2022-0004-0008"
+    },
+    {
+     "title": "National Academies of Sciences, Engineering, and Medicine. 2021. A Review of Methods for Detecting Soreness in Horses. Washington, DC: The National Academies Press.",
+     "document_id": "APHIS-2022-0004-0007"
+    },
+    {
+     "title": "Expert Elicitation in Support of the Economic Analysis of the Tennessee Walking and Racking Horse Industry, Final Report.  Contract No. AG-6395-D-12-0343. Prepared for USDA-APHIS by Melanie Ball and Mary K. Muth for RTI International, November 2012.",
+     "document_id": "APHIS-2022-0004-0006"
+    },
+    {
+     "title": "Clayton, Hillary, “Rehabilitation for Horses.”  Paper presented at American Association of Equine Practitioners,  July 2014",
+     "document_id": "APHIS-2022-0004-0005"
+    },
+    {
+     "title": "HPA Regulatory Impact Analysis & Initial Regulatory Flexibility Analysis, August 2023",
+     "document_id": "APHIS-2022-0004-0004"
+    },
+    {
+     "title": "Thermography in Diagnosis of Inflammatory Processes in Horses in Response to Various Chemical and Physical Factors (Summary of the Research From September 1978 to December 1982).  Submitted to USDA by Dr. Ram C. Purohit, Associate Professor, Department of Large\nAnimal Surgery and Medicine School of Veterinary Medicine, Auburn University.",
+     "document_id": "APHIS-2022-0004-0003"
+    },
+    {
+     "title": "OIG Audit Report: Administration of the Horse Protection Program and the Slaughter Horse Transport Program, September 2010",
+     "document_id": "APHIS-2022-0004-0002"
+    }
+   ],
+   "regulatory_plan": {
+    "html_url": "https://www.federalregister.gov/regulations/0579-AE70/revision-to-horse-protection-act-regulations",
+    "title": "Revision to Horse Protection Act Regulations"
+   },
+   "comments_count": 0,
+   "agency_id": "APHIS",
+   "comments_url": "https://www.regulations.gov/docketBrowser?rpp=50&so=DESC&sb=postedDate&po=0&dct=PS&D=APHIS-2022-0004",
+   "supporting_documents_count": 9,
+   "docket_id": "APHIS-2022-0004",
+   "document_id": "APHIS-2022-0004-14924",
+   "regulation_id_number": "0579-AE70",
+   "title": "Amendments to the Horse Protection Regulations",
+   "checked_regulationsdotgov_at": "2026-11-24T20:55:06Z"
+  },
+  "regulations_dot_gov_url": null,
+  "significant": true,
+  "signing_date": null,
+  "start_page": 75439,
+  "subtype": null,
+  "title": "Horse Protection Amendments; Extension of Postponement of Regulations",
+  "toc_doc": "Horse Protection Amendments; Extension of Postponement of Regulations",
+  "toc_subject": null,
+  "topics": [],
+  "type": "Rule",
+  "volume": 91
+ },
+ "2026-23617": {
+  "abstract": "This document corrects technical and typographical errors in the final rule that appeared in the Federal Register on November 18, 2015, titled \"Health and Human Services Acquisition Regulations.\"",
+  "action": "Correcting amendment.",
+  "agencies": [
+   {
+    "raw_name": "DEPARTMENT OF HEALTH AND HUMAN SERVICES",
+    "name": "Health and Human Services Department",
+    "id": 221,
+    "url": "https://www.federalregister.gov/agencies/health-and-human-services-department",
+    "json_url": "https://www.federalregister.gov/api/v1/agencies/221",
+    "parent_id": null,
+    "slug": "health-and-human-services-department"
+   }
+  ],
+  "body_html_url": "https://www.federalregister.gov/documents/full_text/html/2026/11/19/2026-23617.html",
+  "cfr_references": [
+   {
+    "chapter": null,
+    "citation_url": null,
+    "part": "332",
+    "title": 48
+   }
+  ],
+  "citation": "91 FR 74498",
+  "comment_url": null,
+  "comments_close_on": null,
+  "correction_of": null,
+  "corrections": [],
+  "dates": "Effective November 19, 2026.",
+  "disposition_notes": null,
+  "docket_ids": [],
+  "dockets": [
+   {
+    "supporting_documents": [],
+    "agency_name": "HHS",
+    "documents": [
+     {
+      "comment_count": 0,
+      "comment_start_date": "2026-11-19",
+      "updated_at": "2026-11-19T09:01:10.197-05:00",
+      "comment_url": "https://www.regulations.gov/commenton/HHS_FRDOC_0001-1057",
+      "allow_late_comments": false,
+      "id": "HHS_FRDOC_0001-1057",
+      "comment_end_date": null,
+      "regulations_dot_gov_open_for_comment": false
+     }
+    ],
+    "supporting_documents_count": 0,
+    "id": "HHS_FRDOC_0001",
+    "title": "Recently Posted HHS Rules and Notices."
+   }
+  ],
+  "document_number": "2026-23617",
+  "effective_on": "2026-11-19",
+  "end_page": 74498,
+  "executive_order_notes": null,
+  "executive_order_number": null,
+  "full_text_xml_url": "https://www.federalregister.gov/documents/full_text/xml/2026/11/19/2026-23617.xml",
+  "html_url": "https://www.federalregister.gov/documents/2026/11/19/2026-23617/health-and-human-services-acquisition-regulations-correction",
+  "images": {},
+  "images_metadata": {},
+  "json_url": "https://www.federalregister.gov/api/v1/documents/2026-23617?publication_date=2026-11-19",
+  "mods_url": "https://www.govinfo.gov/metadata/granule/FR-2026-11-19/2026-23617/mods.xml",
+  "not_received_for_publication": null,
+  "page_length": 1,
+  "page_views": {
+   "count": 249,
+   "last_updated": "2026-12-24 02:15:06 -0500"
+  },
+  "pdf_url": "https://www.govinfo.gov/content/pkg/FR-2026-11-19/pdf/2026-23617.pdf",
+  "presidential_document_number": null,
+  "proclamation_number": null,
+  "public_inspection_pdf_url": "https://public-inspection.federalregister.gov/2026-23617.pdf?1795009518",
+  "publication_date": "2026-11-19",
+  "raw_text_url": "https://www.federalregister.gov/documents/full_text/text/2026/11/19/2026-23617.txt",
+  "regulation_id_number_info": {
+   "0991-AB86": {
+    "issue": "201510",
+    "html_url": "https://www.federalregister.gov/regulations/0991-AB86/revise-update-and-reissue-health-and-human-services-acquisition-regulation-hhsar-",
+    "title": "Revise, Update, and Reissue Health and Human Services Acquisition Regulation (HHSAR)",
+    "xml_url": "http://www.reginfo.gov/public/do/eAgendaViewRule?pubId=201510&RIN=0991-AB86&operation=OPERATION_EXPORT_XML",
+    "priority_category": "Other Significant"
+   }
+  },
+  "regulation_id_numbers": [
+   "0991-AB86"
+  ],
+  "regulations_dot_gov_info": {
+   "supporting_documents": [],
+   "comments_count": 0,
+   "agency_id": "HHS",
+   "comments_url": "https://www.regulations.gov/docketBrowser?rpp=50&so=DESC&sb=postedDate&po=0&dct=PS&D=HHS_FRDOC_0001",
+   "supporting_documents_count": 0,
+   "docket_id": "HHS_FRDOC_0001",
+   "document_id": "HHS_FRDOC_0001-1057",
+   "regulation_id_number": null,
+   "title": "Recently Posted HHS Rules and Notices.",
+   "checked_regulationsdotgov_at": "2026-11-20T17:55:05Z"
+  },
+  "regulations_dot_gov_url": null,
+  "significant": true,
+  "signing_date": null,
+  "start_page": 74498,
+  "subtype": null,
+  "title": "Health and Human Services Acquisition Regulations; Correction",
+  "toc_doc": "Health and Human Services Acquisition Regulations; Correction",
+  "toc_subject": null,
+  "topics": [
+   "Government procurement"
+  ],
+  "type": "Rule",
+  "volume": 91
+ },
+ "2026-25913": {
+  "abstract": "The rule extends the deadline for eligible producers and handlers to apply for OCCSP for the 2025 and 2026 program years until March 31, 2027.",
+  "action": "Final rule.",
+  "agencies": [
+   {
+    "raw_name": "DEPARTMENT OF AGRICULTURE",
+    "name": "Agriculture Department",
+    "id": 12,
+    "url": "https://www.federalregister.gov/agencies/agriculture-department",
+    "json_url": "https://www.federalregister.gov/api/v1/agencies/12",
+    "parent_id": null,
+    "slug": "agriculture-department"
+   },
+   {
+    "raw_name": "Commodity Credit Corporation",
+    "name": "Commodity Credit Corporation",
+    "id": 76,
+    "url": "https://www.federalregister.gov/agencies/commodity-credit-corporation",
+    "json_url": "https://www.federalregister.gov/api/v1/agencies/76",
+    "parent_id": 12,
+    "slug": "commodity-credit-corporation"
+   }
+  ],
+  "body_html_url": "https://www.federalregister.gov/documents/full_text/html/2026/12/21/2026-25913.html",
+  "cfr_references": [
+   {
+    "chapter": null,
+    "citation_url": null,
+    "part": "1417",
+    "title": 7
+   }
+  ],
+  "citation": "91 FR 83966",
+  "comment_url": null,
+  "comments_close_on": null,
+  "correction_of": null,
+  "corrections": [],
+  "dates": "This rule is effective on December 21, 2026.",
+  "disposition_notes": null,
+  "docket_ids": [
+   "Docket ID FSA-2026-0331"
+  ],
+  "dockets": [
+   {
+    "supporting_documents": [
+     {
+      "title": "Request for Applications: Higher Blends Infrastructure Incentive Program for Fiscal Year 2021",
+      "document_id": "CCC_FRDOC_0001-0408"
+     },
+     {
+      "title": "Funding Availability: Applications for the Technical Assistance for Specialty Crops Program",
+      "document_id": "CCC_FRDOC_0001-0347"
+     },
+     {
+      "title": "Funding Availability: Inviting Applications for the Foreign Market Development Cooperator Program",
+      "document_id": "CCC_FRDOC_0001-0346"
+     },
+     {
+      "title": "Funding Availability: Inviting Applications for the Quality Samples Program",
+      "document_id": "CCC_FRDOC_0001-0345"
+     },
+     {
+      "title": "Funding Availability: Inviting Applications for the Emerging Markets Program",
+      "document_id": "CCC_FRDOC_0001-0344"
+     },
+     {
+      "title": "Funding Availability: Applications for the Market Access Program",
+      "document_id": "CCC_FRDOC_0001-0343"
+     },
+     {
+      "title": "Funds Availability: Cancellation of the Farm-to-Fleet Feedstock Program Biofuel Production Incentive",
+      "document_id": "CCC_FRDOC_0001-0338"
+     },
+     {
+      "title": "Funding Availability: Dairy Assistance Program for Puerto Rico in Response to 2017 Hurricanes",
+      "document_id": "CCC_FRDOC_0001-0337"
+     },
+     {
+      "title": "Agency Information Collection Activities; Proposals, Submissions, and Approvals",
+      "document_id": "CCC_FRDOC_0001-0336"
+     },
+     {
+      "title": "Funding Availability: Technical Assistance for Specialty Crops Program",
+      "document_id": "CCC_FRDOC_0001-0334"
+     }
+    ],
+    "agency_name": "CCC",
+    "documents": [
+     {
+      "comment_count": 0,
+      "comment_start_date": "2026-12-21",
+      "updated_at": "2026-12-21T08:58:42.417-05:00",
+      "comment_url": "https://www.regulations.gov/commenton/CCC_FRDOC_0001-0473",
+      "allow_late_comments": false,
+      "id": "CCC_FRDOC_0001-0473",
+      "comment_end_date": null,
+      "regulations_dot_gov_open_for_comment": false
+     }
+    ],
+    "supporting_documents_count": 0,
+    "id": "CCC_FRDOC_0001",
+    "title": "Recently Posted CCC Rules and Notices."
+   }
+  ],
+  "document_number": "2026-25913",
+  "effective_on": "2026-12-21",
+  "end_page": 83968,
+  "executive_order_notes": null,
+  "executive_order_number": null,
+  "full_text_xml_url": "https://www.federalregister.gov/documents/full_text/xml/2026/12/21/2026-25913.xml",
+  "html_url": "https://www.federalregister.gov/documents/2026/12/21/2026-25913/organic-certification-cost-share-program-occsp-extension-of-application-deadline",
+  "images": {},
+  "images_metadata": {},
+  "json_url": "https://www.federalregister.gov/api/v1/documents/2026-25913?publication_date=2026-12-21",
+  "mods_url": "https://www.govinfo.gov/metadata/granule/FR-2026-12-21/2026-25913/mods.xml",
+  "not_received_for_publication": null,
+  "page_length": 3,
+  "page_views": {
+   "count": 170,
+   "last_updated": "2026-12-24 02:15:06 -0500"
+  },
+  "pdf_url": "https://www.govinfo.gov/content/pkg/FR-2026-12-21/pdf/2026-25913.pdf",
+  "presidential_document_number": null,
+  "proclamation_number": null,
+  "public_inspection_pdf_url": "https://public-inspection.federalregister.gov/2026-25913.pdf?1797601514",
+  "publication_date": "2026-12-21",
+  "raw_text_url": "https://www.federalregister.gov/documents/full_text/text/2026/12/21/2026-25913.txt",
+  "regulation_id_number_info": {
+   "0560-AI85": null
+  },
+  "regulation_id_numbers": [
+   "0560-AI85"
+  ],
+  "regulations_dot_gov_info": {
+   "supporting_documents": [
+    {
+     "title": "Request for Applications: Higher Blends Infrastructure Incentive Program for Fiscal Year 2021",
+     "document_id": "CCC_FRDOC_0001-0408"
+    },
+    {
+     "title": "Funding Availability: Applications for the Technical Assistance for Specialty Crops Program",
+     "document_id": "CCC_FRDOC_0001-0347"
+    },
+    {
+     "title": "Funding Availability: Inviting Applications for the Foreign Market Development Cooperator Program",
+     "document_id": "CCC_FRDOC_0001-0346"
+    },
+    {
+     "title": "Funding Availability: Inviting Applications for the Quality Samples Program",
+     "document_id": "CCC_FRDOC_0001-0345"
+    },
+    {
+     "title": "Funding Availability: Inviting Applications for the Emerging Markets Program",
+     "document_id": "CCC_FRDOC_0001-0344"
+    },
+    {
+     "title": "Funding Availability: Applications for the Market Access Program",
+     "document_id": "CCC_FRDOC_0001-0343"
+    },
+    {
+     "title": "Funds Availability: Cancellation of the Farm-to-Fleet Feedstock Program Biofuel Production Incentive",
+     "document_id": "CCC_FRDOC_0001-0338"
+    },
+    {
+     "title": "Funding Availability: Dairy Assistance Program for Puerto Rico in Response to 2017 Hurricanes",
+     "document_id": "CCC_FRDOC_0001-0337"
+    },
+    {
+     "title": "Agency Information Collection Activities; Proposals, Submissions, and Approvals",
+     "document_id": "CCC_FRDOC_0001-0336"
+    },
+    {
+     "title": "Funding Availability: Technical Assistance for Specialty Crops Program",
+     "document_id": "CCC_FRDOC_0001-0334"
+    }
+   ],
+   "comments_count": 0,
+   "agency_id": "CCC",
+   "comments_url": "https://www.regulations.gov/docketBrowser?rpp=50&so=DESC&sb=postedDate&po=0&dct=PS&D=CCC_FRDOC_0001",
+   "supporting_documents_count": 0,
+   "docket_id": "CCC_FRDOC_0001",
+   "document_id": "CCC_FRDOC_0001-0473",
+   "regulation_id_number": null,
+   "title": "Recently Posted CCC Rules and Notices.",
+   "checked_regulationsdotgov_at": "2026-12-22T18:55:05Z"
+  },
+  "regulations_dot_gov_url": null,
+  "significant": null,
+  "signing_date": null,
+  "start_page": 83966,
+  "subtype": null,
+  "title": "Organic Certification Cost Share Program (OCCSP); Extension of Application Deadline",
+  "toc_doc": "Organic Certification Cost Share Program; Extension of Application Deadline",
+  "toc_subject": null,
+  "topics": [
+   "Agricultural commodities",
+   "Agriculture",
+   "Animals",
+   "Grant programs-agriculture",
+   "Livestock",
+   "Organically produced products",
+   "Plants",
+   "Reporting and recordkeeping requirements"
+  ],
+  "type": "Rule",
+  "volume": 91
+ },
+ "2015-28214": {
+  "abstract": "The Department of Health and Human Services (HHS) is issuing a final rule to amend its Federal Acquisition Regulation (FAR) Supplement, the HHS Acquisition Regulation (HHSAR), to update its regulation to current FAR requirements; to remove information from the HHSAR that consists of material that is internal, administrative, and procedural in nature; to add or revise definitions; to correct certain terminology; and to delete outdated material or material duplicative of the FAR.",
+  "action": "Final rule.",
+  "agencies": [
+   {
+    "raw_name": "DEPARTMENT OF HEALTH AND HUMAN SERVICES",
+    "name": "Health and Human Services Department",
+    "id": 221,
+    "url": "https://www.federalregister.gov/agencies/health-and-human-services-department",
+    "json_url": "https://www.federalregister.gov/api/v1/agencies/221",
+    "parent_id": null,
+    "slug": "health-and-human-services-department"
+   }
+  ],
+  "body_html_url": "https://www.federalregister.gov/documents/full_text/html/2015/11/18/2015-28214.html",
+  "cfr_references": [
+   {
+    "chapter": "3",
+    "citation_url": null,
+    "part": null,
+    "title": 48
+   }
+  ],
+  "citation": "80 FR 72150",
+  "comment_url": null,
+  "comments_close_on": null,
+  "correction_of": null,
+  "corrections": [],
+  "dates": "Effective December 18, 2015.",
+  "disposition_notes": null,
+  "docket_ids": [],
+  "dockets": [],
+  "document_number": "2015-28214",
+  "effective_on": "2015-12-18",
+  "end_page": 72189,
+  "executive_order_notes": null,
+  "executive_order_number": null,
+  "full_text_xml_url": "https://www.federalregister.gov/documents/full_text/xml/2015/11/18/2015-28214.xml",
+  "html_url": "https://www.federalregister.gov/documents/2015/11/18/2015-28214/health-and-human-services-acquisition-regulations",
+  "images": {},
+  "images_metadata": {},
+  "json_url": "https://www.federalregister.gov/api/v1/documents/2015-28214?publication_date=2015-11-18",
+  "mods_url": "https://www.govinfo.gov/metadata/granule/FR-2015-11-18/2015-28214/mods.xml",
+  "not_received_for_publication": null,
+  "page_length": 40,
+  "page_views": {
+   "count": 4795,
+   "last_updated": "2026-12-24 02:15:06 -0500"
+  },
+  "pdf_url": "https://www.govinfo.gov/content/pkg/FR-2015-11-18/pdf/2015-28214.pdf",
+  "presidential_document_number": null,
+  "proclamation_number": null,
+  "public_inspection_pdf_url": "https://public-inspection.federalregister.gov/2015-28214.pdf?1447767920",
+  "publication_date": "2015-11-18",
+  "raw_text_url": "https://www.federalregister.gov/documents/full_text/text/2015/11/18/2015-28214.txt",
+  "regulation_id_number_info": {
+   "0991-AB86": {
+    "issue": "201510",
+    "html_url": "https://www.federalregister.gov/regulations/0991-AB86/revise-update-and-reissue-health-and-human-services-acquisition-regulation-hhsar-",
+    "title": "Revise, Update, and Reissue Health and Human Services Acquisition Regulation (HHSAR)",
+    "xml_url": "http://www.reginfo.gov/public/do/eAgendaViewRule?pubId=201510&RIN=0991-AB86&operation=OPERATION_EXPORT_XML",
+    "priority_category": "Other Significant"
+   }
+  },
+  "regulation_id_numbers": [
+   "0991-AB86"
+  ],
+  "regulations_dot_gov_info": {
+   "supporting_documents": [],
+   "comments_count": 0,
+   "agency_id": "HHS",
+   "comments_url": "https://www.regulations.gov/docketBrowser?rpp=50&so=DESC&sb=postedDate&po=0&dct=PS&D=HHS-OS-2022-0008",
+   "supporting_documents_count": 0,
+   "docket_id": "HHS-OS-2022-0008",
+   "document_id": "HHS-OS-2022-0008-0461",
+   "regulation_id_number": null,
+   "title": "HHS 2022 Archive",
+   "checked_regulationsdotgov_at": "2022-05-28T03:30:05Z"
+  },
+  "regulations_dot_gov_url": null,
+  "significant": true,
+  "signing_date": null,
+  "start_page": 72150,
+  "subtype": null,
+  "title": "Health and Human Services Acquisition Regulations",
+  "toc_doc": "Health and Human Services Acquisition Regulations",
+  "toc_subject": null,
+  "topics": [
+   "Government procurement"
+  ],
+  "type": "Rule",
+  "volume": 80
+ },
+ "2026-13571": {
+  "abstract": "The One Big Beautiful Bill Act (OBBBA) provides funding for the Organic Certification Cost Share Program (OCCSP) for fiscal years 2025 through 2031, and, as a result, the Commodity Credit Corporation (CCC) is issuing this rule to establish OCCSP for 2025 and future program years. The rule specifies the eligibility criteria and payment calculation for OCCSP, which are consistent with how CCC has administered OCCSP in previous years by Notices of Funding Availability (NOFAs). Prior NOFAs also established the opportunity for State agencies to enter into agreements to administer OCCSP; these provisions are also included in this rule. The rule also establishes the application process and deadlines for eligible producers and handlers who apply through FSA county offices.",
+  "action": "Final rule.",
+  "agencies": [
+   {
+    "raw_name": "DEPARTMENT OF AGRICULTURE",
+    "name": "Agriculture Department",
+    "id": 12,
+    "url": "https://www.federalregister.gov/agencies/agriculture-department",
+    "json_url": "https://www.federalregister.gov/api/v1/agencies/12",
+    "parent_id": null,
+    "slug": "agriculture-department"
+   },
+   {
+    "raw_name": "Commodity Credit Corporation",
+    "name": "Commodity Credit Corporation",
+    "id": 76,
+    "url": "https://www.federalregister.gov/agencies/commodity-credit-corporation",
+    "json_url": "https://www.federalregister.gov/api/v1/agencies/76",
+    "parent_id": 12,
+    "slug": "commodity-credit-corporation"
+   }
+  ],
+  "body_html_url": "https://www.federalregister.gov/documents/full_text/html/2026/07/06/2026-13571.html",
+  "cfr_references": [
+   {
+    "chapter": null,
+    "citation_url": null,
+    "part": "1417",
+    "title": 7
+   }
+  ],
+  "citation": "91 FR 40859",
+  "comment_url": null,
+  "comments_close_on": null,
+  "correction_of": null,
+  "corrections": [],
+  "dates": "This rule is effective on July 6, 2026.",
+  "disposition_notes": null,
+  "docket_ids": [
+   "Docket ID FSA-2026-0331"
+  ],
+  "dockets": [
+   {
+    "supporting_documents": [
+     {
+      "title": "Request for Applications: Higher Blends Infrastructure Incentive Program for Fiscal Year 2021",
+      "document_id": "CCC_FRDOC_0001-0408"
+     },
+     {
+      "title": "Funding Availability: Applications for the Technical Assistance for Specialty Crops Program",
+      "document_id": "CCC_FRDOC_0001-0347"
+     },
+     {
+      "title": "Funding Availability: Inviting Applications for the Foreign Market Development Cooperator Program",
+      "document_id": "CCC_FRDOC_0001-0346"
+     },
+     {
+      "title": "Funding Availability: Inviting Applications for the Quality Samples Program",
+      "document_id": "CCC_FRDOC_0001-0345"
+     },
+     {
+      "title": "Funding Availability: Inviting Applications for the Emerging Markets Program",
+      "document_id": "CCC_FRDOC_0001-0344"
+     },
+     {
+      "title": "Funding Availability: Applications for the Market Access Program",
+      "document_id": "CCC_FRDOC_0001-0343"
+     },
+     {
+      "title": "Funds Availability: Cancellation of the Farm-to-Fleet Feedstock Program Biofuel Production Incentive",
+      "document_id": "CCC_FRDOC_0001-0338"
+     },
+     {
+      "title": "Funding Availability: Dairy Assistance Program for Puerto Rico in Response to 2017 Hurricanes",
+      "document_id": "CCC_FRDOC_0001-0337"
+     },
+     {
+      "title": "Agency Information Collection Activities; Proposals, Submissions, and Approvals",
+      "document_id": "CCC_FRDOC_0001-0336"
+     },
+     {
+      "title": "Funding Availability: Technical Assistance for Specialty Crops Program",
+      "document_id": "CCC_FRDOC_0001-0334"
+     }
+    ],
+    "agency_name": "CCC",
+    "documents": [
+     {
+      "comment_count": 0,
+      "comment_start_date": "2026-07-06",
+      "updated_at": "2026-07-06T09:05:39.539-04:00",
+      "comment_url": "https://www.regulations.gov/commenton/CCC_FRDOC_0001-0468",
+      "allow_late_comments": false,
+      "id": "CCC_FRDOC_0001-0468",
+      "comment_end_date": null,
+      "regulations_dot_gov_open_for_comment": false
+     }
+    ],
+    "supporting_documents_count": 0,
+    "id": "CCC_FRDOC_0001",
+    "title": "Recently Posted CCC Rules and Notices."
+   }
+  ],
+  "document_number": "2026-13571",
+  "effective_on": "2026-07-06",
+  "end_page": 40865,
+  "executive_order_notes": null,
+  "executive_order_number": null,
+  "full_text_xml_url": "https://www.federalregister.gov/documents/full_text/xml/2026/07/06/2026-13571.xml",
+  "html_url": "https://www.federalregister.gov/documents/2026/07/06/2026-13571/organic-certification-cost-share-program-occsp",
+  "images": {},
+  "images_metadata": {},
+  "json_url": "https://www.federalregister.gov/api/v1/documents/2026-13571?publication_date=2026-07-06",
+  "mods_url": "https://www.govinfo.gov/metadata/granule/FR-2026-07-06/2026-13571/mods.xml",
+  "not_received_for_publication": null,
+  "page_length": 7,
+  "page_views": {
+   "count": 630,
+   "last_updated": "2026-12-24 02:15:06 -0500"
+  },
+  "pdf_url": "https://www.govinfo.gov/content/pkg/FR-2026-07-06/pdf/2026-13571.pdf",
+  "presidential_document_number": null,
+  "proclamation_number": null,
+  "public_inspection_pdf_url": "https://public-inspection.federalregister.gov/2026-13571.pdf?1782996320",
+  "publication_date": "2026-07-06",
+  "raw_text_url": "https://www.federalregister.gov/documents/full_text/text/2026/07/06/2026-13571.txt",
+  "regulation_id_number_info": {
+   "0560-AI85": null
+  },
+  "regulation_id_numbers": [
+   "0560-AI85"
+  ],
+  "regulations_dot_gov_info": {
+   "supporting_documents": [
+    {
+     "title": "Request for Applications: Higher Blends Infrastructure Incentive Program for Fiscal Year 2021",
+     "document_id": "CCC_FRDOC_0001-0408"
+    },
+    {
+     "title": "Funding Availability: Applications for the Technical Assistance for Specialty Crops Program",
+     "document_id": "CCC_FRDOC_0001-0347"
+    },
+    {
+     "title": "Funding Availability: Inviting Applications for the Foreign Market Development Cooperator Program",
+     "document_id": "CCC_FRDOC_0001-0346"
+    },
+    {
+     "title": "Funding Availability: Inviting Applications for the Quality Samples Program",
+     "document_id": "CCC_FRDOC_0001-0345"
+    },
+    {
+     "title": "Funding Availability: Inviting Applications for the Emerging Markets Program",
+     "document_id": "CCC_FRDOC_0001-0344"
+    },
+    {
+     "title": "Funding Availability: Applications for the Market Access Program",
+     "document_id": "CCC_FRDOC_0001-0343"
+    },
+    {
+     "title": "Funds Availability: Cancellation of the Farm-to-Fleet Feedstock Program Biofuel Production Incentive",
+     "document_id": "CCC_FRDOC_0001-0338"
+    },
+    {
+     "title": "Funding Availability: Dairy Assistance Program for Puerto Rico in Response to 2017 Hurricanes",
+     "document_id": "CCC_FRDOC_0001-0337"
+    },
+    {
+     "title": "Agency Information Collection Activities; Proposals, Submissions, and Approvals",
+     "document_id": "CCC_FRDOC_0001-0336"
+    },
+    {
+     "title": "Funding Availability: Technical Assistance for Specialty Crops Program",
+     "document_id": "CCC_FRDOC_0001-0334"
+    }
+   ],
+   "comments_count": 0,
+   "agency_id": "CCC",
+   "comments_url": "https://www.regulations.gov/docketBrowser?rpp=50&so=DESC&sb=postedDate&po=0&dct=PS&D=CCC_FRDOC_0001",
+   "supporting_documents_count": 0,
+   "docket_id": "CCC_FRDOC_0001",
+   "document_id": "CCC_FRDOC_0001-0468",
+   "regulation_id_number": null,
+   "title": "Recently Posted CCC Rules and Notices.",
+   "checked_regulationsdotgov_at": "2026-07-09T22:55:04Z"
+  },
+  "regulations_dot_gov_url": null,
+  "significant": null,
+  "signing_date": null,
+  "start_page": 40859,
+  "subtype": null,
+  "title": "Organic Certification Cost Share Program (OCCSP)",
+  "toc_doc": "Organic Certification Cost Share Program",
+  "toc_subject": null,
+  "topics": [
+   "Agricultural commodities",
+   "Agriculture",
+   "Animals",
+   "Grant programs-agriculture",
+   "Livestock",
+   "Organically produced products",
+   "Plants",
+   "Reporting and recordkeeping requirements"
+  ],
+  "type": "Rule",
+  "volume": 91
+ },
+ "2026-01648": {
+  "document_number": "2026-01648",
+  "title": "Horse Protection Amendments; Further Postponement of Regulations",
+  "type": "Rule",
+  "subtype": null,
+  "publication_date": "2026-01-28",
+  "effective_on": "2026-12-31",
+  "comments_close_on": null,
+  "abstract": "On May 8, 2024, we published a final rule amending the horse protection regulations. The provisions of the final rule, initially scheduled to go into effect on February 1, 2025, were delayed until April 2, 2025. On March 21, 2025, we published a further delay of the effective date to February 1, 2026, and a request for comment on whether the length of the postponement should be extended. In this document, based on intervening developments since the issuance of the March 21, 2025 delay of effective date, we are further delaying the effective date of the provisions effective February 1, 2026, to December 31, 2026.",
+  "action": "Final rule; further delay of effective date.",
+  "dates": "As of January 28, 2026, the amendments to 9 CFR 11.1 through 11.18 effective February 1, 2025, (89 FR 39194), delayed until April 2, 2025, (90 FR 8253), and further delayed until February 1, 2026 (90 FR 13273), are further delayed until December 31, 2026.",
+  "agencies": [
+   {
+    "raw_name": "DEPARTMENT OF AGRICULTURE",
+    "name": "Agriculture Department",
+    "id": 12,
+    "url": "https://www.federalregister.gov/agencies/agriculture-department",
+    "json_url": "https://www.federalregister.gov/api/v1/agencies/12",
+    "parent_id": null,
+    "slug": "agriculture-department"
+   },
+   {
+    "raw_name": "Animal and Plant Health Inspection Service",
+    "name": "Animal and Plant Health Inspection Service",
+    "id": 22,
+    "url": "https://www.federalregister.gov/agencies/animal-and-plant-health-inspection-service",
+    "json_url": "https://www.federalregister.gov/api/v1/agencies/22",
+    "parent_id": 12,
+    "slug": "animal-and-plant-health-inspection-service"
+   }
+  ],
+  "docket_ids": [
+   "Docket No. APHIS-2022-0004"
+  ],
+  "regulation_id_numbers": [
+   "0579-AE70"
+  ],
+  "cfr_references": [
+   {
+    "chapter": null,
+    "citation_url": null,
+    "part": "11",
+    "title": 9
+   }
+  ],
+  "significant": true,
+  "html_url": "https://www.federalregister.gov/documents/2026/01/28/2026-01648/horse-protection-amendments-further-postponement-of-regulations",
+  "pdf_url": "https://www.govinfo.gov/content/pkg/FR-2026-01-28/pdf/2026-01648.pdf",
+  "raw_text_url": "https://www.federalregister.gov/documents/full_text/text/2026/01/28/2026-01648.txt",
+  "citation": "91 FR 3633",
+  "topics": [],
+  "correction_of": null,
+  "president": {
+   "identifier": "donald-trump",
+   "name": "Donald Trump"
+  },
+  "executive_order_number": null
+ },
+ "2026-25001": {
+  "document_number": "2026-25001",
+  "title": "Nevada: Codification and Incorporation by Reference of Approved Underground Storage Tank Program",
+  "type": "Rule",
+  "action": "Direct final rule.",
+  "publication_date": "2026-10-22",
+  "effective_on": "2026-12-21",
+  "comments_close_on": null,
+  "abstract": "Direct final rule for Nevada UST program.",
+  "dates": "This rule is effective December 21, 2026, unless adverse comment is received.",
+  "regulation_id_numbers": [],
+  "docket_ids": [
+   "EPA-R09-UST-2025-0703"
+  ],
+  "significant": false,
+  "agencies": [
+   {
+    "name": "Environmental Protection Agency",
+    "slug": "environmental-protection-agency"
+   }
+  ]
+ }
+}

@@ -46,8 +46,12 @@ family and returns **typed change events + day deltas + a 0–100 `compliance_ur
 
 ### What you get
 
-- **`change_types[]`** — `effective_date_changed`, `comment_deadline_changed`, `delay_notice`, `correction`,
-  `new` (first document in the family timeline), `related_action` (follow-up in the same family).
+- **`change_types[]`** — `effective_date_changed`, `comment_deadline_changed`, `delay_notice`, `withdrawn`,
+  `correction`, `new` (first document in the family timeline), `related_action` (follow-up in the same family).
+  An `effective_date_changed` is reported only when the later document actually changes the earlier effective
+  date (delay / postponement / stay / suspension / acceleration / change of effective date); a correction's or a
+  deadline-extension notice's own effective date is not treated as a change. Withdrawal documents
+  (`action` contains "withdrawal") get `withdrawn` with no effective-date delta.
 - **`effective_date_change` / `comment_deadline_change`** — previous date, current date, `delta_days`,
   `direction` (`delayed` / `accelerated`, `extended` / `shortened`) and the source document.
 - **`compliance_urgency_score` (0–100)** + `urgency_band`
@@ -55,7 +59,8 @@ family and returns **typed change events + day deltas + a 0–100 `compliance_ur
   `urgency.components` breakdown:
   `score = min(100, base_event + timing_pressure + scope_boost)`
   - `base_event`: effective date accelerated 50 · delayed 45 · comment deadline shortened 55 · extended 30 ·
-    delay notice 45 · correction 35 · new 20 · related action 15 (strongest event wins)
+    delay notice 45 · withdrawn 35 · correction 35 · new 20 · related action 15 (strongest event wins).
+    A correction-only document carries no timing pressure (its own effective date is not a compliance deadline).
   - `timing_pressure`: days remaining to the effective date (in effect 20 · 0–7 d 50 · 8–14 d 40 · 15–30 d 28 ·
     31–60 d 15 · 61–90 d 8 · 90+ d 0) or to the comment deadline (0–3 d 45 · 4–7 d 35 · 8–14 d 22 · 15–30 d 12 ·
     31–60 d 5 · 60+ d 0) — the larger applies
@@ -82,9 +87,12 @@ family and returns **typed change events + day deltas + a 0–100 `compliance_ur
    more different dockets in the batch (umbrella RINs such as FAA Airworthiness Directives) the family is split
    by docket; otherwise the primary docket; otherwise the document itself.
 3. Walk each family chronologically and diff `effective_on` / `comments_close_on` against the previous
-   non-empty value; flag delay/postponement/stay/suspend/withdraw/rescind/vacatur/defer/toll language (plus
-   extension/reopen of a comment period, deadline or effective date) as `delay_notice`, and correction documents
-   (`correction_of` set or action/title ending in "Correction") as `correction`.
+   non-empty value, only for documents that actually change that date (see `change_types` above). For
+   postponement notices the new effective date is read from the `dates` text ("further delayed until
+   December 31, 2027"), not from the API `effective_on` placeholder; if no date can be read, no delta is
+   returned and a `data_warnings` entry says so. Withdrawal documents get `withdrawn`, delay/postponement/stay/
+   suspend/defer/toll language gets `delay_notice`, and correction documents (`correction_of` set or
+   action/title ending in "Correction") get `correction`.
 4. For families with only one document inside the window, `/v1/changes` looks up the earlier history by RIN
    (or docket) — bounded by `max_history_lookups` (default 40) — so a delay notice published today is still
    diffed against the rule it delays.
@@ -95,7 +103,8 @@ family and returns **typed change events + day deltas + a 0–100 `compliance_ur
 
 - **Informational only — not legal advice.** Always verify against the linked Federal Register document.
 - Dates are whatever the Federal Register API publishes (it can be empty, or a proposed-rule correction can set its
-  own effective date). Deltas are computed from those published fields; a missing date is never invented.
+  own effective date). For postponement notices the new date is taken from the `dates` text and flagged in
+  `data_warnings`; a missing date is never invented. A RIN with no documents returns 200 with an empty timeline.
 - `/v1/deadlines` comment deadlines are scanned locally from documents published in the last `lookback_days`
   (default 60) days and selected document types (default RULE, PRORULE) — the Federal Register API has no
   comment-close-date filter. Effective dates use the API's own `conditions[effective_date]` filter.
@@ -246,7 +255,7 @@ def health() -> dict[str, Any]:
         "Scan documents published in a window (default: last 30 days, document types RULE + PRORULE), group them "
         "into rulemaking families (RIN -> docket -> document), diff each document's `effective_on` and "
         "`comments_close_on` against the earlier document in its family, classify change types "
-        "(`effective_date_changed`, `comment_deadline_changed`, `delay_notice`, `correction`, `new`, "
+        "(`effective_date_changed`, `comment_deadline_changed`, `delay_notice`, `withdrawn`, `correction`, `new`, "
         "`related_action`), compute day deltas and a `compliance_urgency_score` (0-100), and return the records "
         "sorted by urgency. Single-document families are diffed against their RIN/docket history when "
         "`resolve_history` is true (bounded by `max_history_lookups`)."
@@ -282,8 +291,8 @@ def changes(
     significant_only: bool = Query(False, description="Only E.O. 12866 significant documents."),
     change_type: str | None = Query(
         None,
-        description="Comma-separated change-type filter: new, related_action, effective_date_changed, comment_deadline_changed, delay_notice, correction.",
-        examples=["effective_date_changed,comment_deadline_changed,delay_notice,correction"],
+        description="Comma-separated change-type filter: new, related_action, effective_date_changed, comment_deadline_changed, delay_notice, withdrawn, correction.",
+        examples=["effective_date_changed,comment_deadline_changed,delay_notice,withdrawn,correction"],
     ),
     min_urgency: int = Query(0, ge=0, le=100, description="Only return documents with compliance_urgency_score >= this value."),
     resolve_history: bool = Query(
