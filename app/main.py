@@ -36,36 +36,40 @@ except Exception:  # pragma: no cover - tz database missing
 SOURCES = ["federalregister.gov/api/v1/documents.json"]
 
 DESCRIPTION = """
-**Detect what actually changed in a U.S. federal rulemaking — effective dates, comment deadlines,
-delays, corrections — and get one compliance-urgency score an AI agent or regulatory team can act on.**
+**Detect what actually changed in a U.S. federal rulemaking (effective dates, comment deadlines, delays, withdrawals, corrections) and get one compliance-urgency score an AI agent or regulatory team can act on.**
 
 Federal Register Change-Diff Decision API sits on top of the **official, keyless Federal Register API v1**
 (public-domain U.S. government data). Instead of returning another search list, it groups documents into
-**rulemaking families** (RIN → docket → document), compares each document against the earlier document in its
-family and returns **typed change events + day deltas + a 0–100 `compliance_urgency_score`**.
+**rulemaking families** (RIN, then docket, then document), compares each document against the earlier document in
+its family and returns **typed change events, day deltas and a 0-100 `compliance_urgency_score`**.
 
 ### What you get
 
-- **`change_types[]`** — `effective_date_changed`, `comment_deadline_changed`, `delay_notice`, `withdrawn`,
-  `correction`, `new` (first document in the family timeline), `related_action` (follow-up in the same family).
-  An `effective_date_changed` is reported only when the later document actually changes the earlier effective
-  date (delay / postponement / stay / suspension / acceleration / change of effective date); a correction's or a
-  deadline-extension notice's own effective date is not treated as a change. Withdrawal documents
-  (`action` contains "withdrawal") get `withdrawn` with no effective-date delta.
-- **`effective_date_change` / `comment_deadline_change`** — previous date, current date, `delta_days`,
+- **`change_types[]`**: `effective_date_changed`, `comment_deadline_changed`, `delay_notice`, `withdrawn`,
+  `partially_withdrawn`, `correction`, `new` (first document in the family timeline), `related_action` (follow-up
+  in the same family).
+  - `effective_date_changed` is reported only when the later document actually changes the earlier effective
+    date (delay / postponement / stay / suspension / acceleration / change of effective date). A correction's or
+    a deadline-extension notice's own effective date is not treated as a change.
+  - `withdrawn` means the whole rule will not take effect (action contains "withdrawal").
+  - `partially_withdrawn` means only some amendatory instructions are withdrawn and the rest of the rule stands.
+    `partial_withdrawal` lists `affected_instructions` (for example `["1", "2", "5"]`) and `affected_parts`,
+    and the action steps say not to stop work on the whole rule.
+- **`effective_date_change` / `comment_deadline_change`**: previous date, current date, `delta_days`,
   `direction` (`delayed` / `accelerated`, `extended` / `shortened`) and the source document.
-- **`compliance_urgency_score` (0–100)** + `urgency_band`
-  (`critical` 85–100 · `high` 60–84 · `medium` 40–59 · `low` 20–39 · `informational` 0–19) with an auditable
+- **`compliance_urgency_score` (0-100)** + `urgency_band`
+  (`critical` 85-100, `high` 60-84, `medium` 40-59, `low` 20-39, `informational` 0-19) with an auditable
   `urgency.components` breakdown:
   `score = min(100, base_event + timing_pressure + scope_boost)`
-  - `base_event`: effective date accelerated 50 · delayed 45 · comment deadline shortened 55 · extended 30 ·
-    delay notice 45 · withdrawn 35 · correction 35 · new 20 · related action 15 (strongest event wins).
-    A correction-only document carries no timing pressure (its own effective date is not a compliance deadline).
-  - `timing_pressure`: days remaining to the effective date (in effect 20 · 0–7 d 50 · 8–14 d 40 · 15–30 d 28 ·
-    31–60 d 15 · 61–90 d 8 · 90+ d 0) or to the comment deadline (0–3 d 45 · 4–7 d 35 · 8–14 d 22 · 15–30 d 12 ·
-    31–60 d 5 · 60+ d 0) — the larger applies
-  - `scope_boost`: E.O. 12866 significant +15 · final rule (RULE) +5 (cap 20)
-- **`action_required`** — `ACT_NOW` → `REVIEW_NOW` → `PLAN_ACTION` → `MONITOR` → `INFORMATIONAL` with concrete steps.
+  - `base_event`: effective date accelerated 50, delayed 45, comment deadline shortened 55, extended 30,
+    delay notice 45, withdrawn 35, partially withdrawn 30, correction 35, new 20, related action 15 (strongest
+    event wins). A correction-only document carries no timing pressure (its own effective date is not a
+    compliance deadline).
+  - `timing_pressure`: days remaining to the effective date (in effect 20, 0-7 d 50, 8-14 d 40, 15-30 d 28,
+    31-60 d 15, 61-90 d 8, 90+ d 0) or to the comment deadline (0-3 d 45, 4-7 d 35, 8-14 d 22, 15-30 d 12,
+    31-60 d 5, 60+ d 0). The larger applies.
+  - `scope_boost`: E.O. 12866 significant +15, final rule (RULE) +5 (cap 20)
+- **`action_required`**: `ACT_NOW`, `REVIEW_NOW`, `PLAN_ACTION`, `MONITOR` or `INFORMATIONAL` with concrete steps.
 - **`days_until_effective` / `effective_status`** and **`days_until_comment_close` / `comment_status`** on every record.
 - **`rin_ids` / `docket_ids` / `cfr_references` / `agencies`** for routing to the right owner, plus `html_url`,
   `pdf_url`, `citation` and an abstract/action excerpt.
@@ -80,6 +84,25 @@ family and returns **typed change events + day deltas + a 0–100 `compliance_ur
 | GET | `/v1/rin-timeline` | `rin_change_timeline` | Full document timeline for one RIN with per-document diffs and deltas |
 | GET | `/v1/deadlines` | `regulatory_deadline_radar` | Upcoming effective dates and comment deadlines within N days |
 
+### Quick start (curl)
+
+```bash
+# 30-day change sweep ranked by urgency
+curl -s "https://federal-register-change-diff-api.onrender.com/v1/changes?days=30&limit=10"
+
+# Only documents that moved an effective date (real example: 2026-26017, previous 2026-12-24, current 2027-06-21, delta_days 179)
+curl -s "https://federal-register-change-diff-api.onrender.com/v1/changes?days=60&change_type=effective_date_changed&limit=10"
+
+# Partial withdrawal (real example: 2026-24612, amendatory instructions 1, 2 and 5 withdrawn; rest stands)
+curl -s "https://federal-register-change-diff-api.onrender.com/v1/changes?days=90&change_type=partially_withdrawn"
+
+# One RIN timeline
+curl -s "https://federal-register-change-diff-api.onrender.com/v1/rin-timeline?rin=3076-AA32"
+
+# Upcoming effective dates and comment deadlines
+curl -s "https://federal-register-change-diff-api.onrender.com/v1/deadlines?days_ahead=30&limit=10"
+```
+
 ### How the diff works (stateless)
 
 1. Pull documents from `documents.json` for the requested window (default 30 days, RULE + PRORULE).
@@ -89,24 +112,54 @@ family and returns **typed change events + day deltas + a 0–100 `compliance_ur
 3. Walk each family chronologically and diff `effective_on` / `comments_close_on` against the previous
    non-empty value, only for documents that actually change that date (see `change_types` above). For
    postponement notices the new effective date is read from the `dates` text ("further delayed until
-   December 31, 2027"), not from the API `effective_on` placeholder; if no date can be read, no delta is
-   returned and a `data_warnings` entry says so. Withdrawal documents get `withdrawn`, delay/postponement/stay/
-   suspend/defer/toll language gets `delay_notice`, and correction documents (`correction_of` set or
-   action/title ending in "Correction") get `correction`.
+   December 31, 2027"), not from the API `effective_on` placeholder. The previous effective date is read from
+   the delay chain in the current document's `dates` text ("... again delayed until December 24, 2026 ... is
+   further delayed until June 21, 2027") or from the earlier document's `dates` text, not from the earlier
+   document's placeholder `effective_on`. If neither can be read, no delta is returned and a `data_warnings`
+   entry says so. Full withdrawals get `withdrawn`; partial withdrawals get `partially_withdrawn`;
+   delay/postponement/stay/suspend/defer/toll language gets `delay_notice`; correction documents
+   (`correction_of` set or action/title ending in "Correction") get `correction`.
 4. For families with only one document inside the window, `/v1/changes` looks up the earlier history by RIN
-   (or docket) — bounded by `max_history_lookups` (default 40) — so a delay notice published today is still
+   (or docket), bounded by `max_history_lookups` (default 40), so a delay notice published today is still
    diffed against the rule it delays.
 5. Score with the deterministic model above and sort by urgency. Records whose structured date conflicts with the
    document wording carry `data_warnings[]` plus the raw `dates_text` / `action`.
 
+### FAQ
+
+**Which dates does the API compare?** It compares `effective_on` and `comments_close_on` inside each
+rulemaking family. A date change is reported only when the document actually moves that date (delay,
+postponement, stay, suspension, acceleration, extension or shortening), never for a correction's own
+effective date.
+
+**How are postponement effective dates handled?** The new date and the previous date are read from the
+recited delay chain in the `dates` text. Example: 2026-26017 reports previous `2026-12-24`, current
+`2027-06-21`, `delta_days` 179, direction `delayed`, even though the earlier notice's API `effective_on`
+is still `2025-05-16`.
+
+**What is the difference between `withdrawn` and `partially_withdrawn`?** `withdrawn` means the whole rule
+will not take effect. `partially_withdrawn` means only specific amendatory instructions are withdrawn (for
+example 2026-24612: instructions 1, 2 and 5); the rest of the rule is not withdrawn and the agency confirms
+the effective date for the remaining provisions.
+
+**How is `compliance_urgency_score` calculated?** `min(100, base_event + timing_pressure + scope_boost)`.
+Every record includes the auditable `urgency.components` breakdown.
+
+**Do I need a Federal Register API key?** No. The upstream Federal Register API is public and keyless.
+
+**What happens for an unknown RIN or no matches?** HTTP 200 with an empty timeline or changes list.
+
+**Is this legal advice?** No. It is informational regulatory data from the official Federal Register API;
+always verify against the linked document (`html_url`).
+
 ### Notes and honest limits
 
-- **Informational only — not legal advice.** Always verify against the linked Federal Register document.
+- **Informational only, not legal advice.** Always verify against the linked Federal Register document.
 - Dates are whatever the Federal Register API publishes (it can be empty, or a proposed-rule correction can set its
   own effective date). For postponement notices the new date is taken from the `dates` text and flagged in
   `data_warnings`; a missing date is never invented. A RIN with no documents returns 200 with an empty timeline.
 - `/v1/deadlines` comment deadlines are scanned locally from documents published in the last `lookback_days`
-  (default 60) days and selected document types (default RULE, PRORULE) — the Federal Register API has no
+  (default 60) days and selected document types (default RULE, PRORULE) because the Federal Register API has no
   comment-close-date filter. Effective dates use the API's own `conditions[effective_date]` filter.
 - Public-domain U.S. government data from the official Federal Register API; no login, no API key.
   Independent tool, not affiliated with the U.S. Office of the Federal Register or GPO.
@@ -283,8 +336,8 @@ def health() -> dict[str, Any]:
         "Scan documents published in a window (default: last 30 days, document types RULE + PRORULE), group them "
         "into rulemaking families (RIN -> docket -> document), diff each document's `effective_on` and "
         "`comments_close_on` against the earlier document in its family, classify change types "
-        "(`effective_date_changed`, `comment_deadline_changed`, `delay_notice`, `withdrawn`, `correction`, `new`, "
-        "`related_action`), compute day deltas and a `compliance_urgency_score` (0-100), and return the records "
+        "(`effective_date_changed`, `comment_deadline_changed`, `delay_notice`, `withdrawn`, `partially_withdrawn`, "
+        "`correction`, `new`, `related_action`), compute day deltas and a `compliance_urgency_score` (0-100), and return the records "
         "sorted by urgency. Single-document families are diffed against their RIN/docket history when "
         "`resolve_history` is true (bounded by `max_history_lookups`)."
     ),
@@ -319,7 +372,7 @@ def changes(
     significant_only: bool = Query(False, description="Only E.O. 12866 significant documents."),
     change_type: str | None = Query(
         None,
-        description="Comma-separated change-type filter: new, related_action, effective_date_changed, comment_deadline_changed, delay_notice, withdrawn, correction.",
+        description="Comma-separated change-type filter: new, related_action, effective_date_changed, comment_deadline_changed, delay_notice, withdrawn, partially_withdrawn, correction.",
         examples=["effective_date_changed,comment_deadline_changed,delay_notice,withdrawn,correction"],
     ),
     min_urgency: int = Query(0, ge=0, le=100, description="Only return documents with compliance_urgency_score >= this value."),

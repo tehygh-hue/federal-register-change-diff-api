@@ -704,6 +704,7 @@ def test_changes_envelope_and_summary(api):
         "comment_deadline_changed": 4,
         "delay_notice": 0,
         "withdrawn": 0,
+        "partially_withdrawn": 0,
         "correction": 3,
     }
     assert s["highest_urgency_score"] == 65
@@ -1459,6 +1460,150 @@ def test_reviewer_change_type_filter_accepts_withdrawn(api):
     assert r.status_code == 200
     body = r.json()
     assert body["query"]["change_type"] == ["withdrawn"]
+
+
+# --------------------------------------------------------------------------- #
+# reviewer fixes (2026-12-25): previous effective date from the postpone chain's
+# `dates` text, partial withdrawal as its own type with affected instructions
+# --------------------------------------------------------------------------- #
+
+def _reviewer_1225_doc(docnum: str) -> dict[str, Any]:
+    data = fixture("reviewer_cases_2026-12-25.json")
+    doc = D.normalize_document(copy.deepcopy(data[docnum]), TODAY)
+    assert doc is not None
+    return doc
+
+
+def test_reviewer_2026_26017_previous_effective_date_from_dates_text_history():
+    """60-day window: only 2026-26017 is inside; 2026-17381 comes from the RIN history lookup.
+
+    The prior notice's API effective_on is still the original 2025-05-16, so the previous date must
+    be read from the recited delay chain ("... again delayed until December 24, 2026 ...").
+    """
+    cases = fixture("reviewer_cases_2026-12-25.json")
+    history = {
+        "count": 3,
+        "total_pages": 1,
+        "results": [cases["2026-26017"], cases["2026-17381"]],
+    }
+    window = {"count": 1, "total_pages": 1, "results": [cases["2026-26017"]]}
+
+    def handler(request: httpx.Request) -> httpx.Response:
+        p = request.url.params
+        if p.get("conditions[regulation_id_number]") == "1903-AA23":
+            return httpx.Response(200, json=history)
+        if p.get("conditions[publication_date][gte]"):
+            return httpx.Response(200, json=window)
+        return httpx.Response(200, json=EMPTY)
+
+    from app.main import app as _app
+
+    def override():
+        http = httpx.Client(transport=httpx.MockTransport(handler), timeout=10.0)
+        try:
+            yield SourceClient(http, cache=TTLCache())
+        finally:
+            http.close()
+
+    _app.dependency_overrides[get_source_client] = override
+    try:
+        client = TestClient(_app)
+        r = client.get(
+            "/v1/changes",
+            params={"days": 60, "change_type": "effective_date_changed", "as_of": "2026-12-25"},
+        )
+    finally:
+        _app.dependency_overrides.clear()
+    assert r.status_code == 200
+    body = r.json()
+    rec = by_doc(body["changes"])["2026-26017"]
+    ch = rec["effective_date_change"]
+    assert ch["previous"] == "2026-12-24"
+    assert ch["current"] == "2027-06-21"
+    assert ch["delta_days"] == 179
+    assert ch["direction"] == "delayed"
+    assert ch["previous_document_number"] == "2026-17381"
+    assert "effective_date_changed" in rec["change_types"]
+
+
+def test_reviewer_2026_26017_previous_effective_date_in_window_family():
+    prev = _reviewer_1225_doc("2026-17381")  # API effective_on 2025-05-16; dates says December 24, 2026
+    cur = _reviewer_1225_doc("2026-26017")   # effective_on 2027-06-21
+    assert prev["effective_on"] == "2026-12-24"
+    assert prev["effective_on_from_dates"] is True
+    docs = [prev, cur]
+    D.build_families(docs)
+    D.annotate_timeline(docs)
+    ch = cur["effective_date_change"]
+    assert ch["previous"] == "2026-12-24"
+    assert ch["current"] == "2027-06-21"
+    assert ch["delta_days"] == 179
+    assert ch["direction"] == "delayed"
+    assert ch["previous_document_number"] == "2026-17381"
+    assert "effective_date_changed" in cur["change_types"]
+
+
+def test_reviewer_2026_24612_partial_withdrawal_type_and_steps():
+    prev = _reviewer_1225_doc("2026-20336")     # Direct final rule, eff 2026-12-21
+    partial = _reviewer_1225_doc("2026-24612")   # partial withdrawal of amendatory instructions 1, 2, 5
+    assert partial["is_withdrawal"] is False
+    assert partial["is_partial_withdrawal"] is True
+    assert partial["partial_withdrawal"]["affected_instructions"] == ["1", "2", "5"]
+    docs = [prev, partial]
+    D.build_families(docs)
+    D.annotate_timeline(docs)
+    assert "partially_withdrawn" in partial["change_types"]
+    assert "withdrawn" not in partial["change_types"]
+    assert "delay_notice" not in partial["change_types"]
+    assert partial["effective_date_change"] is None
+
+    D.score_change(partial)
+    assert partial["urgency"]["components"]["base_event"]["event"] == "partially_withdrawn"
+    steps = " ".join(partial["action_required"]["steps"])
+    assert "1" in steps and "2" in steps and "5" in steps
+    assert "PARTIAL" in steps
+    assert "Stop or pause implementation work planned against it" not in steps
+    assert "will not take effect" not in steps
+    rec = D.public_record(partial)
+    assert rec["is_partial_withdrawal"] is True
+    assert rec["partial_withdrawal"]["affected_instructions"] == ["1", "2", "5"]
+
+
+def test_reviewer_2026_24612_partial_withdrawal_filter_does_not_match_withdrawn():
+    cases = fixture("reviewer_cases_2026-12-25.json")
+    api_docs = [cases["2026-24612"], cases["2026-20336"]]
+    window = {"count": 2, "total_pages": 1, "results": api_docs}
+
+    def handler(request: httpx.Request) -> httpx.Response:
+        return httpx.Response(200, json=window)
+
+    from app.main import app as _app
+
+    def override():
+        http = httpx.Client(transport=httpx.MockTransport(handler), timeout=10.0)
+        try:
+            yield SourceClient(http, cache=TTLCache())
+        finally:
+            http.close()
+
+    _app.dependency_overrides[get_source_client] = override
+    try:
+        client = TestClient(_app)
+        r_partial = client.get(
+            "/v1/changes", params={"days": 90, "change_type": "partially_withdrawn", "as_of": "2026-12-25"}
+        )
+        r_full = client.get(
+            "/v1/changes", params={"days": 90, "change_type": "withdrawn", "as_of": "2026-12-25"}
+        )
+    finally:
+        _app.dependency_overrides.clear()
+    assert r_partial.status_code == 200
+    partial_body = r_partial.json()
+    assert [c["document_number"] for c in partial_body["changes"]] == ["2026-24612"]
+    assert partial_body["summary"]["change_type_counts"]["partially_withdrawn"] == 1
+    assert partial_body["summary"]["change_type_counts"]["withdrawn"] == 0
+    assert r_full.status_code == 200
+    assert r_full.json()["changes"] == []
 
 
 def test_reviewer_unknown_rin_returns_200_empty(client_factory):

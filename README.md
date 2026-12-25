@@ -59,7 +59,7 @@ RapidAPI 리스팅 초안(`RAPIDAPI_LISTING.md`)의 사다리는 별도다: Free
 | `rin` / `agency` / `cfr_title` / `cfr_part` / `keyword` | — | RIN, 기관 slug(쉼표 다중), CFR 제목·파트, 전문 검색어(따옴표 구문) |
 | `document_type` | `RULE,PRORULE` | `RULE`, `PRORULE`, `NOTICE`, `PRESDOC`, `ALL` (쉼표 다중) |
 | `significant_only` | false | E.O. 12866 significant 문서만 |
-| `change_type` | — | `new, related_action, effective_date_changed, comment_deadline_changed, delay_notice, correction` 중 필터 |
+| `change_type` | — | `new, related_action, effective_date_changed, comment_deadline_changed, delay_notice, withdrawn, partially_withdrawn, correction` 중 필터 |
 | `min_urgency` | 0 | `compliance_urgency_score` 하한 |
 | `resolve_history` / `max_history_lookups` | true / 40 | 창 안에 문서 1건뿐인 패밀리는 RIN/도켓 과거 이력으로 역추적해 디프(최대 40건, 5스레드 병렬) |
 | `max_documents` / `limit` | 500 / 25 | 스캔 문서 상한 / 반환 건수 |
@@ -73,7 +73,9 @@ RapidAPI 리스팅 초안(`RAPIDAPI_LISTING.md`)의 사다리는 별도다: Free
 | `related_action` | 같은 패밀리의 후속 문서(앞선 문서 존재) |
 | `effective_date_changed` | 직전 패밀리 문서의 발효일과 다름 — `effective_date_change{previous,current,delta_days,direction}` (`delayed`/`accelerated`) |
 | `comment_deadline_changed` | 직전 패밀리 문서의 의견마감일과 다름 — `comment_deadline_change{...}` (`extended`/`shortened`) |
-| `delay_notice` | 제목/action에 지연·연기·정지·철회·폐지·무효·재개·유예·중지 신호 (`delay_signal_terms[]`에 원 신호어) |
+| `delay_notice` | 제목/action에 지연·연기·정지·유예·중지 신호 (`delay_signal_terms[]`에 원 신호어) |
+| `withdrawn` | 규칙 전체 철회 — 발효되지 않음, 발효일 델타 없음 |
+| `partially_withdrawn` | 일부 개정지시만 철회 — `partial_withdrawal{affected_instructions,affected_parts}`(예: 2026-24612 → 1, 2, 5만 철회), 나머지는 시행일 확인·유지. 전면 중단 안내 금지 |
 | `correction` | 정정 문서 (`correction_of` 설정 또는 action/제목이 "…; Correction"으로 끝남) |
 
 - "extension/reopen" 같은 약한 신호는 제목/action에 `comment period`·`deadline`·`effective date`·`compliance date`
@@ -91,6 +93,8 @@ base_event (문서의 변경 이벤트 중 가장 강한 것 하나)
   effective_date_changed & EARLIER (accelerated)   50
   effective_date_changed & LATER   (delayed)       45
   delay_notice                                     45
+  withdrawn                                        35
+  partially_withdrawn                              30
   correction                                       35
   comment_deadline_changed & SHORTENED             55
   comment_deadline_changed & EXTENDED              30

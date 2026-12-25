@@ -1,6 +1,6 @@
-# API.market Listing — Federal Register Change-Diff Decision API
+# API.market Listing: Federal Register Change-Diff Decision API
 
-> Status (2026-12-25): submitted to API.market — **In Review** (re-submitted 2026-12-24). Active plans: **Free trial** $0 · 50 calls / 7 days (HARD) · **Pro** $19/mo · 1,000 · **Ultra** $49/mo · 5,000. Live health: https://federal-register-change-diff-api.onrender.com/health · Catalog: https://tehygh-hue.github.io/b2b-api-mcp-hub/#federal-register-change-diff
+> Status (2026-12-25): submitted to API.market for re-review after the reviewer's fixes (previous effective date from the `dates` chain, `partially_withdrawn` type). Active plans: **Free** $0 / 50 calls per month (HARD) · **Pro** $19/mo / 1,000 · **Ultra** $49/mo / 5,000. Live health: https://federal-register-change-diff-api.onrender.com/health · Catalog: https://tehygh-hue.github.io/b2b-api-mcp-hub/#federal-register-change-diff
 
 English listing copy for API.market (20% fee, same-day payout, auto-generated MCP endpoint from OpenAPI).
 
@@ -9,46 +9,46 @@ English listing copy for API.market (20% fee, same-day payout, auto-generated MC
 | Field | Value |
 | --- | --- |
 | **Name** | Federal Register Change-Diff Decision API |
-| **Tagline** | Detect effective-date & comment-deadline changes in U.S. federal rules — typed diffs, day deltas, 0–100 urgency score, MCP-ready |
+| **Meta title (60 char max)** | Federal Register API: Rule Changes and Deadlines |
+| **Tagline** | Detect effective-date and comment-deadline changes in U.S. federal rules: typed diffs, day deltas, 0-100 urgency score, MCP-ready |
 | **Category** | Government / Regulatory Data (secondary: Legal, Data) |
-| **Tags** | federal register, regulation, rulemaking, compliance, regulatory affairs, effective date, comment deadline, rin, docket, cfr, legal, policy, government, mcp, ai-agent |
+| **Tags (6)** | Federal Register, Regulation, Compliance, Legal, Government Data, AI Agents |
 | **OpenAPI spec** | `docs/openapi.json` (OpenAPI 3.1, stable operationIds) |
 | **Base URL for listing** | `https://federal-register-change-diff-api.onrender.com` |
 | **Health check** | `GET /health` |
-| **Auth** | API.market managed key (the header API.market shows in your dashboard, e.g. `Authorization: Bearer $API_MARKET_KEY`) |
+| **Auth** | API.market managed key (`x-api-market-key` header for buyers; the gateway forwards requests to the backend) |
 
-## Short description (≤ 160 chars)
+## Short description (160 chars max)
 
-Diff U.S. federal rule changes — effective-date & comment-deadline moves, delays, corrections — with day deltas and a 0–100 urgency score.
+Diff U.S. federal rule changes: effective-date and comment-deadline moves, delays, withdrawals, corrections, with day deltas and a 0-100 urgency score.
 
-## Long description
+## Long description (paste into API.market product description)
 
-**One call tells an AI agent or regulatory team what actually changed in U.S. federal rulemaking — and how urgently.**
+**One call tells an AI agent or regulatory team what actually changed in U.S. federal rulemaking, and how urgently.**
 
-Federal Register Change-Diff Decision API sits on top of the **official, keyless Federal Register API v1**
-(public-domain U.S. government data, no login). Instead of returning another search list, it groups documents into
-**rulemaking families** (RIN → docket → document), diffs each document against the earlier document in its family and
-returns **typed change events + day deltas + a 0–100 `compliance_urgency_score`**.
+Federal Register Change-Diff Decision API sits on top of the **official, keyless Federal Register API v1** (public-domain U.S. government data, no login). Instead of returning another search list, it groups documents into **rulemaking families** (RIN, then docket, then document), diffs each document against the earlier document in its family and returns **typed change events, day deltas and a 0-100 `compliance_urgency_score`**.
 
 What you get back:
 
-- **`change_types[]`** — `effective_date_changed`, `comment_deadline_changed`, `delay_notice`, `correction`,
-  `new` (first document in the family timeline), `related_action` (follow-up in the same family).
-- **`effective_date_change` / `comment_deadline_change`** — previous date, current date, `delta_days`, `direction`
-  (`delayed` / `accelerated`, `extended` / `shortened`) and the source document number.
-- **`compliance_urgency_score` (0–100)** + **`urgency_band`** (`critical` 85–100 · `high` 60–84 · `medium` 40–59 ·
-  `low` 20–39 · `informational` 0–19) with an auditable `urgency.components` breakdown:
+- **`change_types[]`**: `effective_date_changed`, `comment_deadline_changed`, `delay_notice`, `withdrawn`, `partially_withdrawn`, `correction`, `new` (first document in the family timeline), `related_action` (follow-up in the same family).
+  - `effective_date_changed` is reported only when the later document actually changes the earlier effective date (delay, postponement, stay, suspension, acceleration or change of effective date). A correction's or a deadline-extension notice's own effective date is not treated as a change.
+  - `withdrawn` means the whole rule will not take effect.
+  - `partially_withdrawn` means only some amendatory instructions are withdrawn and the rest of the rule stands. `partial_withdrawal` lists `affected_instructions` (for example ["1", "2", "5"]) and `affected_parts`, and the action steps say not to stop work on the whole rule.
+- **`effective_date_change` / `comment_deadline_change`**: previous date, current date, `delta_days`, `direction` (`delayed` / `accelerated`, `extended` / `shortened`) and the source document number.
+- **`compliance_urgency_score` (0-100)** and **`urgency_band`** (`critical` 85-100, `high` 60-84, `medium` 40-59, `low` 20-39, `informational` 0-19) with an auditable `urgency.components` breakdown:
   `score = min(100, base_event + timing_pressure + scope_boost)`
-  - `base_event`: effective date accelerated 50 · delayed 45 · comment deadline shortened 55 · extended 30 ·
-    delay notice 45 · correction 35 · new 20 · related action 15 (strongest event wins)
-  - `timing_pressure`: days remaining to the effective date (in effect 20 · 0–7 d 50 · 8–14 d 40 · 15–30 d 28 ·
-    31–60 d 15 · 61–90 d 8 · 90+ d 0) or to the comment deadline (0–3 d 45 · 4–7 d 35 · 8–14 d 22 · 15–30 d 12 ·
-    31–60 d 5 · 60+ d 0) — the larger applies
-  - `scope_boost`: E.O. 12866 significant +15 · final rule (RULE) +5 (cap 20)
-- **`action_required`** — `ACT_NOW` → `REVIEW_NOW` → `PLAN_ACTION` → `MONITOR` → `INFORMATIONAL`, each with concrete steps.
+  - `base_event`: effective date accelerated 50, delayed 45, comment deadline shortened 55, extended 30, delay notice 45, withdrawn 35, partially withdrawn 30, correction 35, new 20, related action 15 (strongest event wins)
+  - `timing_pressure`: days remaining to the effective date (in effect 20, 0-7 d 50, 8-14 d 40, 15-30 d 28, 31-60 d 15, 61-90 d 8, 90+ d 0) or to the comment deadline (0-3 d 45, 4-7 d 35, 8-14 d 22, 15-30 d 12, 31-60 d 5, 60+ d 0). The larger applies.
+  - `scope_boost`: E.O. 12866 significant +15, final rule (RULE) +5 (cap 20)
+- **`action_required`**: `ACT_NOW`, `REVIEW_NOW`, `PLAN_ACTION`, `MONITOR` or `INFORMATIONAL`, each with concrete steps.
 - **`days_until_effective` / `effective_status`** and **`days_until_comment_close` / `comment_status`** on every record.
-- **`rin_ids` / `docket_ids` / `cfr_references` / `agencies`** for routing to the right owner, plus `html_url`, `pdf_url`,
-  `citation`, abstract/action excerpt and (when present) `data_warnings`.
+- **`rin_ids` / `docket_ids` / `cfr_references` / `agencies`** for routing to the right owner, plus `html_url`, `pdf_url`, `citation`, abstract/action excerpt and (when present) `data_warnings`.
+
+Accuracy on delays and withdrawals is the selling point. Real examples from the live API:
+
+- **Delay (2026-26017, DOE)**: `GET /v1/changes?days=60&change_type=effective_date_changed` returns `previous: 2026-12-24`, `current: 2027-06-21`, `delta_days: 179`, `direction: delayed`. The previous date is read from the recited delay chain in the document's `dates` text ("again delayed until December 24, 2026 ... is further delayed until June 21, 2027"), not from the earlier notice's placeholder API `effective_on`.
+- **Partial withdrawal (2026-24612, NRC)**: `GET /v1/changes?days=90&change_type=partially_withdrawn` returns `partially_withdrawn` with `partial_withdrawal.affected_instructions: ["1", "2", "5"]` and a step saying only amendatory instructions 1, 2 and 5 are withdrawn while the rest of the rule stands. It is not reported as a full withdrawal.
+- **Full withdrawal (2026-25691, EPA)**: `GET /v1/changes?change_type=withdrawn` returns `withdrawn` and the rule is reported as not taking effect.
 
 ### Endpoints
 
@@ -59,10 +59,51 @@ What you get back:
 | GET | `/v1/rin-timeline` | `rin_change_timeline` | Full document timeline for one RIN with per-document diffs and deltas |
 | GET | `/v1/deadlines` | `regulatory_deadline_radar` | Upcoming effective dates and comment deadlines within N days |
 
+### Quick start (curl)
+
+Buyer calls go through the API.market gateway with your API.market key in the `x-api-market-key` header:
+
+```bash
+# 30-day change sweep, top 10 by urgency
+curl -s "https://prod.api.market/api/v1/workflowrefugee/federal-register-change-diff/v1/changes?days=30&limit=10" \
+  -H "x-api-market-key: $API_MARKET_KEY"
+
+# Only effective-date moves (see 2026-26017: 2026-12-24 -> 2027-06-21, 179 days delayed)
+curl -s "https://prod.api.market/api/v1/workflowrefugee/federal-register-change-diff/v1/changes?days=60&change_type=effective_date_changed&limit=10" \
+  -H "x-api-market-key: $API_MARKET_KEY"
+
+# Partial withdrawals only (see 2026-24612: amendatory instructions 1, 2 and 5)
+curl -s "https://prod.api.market/api/v1/workflowrefugee/federal-register-change-diff/v1/changes?days=90&change_type=partially_withdrawn" \
+  -H "x-api-market-key: $API_MARKET_KEY"
+
+# One RIN timeline
+curl -s "https://prod.api.market/api/v1/workflowrefugee/federal-register-change-diff/v1/rin-timeline?rin=3076-AA32" \
+  -H "x-api-market-key: $API_MARKET_KEY"
+
+# Deadline radar for the next 30 days
+curl -s "https://prod.api.market/api/v1/workflowrefugee/federal-register-change-diff/v1/deadlines?days_ahead=30&limit=10" \
+  -H "x-api-market-key: $API_MARKET_KEY"
+```
+
+### FAQ
+
+**Which dates does the API compare?** It compares `effective_on` and `comments_close_on` inside each rulemaking family. A date change is reported only when the document actually moves that date (delay, postponement, stay, suspension, acceleration, extension or shortening), never for a correction's own effective date.
+
+**How are postponement effective dates handled?** The new date and the previous date are read from the recited delay chain in the `dates` text. Example: 2026-26017 reports previous `2026-12-24`, current `2027-06-21`, `delta_days` 179, direction `delayed`, even though the earlier notice's API `effective_on` is still `2025-05-16`. If no previous date can be parsed, no delta is reported.
+
+**What is the difference between `withdrawn` and `partially_withdrawn`?** `withdrawn` means the whole rule will not take effect. `partially_withdrawn` means only specific amendatory instructions are withdrawn (for example 2026-24612: instructions 1, 2 and 5); the rest of the rule is not withdrawn and the agency confirms the effective date for the remaining provisions.
+
+**How is `compliance_urgency_score` calculated?** `min(100, base_event + timing_pressure + scope_boost)`. Every record includes the auditable `urgency.components` breakdown.
+
+**Do I need a Federal Register API key?** No. The upstream Federal Register API is public and keyless.
+
+**What happens for an unknown RIN or no matches?** HTTP 200 with an empty timeline or changes list.
+
+**Is this legal advice?** No. It is informational regulatory data from the official Federal Register API; always verify against the linked document (`html_url`).
+
 ### MCP-ready (AI agents can call and pay per call)
 
-The OpenAPI spec uses stable `operationId`s, complete parameter schemas and rich descriptions, so API.market can
-auto-generate an MCP endpoint (Streamable HTTP). The operations become these MCP tools:
+The OpenAPI spec uses stable `operationId`s, complete parameter schemas and rich descriptions, so API.market can auto-generate an MCP endpoint (Streamable HTTP). The operations become these MCP tools:
 
 | MCP tool | Input (query parameters) |
 | --- | --- |
@@ -71,77 +112,26 @@ auto-generate an MCP endpoint (Streamable HTTP). The operations become these MCP
 | `regulatory_deadline_radar` | `{days_ahead?, lookback_days?, agency?, cfr_title?, cfr_part?, keyword?, rin?, document_type?, significant_only?, include_effective?, include_comment?, min_urgency?, limit?, as_of?}` |
 | `health_check` | none |
 
-Suggested MCP tool description overrides (if API.market lets you edit them):
-
-> **federal_register_changes** — Scan documents published in the last N days (default 30, RULE + PRORULE), group them
-> into rulemaking families by RIN/docket and diff effective dates and comment deadlines against the earlier document.
-> Returns change_types, date deltas, compliance_urgency_score (0–100), urgency_band, action_required steps and
-> days_until_effective / days_until_comment_close. Filter with change_type=effective_date_changed,comment_deadline_changed,delay_notice,correction.
-
-> **rin_change_timeline** — Return the full Federal Register document timeline for one RIN (e.g. 3076-AA32) from
-> oldest to newest, with change_types and date deltas per document, the latest change, and current effective-date /
-> comment-period status. Pass docket to narrow an umbrella RIN (e.g. FAA Airworthiness Directives).
-
-> **regulatory_deadline_radar** — Upcoming U.S. federal regulatory deadlines for the next N days: effective-date
-> deadlines and open comment periods closing soon, each with days_remaining, compliance_urgency_score, urgency_band
-> and action_required steps, sorted by urgency.
-
-Every response is a self-describing JSON envelope: `api_version`, `service`, `endpoint`, `request_id`, `generated_at`,
-then `query`, `summary`, the result records, `evidence` (api requests, pages, truncation, history lookups) and
-`disclaimer`. No state is stored between calls and no login is needed. `as_of=YYYY-MM-DD` pins the reference date used
-for days-remaining math (default: today in U.S. Eastern Time — the Federal Register's timezone).
+Every response is a self-describing JSON envelope: `api_version`, `service`, `endpoint`, `request_id`, `generated_at`, then `query`, `summary`, the result records, `evidence` (api requests, pages, truncation, history lookups) and `disclaimer`. No state is stored between calls and no login is needed. `as_of=YYYY-MM-DD` pins the reference date used for days-remaining math (default: today in U.S. Eastern Time, the Federal Register's timezone).
 
 ## Pricing plans (API.market)
 
 | Plan | Price | Quota | Notes |
 | --- | --- | --- | --- |
-| **Free trial** | $0 | 50 calls / 7 days (HARD) | Evaluation, single RIN / deadline lookups |
+| **Free** | $0 | 50 calls / month (HARD) | Evaluation, single RIN / deadline lookups |
 | **Pro** | $19 / mo | 1,000 requests / month | Regulatory-affairs teams, weekly change sweeps, Slack bots |
 | **Ultra** | $49 / mo | 5,000 requests / month | Legal/compliance automation, daily agent polling |
 
-Suggested rate limit: Free 1 req/s, Pro/Ultra 5 req/s. Responses are cached in-process for 5 minutes (`CACHE_TTL_SECONDS`),
-so repeated agent calls over the same window are cheap.
+Suggested rate limit: Free 1 req/s, Pro/Ultra 5 req/s. Responses are cached in-process for 5 minutes (`CACHE_TTL_SECONDS`), so repeated agent calls over the same window are cheap.
 
-## Example requests
-
-### 30-day change sweep (top 10)
+## Example requests (direct deployment without the gateway)
 
 ```bash
-curl -s "https://federal-register-change-diff-api.onrender.com/v1/changes?days=30&limit=10" \
-  -H "Authorization: Bearer $API_MARKET_KEY"
+curl -s "https://federal-register-change-diff-api.onrender.com/v1/changes?days=30&limit=10"
+curl -s "https://federal-register-change-diff-api.onrender.com/v1/changes?days=30&agency=securities-and-exchange-commission&cfr_title=17&keyword=disclosure&significant_only=true"
+curl -s "https://federal-register-change-diff-api.onrender.com/v1/rin-timeline?rin=3076-AA32"
+curl -s "https://federal-register-change-diff-api.onrender.com/v1/deadlines?days_ahead=30&limit=10"
 ```
-
-### Only documents that moved a date / are delay or correction notices
-
-```bash
-curl -s "https://federal-register-change-diff-api.onrender.com/v1/changes?days=30&limit=10&change_type=effective_date_changed,comment_deadline_changed,delay_notice,correction" \
-  -H "Authorization: Bearer $API_MARKET_KEY"
-```
-
-### Filter by agency, CFR title, keyword, RIN
-
-```bash
-curl -s "https://federal-register-change-diff-api.onrender.com/v1/changes?days=30&agency=securities-and-exchange-commission&cfr_title=17&keyword=disclosure&significant_only=true" \
-  -H "Authorization: Bearer $API_MARKET_KEY"
-```
-
-### RIN timeline (one rulemaking family)
-
-```bash
-curl -s "https://federal-register-change-diff-api.onrender.com/v1/rin-timeline?rin=3076-AA32" \
-  -H "Authorization: Bearer $API_MARKET_KEY"
-```
-
-### Deadline radar (effective dates + comment closings in the next 30 days)
-
-```bash
-curl -s "https://federal-register-change-diff-api.onrender.com/v1/deadlines?days_ahead=30&limit=10" \
-  -H "Authorization: Bearer $API_MARKET_KEY"
-```
-
-> The auth header name above is an example — use the exact header API.market shows for your listing. The service itself
-> only checks the optional `X-RapidAPI-Proxy-Secret` header when `RAPIDAPI_PROXY_SECRET` is set, so the same deployment
-> works behind both marketplaces.
 
 ## Sample response excerpt (`GET /v1/changes`, live capture 2026-12-23, top record)
 

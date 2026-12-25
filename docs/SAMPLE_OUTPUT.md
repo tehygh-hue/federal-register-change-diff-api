@@ -1,9 +1,9 @@
 # SAMPLE_OUTPUT — Federal Register Change-Diff Decision API
 
-- Generated: 2026-12-22T23:34:13+00:00
+- Generated: 2026-12-25T14:17:36+00:00
 - API version: **1.0.0** · service: `federal-register-change-diff`
 - Reference date (`as_of`): **2026-12-23** (U.S. Eastern Time is the default; `as_of` overrides it)
-- pytest result (mock + live): `131 passed in 8.93s`
+- pytest result (mock + live): `142 passed in 10.61s`
 
 All responses below were produced live: FastAPI `TestClient` → real federalregister.gov API v1 (captured 2026-12-23 UTC, no API keys). The Federal Register publishes new documents every business day, so counts, documents and scores will differ when you re-run; the scoring formula and response shape do not.
 
@@ -31,30 +31,32 @@ Summary and evidence:
 ```json
 {
   "summary": {
-    "documents_scanned": 417,
-    "upstream_document_count": 417,
-    "families": 411,
-    "matched_documents": 417,
+    "documents_scanned": 447,
+    "upstream_document_count": 447,
+    "families": 440,
+    "matched_documents": 447,
     "documents_returned": 5,
     "change_type_counts": {
-      "new": 376,
-      "related_action": 41,
-      "effective_date_changed": 16,
-      "comment_deadline_changed": 12,
-      "delay_notice": 18,
-      "correction": 18
+      "new": 404,
+      "related_action": 43,
+      "effective_date_changed": 6,
+      "comment_deadline_changed": 13,
+      "delay_notice": 14,
+      "withdrawn": 5,
+      "partially_withdrawn": 1,
+      "correction": 21
     },
     "urgency_band_counts": {
-      "critical": 3,
-      "high": 83,
-      "medium": 193,
-      "low": 138,
+      "critical": 2,
+      "high": 77,
+      "medium": 211,
+      "low": 157,
       "informational": 0
     },
     "highest_urgency_score": 100,
-    "critical_count": 3,
-    "high_or_above_count": 86,
-    "history_resolved_documents": 35
+    "critical_count": 2,
+    "high_or_above_count": 79,
+    "history_resolved_documents": 36
   },
   "window": {
     "since": "2026-11-23",
@@ -68,12 +70,12 @@ Summary and evidence:
     "api_requests": 45,
     "cache_hits": 0,
     "pages_fetched": 5,
-    "upstream_document_count": 417,
+    "upstream_document_count": 447,
     "upstream_total_pages": 5,
     "truncated": false,
     "history_lookups": 40,
-    "history_resolved_documents": 35,
-    "history_candidates": 371,
+    "history_resolved_documents": 36,
+    "history_candidates": 395,
     "scoring_model": "v1.0"
   }
 }
@@ -84,49 +86,55 @@ Top 5 records (compact — decision fields only; the API returns the full record
 ```json
 [
   {
-    "document_number": "2026-25282",
-    "title": "Health Data, Technology, and Interoperability: ONC Deregulatory Actions To Unleash Prosperity; Correction",
+    "document_number": "2026-26112",
+    "title": "Trichloroethylene (TCE); Regulation Under the Toxic Substances Control Act (TSCA); Compliance Date Extensions",
     "type": "Rule",
-    "publication_date": "2026-12-11",
-    "citation": "91 FR 81404",
-    "effective_on": "2026-12-28",
-    "days_until_effective": 5,
+    "publication_date": "2026-12-23",
+    "citation": "91 FR 85221",
+    "effective_on": "2026-12-23",
+    "days_until_effective": 0,
     "effective_status": "effective_soon",
     "comments_close_on": "",
     "days_until_comment_close": null,
     "comment_status": "none",
-    "significant": true,
+    "significant": null,
     "agencies": [
-      "Health and Human Services Department",
-      "Office of the Secretary"
+      "Environmental Protection Agency"
     ],
-    "docket_ids": [],
+    "docket_ids": [
+      "EPA-HQ-OPPT-2026-7327",
+      "FRL-13574-02-OCSPP"
+    ],
     "rin_ids": [
-      "0955-AA09"
+      "2070-AL45"
     ],
     "cfr_references": [
-      "45 CFR 170"
+      "40 CFR 751"
     ],
-    "family_key": "rin:0955-AA09",
+    "family_key": "rin:2070-AL45",
     "family_basis": "rin",
     "change_types": [
       "related_action",
-      "correction"
+      "delay_notice"
     ],
-    "previous_document_number": "2026-21943",
+    "previous_document_number": "2026-20964",
     "effective_date_change": null,
     "comment_deadline_change": null,
-    "delay_signal_terms": [],
-    "is_correction": true,
+    "delay_signal_terms": [
+      "extension"
+    ],
+    "is_correction": false,
     "correction_of": "",
     "history": {
       "resolved": true,
       "lookup": "rin",
-      "lookup_value": "0955-AA09",
-      "upstream_document_count": 3,
+      "lookup_value": "2070-AL45",
+      "upstream_document_count": 2,
       "truncated": false
     },
-    "data_warnings": [],
+    "data_warnings": [
+      "Delay/postponement language is present but no new effective date could be read from the `dates` text — no effective-date delta is reported; verify the new date manually."
+    ],
     "compliance_urgency_score": 100,
     "urgency_band": "critical",
     "urgency": {
@@ -134,29 +142,27 @@ Top 5 records (compact — decision fields only; the API returns the full record
       "urgency_band": "critical",
       "components": {
         "base_event": {
-          "points": 35,
-          "event": "correction",
-          "reason": "correction document (corrects an earlier document)"
+          "points": 45,
+          "event": "delay_notice",
+          "reason": "delay/postponement signal: extension"
         },
         "timing_pressure": {
           "points": 50,
           "field": "effective_on",
-          "basis": "effective date in 5 day(s)"
+          "basis": "effective date in 0 day(s)"
         },
         "scope_boost": {
-          "points": 20,
+          "points": 5,
           "reasons": [
-            "E.O. 12866 significant",
             "final rule (binding)"
           ]
         },
-        "raw_total": 105,
-        "capped": true
+        "raw_total": 100,
+        "capped": false
       },
       "reasons": [
-        "correction document (corrects an earlier document)",
-        "effective date in 5 day(s)",
-        "E.O. 12866 significant",
+        "delay/postponement signal: extension",
+        "effective date in 0 day(s)",
         "final rule (binding)"
       ]
     },
@@ -166,71 +172,51 @@ Top 5 records (compact — decision fields only; the API returns the full record
       "urgency_band": "critical",
       "summary": "Immediate action: a compliance date or deadline is in effect or lands within days, or a final rule was just changed.",
       "steps": [
-        "Check the correction text against the original document and update any internal summary or policy that relied on it.",
+        "Read the delay/postponement notice and pause or reschedule the affected implementation tasks.",
         "Escalate to the legal/compliance owner today and record the decision."
       ]
     },
-    "html_url": "https://www.federalregister.gov/documents/2026/12/11/2026-25282/health-data-technology-and-interoperability-onc-deregulatory-actions-to-unleash-prosperity"
+    "html_url": "https://www.federalregister.gov/documents/2026/12/23/2026-26112/trichloroethylene-tce-regulation-under-the-toxic-substances-control-act-tsca-compliance-date"
   },
   {
-    "document_number": "2026-23818",
-    "title": "Horse Protection Amendments; Extension of Postponement of Regulations",
+    "document_number": "2026-26197",
+    "title": "Procedures for Chemical Risk Evaluation Under the Toxic Substances Control Act (TSCA)",
     "type": "Rule",
-    "publication_date": "2026-11-23",
-    "citation": "91 FR 75439",
-    "effective_on": "2025-02-01",
-    "days_until_effective": -690,
-    "effective_status": "in_effect",
+    "publication_date": "2026-12-23",
+    "citation": "91 FR 85962",
+    "effective_on": "2026-12-23",
+    "days_until_effective": 0,
+    "effective_status": "effective_soon",
     "comments_close_on": "",
     "days_until_comment_close": null,
     "comment_status": "none",
     "significant": true,
     "agencies": [
-      "Agriculture Department",
-      "Animal and Plant Health Inspection Service"
+      "Environmental Protection Agency"
     ],
     "docket_ids": [
-      "Docket No. APHIS-2022-0004"
+      "EPA-HQ-OPPT-2025-0260",
+      "FRL-8529.1-02-OCSPP"
     ],
     "rin_ids": [
-      "0579-AE70"
+      "2070-AL27"
     ],
     "cfr_references": [
-      "9 CFR 11"
+      "40 CFR 702"
     ],
-    "family_key": "rin:0579-AE70",
+    "family_key": "rin:2070-AL27",
     "family_basis": "rin",
     "change_types": [
-      "related_action",
-      "delay_notice",
-      "effective_date_changed"
+      "new"
     ],
-    "previous_document_number": "2026-01648",
-    "effective_date_change": {
-      "previous": "2026-12-31",
-      "current": "2025-02-01",
-      "delta_days": -698,
-      "direction": "accelerated",
-      "previous_document_number": "2026-01648"
-    },
+    "previous_document_number": "",
+    "effective_date_change": null,
     "comment_deadline_change": null,
-    "delay_signal_terms": [
-      "postpone",
-      "extension"
-    ],
+    "delay_signal_terms": [],
     "is_correction": false,
     "correction_of": "",
-    "history": {
-      "resolved": true,
-      "lookup": "rin",
-      "lookup_value": "0579-AE70",
-      "upstream_document_count": 7,
-      "truncated": false
-    },
-    "data_warnings": [
-      "Delay language in the title/action, but the Federal Register API effective_on moved earlier — verify against dates_text (the API sometimes keeps a placeholder effective_on on postponement notices).",
-      "Date delta is larger than one year — the family may span a re-proposal; check the previous and current text."
-    ],
+    "history": null,
+    "data_warnings": [],
     "compliance_urgency_score": 90,
     "urgency_band": "critical",
     "urgency": {
@@ -238,14 +224,14 @@ Top 5 records (compact — decision fields only; the API returns the full record
       "urgency_band": "critical",
       "components": {
         "base_event": {
-          "points": 50,
-          "event": "effective_date_accelerated",
-          "reason": "effective date moved EARLIER 2026-12-31 -> 2025-02-01 (-698 days)"
+          "points": 20,
+          "event": "new",
+          "reason": "first document in the rulemaking family timeline"
         },
         "timing_pressure": {
-          "points": 20,
+          "points": 50,
           "field": "effective_on",
-          "basis": "effective date passed 690 day(s) ago (in effect)"
+          "basis": "effective date in 0 day(s)"
         },
         "scope_boost": {
           "points": 20,
@@ -258,8 +244,8 @@ Top 5 records (compact — decision fields only; the API returns the full record
         "capped": false
       },
       "reasons": [
-        "effective date moved EARLIER 2026-12-31 -> 2025-02-01 (-698 days)",
-        "effective date passed 690 day(s) ago (in effect)",
+        "first document in the rulemaking family timeline",
+        "effective date in 0 day(s)",
         "E.O. 12866 significant",
         "final rule (binding)"
       ]
@@ -270,192 +256,11 @@ Top 5 records (compact — decision fields only; the API returns the full record
       "urgency_band": "critical",
       "summary": "Immediate action: a compliance date or deadline is in effect or lands within days, or a final rule was just changed.",
       "steps": [
-        "Effective date moved EARLIER from 2026-12-31 to 2025-02-01 (-698 days). Update compliance calendars, controls and owner sign-offs before 2025-02-01.",
+        "Review the document summary and confirm whether it applies to your organization.",
         "Escalate to the legal/compliance owner today and record the decision."
       ]
     },
-    "html_url": "https://www.federalregister.gov/documents/2026/11/23/2026-23818/horse-protection-amendments-extension-of-postponement-of-regulations"
-  },
-  {
-    "document_number": "2026-25487",
-    "title": "Differential Pay for Prescribed Wildland Fire Activities; Correction",
-    "type": "Rule",
-    "publication_date": "2026-12-15",
-    "citation": "91 FR 82641",
-    "effective_on": "2026-12-15",
-    "days_until_effective": -8,
-    "effective_status": "in_effect",
-    "comments_close_on": "",
-    "days_until_comment_close": null,
-    "comment_status": "none",
-    "significant": true,
-    "agencies": [
-      "Personnel Management Office"
-    ],
-    "docket_ids": [
-      "Docket ID: OPM-2026-0199"
-    ],
-    "rin_ids": [
-      "3206-AO76"
-    ],
-    "cfr_references": [
-      "5 CFR 532"
-    ],
-    "family_key": "rin:3206-AO76",
-    "family_basis": "rin",
-    "change_types": [
-      "related_action",
-      "correction",
-      "effective_date_changed"
-    ],
-    "previous_document_number": "2026-16687",
-    "effective_date_change": {
-      "previous": "2026-09-14",
-      "current": "2026-12-15",
-      "delta_days": 92,
-      "direction": "delayed",
-      "previous_document_number": "2026-16687"
-    },
-    "comment_deadline_change": null,
-    "delay_signal_terms": [],
-    "is_correction": true,
-    "correction_of": "",
-    "history": {
-      "resolved": true,
-      "lookup": "rin",
-      "lookup_value": "3206-AO76",
-      "upstream_document_count": 3,
-      "truncated": false
-    },
-    "data_warnings": [],
-    "compliance_urgency_score": 85,
-    "urgency_band": "critical",
-    "urgency": {
-      "compliance_urgency_score": 85,
-      "urgency_band": "critical",
-      "components": {
-        "base_event": {
-          "points": 45,
-          "event": "effective_date_delayed",
-          "reason": "effective date moved LATER 2026-09-14 -> 2026-12-15 (+92 days)"
-        },
-        "timing_pressure": {
-          "points": 20,
-          "field": "effective_on",
-          "basis": "effective date passed 8 day(s) ago (in effect)"
-        },
-        "scope_boost": {
-          "points": 20,
-          "reasons": [
-            "E.O. 12866 significant",
-            "final rule (binding)"
-          ]
-        },
-        "raw_total": 85,
-        "capped": false
-      },
-      "reasons": [
-        "effective date moved LATER 2026-09-14 -> 2026-12-15 (+92 days)",
-        "effective date passed 8 day(s) ago (in effect)",
-        "E.O. 12866 significant",
-        "final rule (binding)"
-      ]
-    },
-    "action_required": {
-      "code": "ACT_NOW",
-      "priority": "P0",
-      "urgency_band": "critical",
-      "summary": "Immediate action: a compliance date or deadline is in effect or lands within days, or a final rule was just changed.",
-      "steps": [
-        "Effective date moved LATER from 2026-09-14 to 2026-12-15 (+92 days). Re-plan implementation milestones against the new date.",
-        "Check the correction text against the original document and update any internal summary or policy that relied on it.",
-        "Escalate to the legal/compliance owner today and record the decision."
-      ]
-    },
-    "html_url": "https://www.federalregister.gov/documents/2026/12/15/2026-25487/differential-pay-for-prescribed-wildland-fire-activities-correction"
-  },
-  {
-    "document_number": "2026-26057",
-    "title": "Magnuson-Stevens Act Provisions; Fisheries Off West Coast States; Pacific Coast Groundfish Fishery; Pacific Coast Groundfish Fishery Management Plan; Amendment 38; 2027-28 Biennial Specifications and Management Measures; Correction",
-    "type": "Rule",
-    "publication_date": "2026-12-22",
-    "citation": "91 FR 84541",
-    "effective_on": "2027-01-01",
-    "days_until_effective": 9,
-    "effective_status": "effective_soon",
-    "comments_close_on": "",
-    "days_until_comment_close": null,
-    "comment_status": "none",
-    "significant": null,
-    "agencies": [
-      "Commerce Department",
-      "National Oceanic and Atmospheric Administration"
-    ],
-    "docket_ids": [
-      "Docket No. 261124-0011"
-    ],
-    "rin_ids": [
-      "0648-BO46"
-    ],
-    "cfr_references": [
-      "50 CFR 660"
-    ],
-    "family_key": "rin:0648-BO46",
-    "family_basis": "rin",
-    "change_types": [
-      "related_action",
-      "correction"
-    ],
-    "previous_document_number": "2026-24262",
-    "effective_date_change": null,
-    "comment_deadline_change": null,
-    "delay_signal_terms": [],
-    "is_correction": true,
-    "correction_of": "",
-    "history": null,
-    "data_warnings": [],
-    "compliance_urgency_score": 80,
-    "urgency_band": "high",
-    "urgency": {
-      "compliance_urgency_score": 80,
-      "urgency_band": "high",
-      "components": {
-        "base_event": {
-          "points": 35,
-          "event": "correction",
-          "reason": "correction document (corrects an earlier document)"
-        },
-        "timing_pressure": {
-          "points": 40,
-          "field": "effective_on",
-          "basis": "effective date in 9 day(s)"
-        },
-        "scope_boost": {
-          "points": 5,
-          "reasons": [
-            "final rule (binding)"
-          ]
-        },
-        "raw_total": 80,
-        "capped": false
-      },
-      "reasons": [
-        "correction document (corrects an earlier document)",
-        "effective date in 9 day(s)",
-        "final rule (binding)"
-      ]
-    },
-    "action_required": {
-      "code": "REVIEW_NOW",
-      "priority": "P1",
-      "urgency_band": "high",
-      "summary": "Review now: a date/deadline change or a significant rule needs an owner this week.",
-      "steps": [
-        "Check the correction text against the original document and update any internal summary or policy that relied on it.",
-        "Assign an owner and confirm the impact within this week."
-      ]
-    },
-    "html_url": "https://www.federalregister.gov/documents/2026/12/22/2026-26057/magnuson-stevens-act-provisions-fisheries-off-west-coast-states-pacific-coast-groundfish-fishery"
+    "html_url": "https://www.federalregister.gov/documents/2026/12/23/2026-26197/procedures-for-chemical-risk-evaluation-under-the-toxic-substances-control-act-tsca"
   },
   {
     "document_number": "2026-24609",
@@ -540,6 +345,175 @@ Top 5 records (compact — decision fields only; the API returns the full record
       ]
     },
     "html_url": "https://www.federalregister.gov/documents/2026/12/04/2026-24609/water-quality-standards-to-protect-human-health-in-florida"
+  },
+  {
+    "document_number": "2026-24421",
+    "title": "Special Registrations for Telemedicine and Limited State Telemedicine Registrations",
+    "type": "Rule",
+    "publication_date": "2026-12-02",
+    "citation": "91 FR 77660",
+    "effective_on": "2027-01-01",
+    "days_until_effective": 9,
+    "effective_status": "effective_soon",
+    "comments_close_on": "",
+    "days_until_comment_close": null,
+    "comment_status": "none",
+    "significant": true,
+    "agencies": [
+      "Justice Department",
+      "Drug Enforcement Administration"
+    ],
+    "docket_ids": [
+      "Docket No. DEA-407"
+    ],
+    "rin_ids": [
+      "1117-AB40"
+    ],
+    "cfr_references": [
+      "21 CFR 1300",
+      "21 CFR 1301",
+      "21 CFR 1304",
+      "21 CFR 1306"
+    ],
+    "family_key": "rin:1117-AB40",
+    "family_basis": "rin",
+    "change_types": [
+      "new"
+    ],
+    "previous_document_number": "",
+    "effective_date_change": null,
+    "comment_deadline_change": null,
+    "delay_signal_terms": [],
+    "is_correction": false,
+    "correction_of": "",
+    "history": null,
+    "data_warnings": [],
+    "compliance_urgency_score": 80,
+    "urgency_band": "high",
+    "urgency": {
+      "compliance_urgency_score": 80,
+      "urgency_band": "high",
+      "components": {
+        "base_event": {
+          "points": 20,
+          "event": "new",
+          "reason": "first document in the rulemaking family timeline"
+        },
+        "timing_pressure": {
+          "points": 40,
+          "field": "effective_on",
+          "basis": "effective date in 9 day(s)"
+        },
+        "scope_boost": {
+          "points": 20,
+          "reasons": [
+            "E.O. 12866 significant",
+            "final rule (binding)"
+          ]
+        },
+        "raw_total": 80,
+        "capped": false
+      },
+      "reasons": [
+        "first document in the rulemaking family timeline",
+        "effective date in 9 day(s)",
+        "E.O. 12866 significant",
+        "final rule (binding)"
+      ]
+    },
+    "action_required": {
+      "code": "REVIEW_NOW",
+      "priority": "P1",
+      "urgency_band": "high",
+      "summary": "Review now: a date/deadline change or a significant rule needs an owner this week.",
+      "steps": [
+        "Review the document summary and confirm whether it applies to your organization.",
+        "Assign an owner and confirm the impact within this week."
+      ]
+    },
+    "html_url": "https://www.federalregister.gov/documents/2026/12/02/2026-24421/special-registrations-for-telemedicine-and-limited-state-telemedicine-registrations"
+  },
+  {
+    "document_number": "2026-23859",
+    "title": "Oil and Gas and Sulfur Operations in the Outer Continental Shelf-Documents Incorporated by Reference",
+    "type": "Proposed Rule",
+    "publication_date": "2026-11-24",
+    "citation": "91 FR 75789",
+    "effective_on": "",
+    "days_until_effective": null,
+    "effective_status": "unknown",
+    "comments_close_on": "2026-12-24",
+    "days_until_comment_close": 1,
+    "comment_status": "closing_soon",
+    "significant": true,
+    "agencies": [
+      "Interior Department",
+      "Safety and Environmental Enforcement Bureau"
+    ],
+    "docket_ids": [
+      "Docket ID: MMA-2026-0166 EEAA021000 278E1700D2 ET1SF0000.EAQ000"
+    ],
+    "rin_ids": [
+      "1014-AA56"
+    ],
+    "cfr_references": [
+      "30 CFR 250"
+    ],
+    "family_key": "rin:1014-AA56",
+    "family_basis": "rin",
+    "change_types": [
+      "new"
+    ],
+    "previous_document_number": "",
+    "effective_date_change": null,
+    "comment_deadline_change": null,
+    "delay_signal_terms": [],
+    "is_correction": false,
+    "correction_of": "",
+    "history": null,
+    "data_warnings": [],
+    "compliance_urgency_score": 80,
+    "urgency_band": "high",
+    "urgency": {
+      "compliance_urgency_score": 80,
+      "urgency_band": "high",
+      "components": {
+        "base_event": {
+          "points": 20,
+          "event": "new",
+          "reason": "first document in the rulemaking family timeline"
+        },
+        "timing_pressure": {
+          "points": 45,
+          "field": "comments_close_on",
+          "basis": "comment deadline in 1 day(s)"
+        },
+        "scope_boost": {
+          "points": 15,
+          "reasons": [
+            "E.O. 12866 significant"
+          ]
+        },
+        "raw_total": 80,
+        "capped": false
+      },
+      "reasons": [
+        "first document in the rulemaking family timeline",
+        "comment deadline in 1 day(s)",
+        "E.O. 12866 significant"
+      ]
+    },
+    "action_required": {
+      "code": "REVIEW_NOW",
+      "priority": "P1",
+      "urgency_band": "high",
+      "summary": "Review now: a date/deadline change or a significant rule needs an owner this week.",
+      "steps": [
+        "Review the document summary and confirm whether it applies to your organization.",
+        "Assign an owner and confirm the impact within this week."
+      ]
+    },
+    "html_url": "https://www.federalregister.gov/documents/2026/11/24/2026-23859/oil-and-gas-and-sulfur-operations-in-the-outer-continental-shelf-documents-incorporated-by-reference"
   }
 ]
 ```
@@ -548,11 +522,11 @@ Urgency table for the same response:
 
 | score | band | doc | type | change_types | effective_on | comments_close_on | title |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| 100 | critical | 2026-25282 | RULE | related_action, correction | 2026-12-28 |  | Health Data, Technology, and Interoperability: ONC Deregulatory Actions To Unleash Prosperity; Correction |
-| 90 | critical | 2026-23818 | RULE | related_action, delay_notice, effective_date_changed | 2025-02-01 |  | Horse Protection Amendments; Extension of Postponement of Regulations |
-| 85 | critical | 2026-25487 | RULE | related_action, correction, effective_date_changed | 2026-12-15 |  | Differential Pay for Prescribed Wildland Fire Activities; Correction |
-| 80 | high | 2026-26057 | RULE | related_action, correction | 2027-01-01 |  | Magnuson-Stevens Act Provisions; Fisheries Off West Coast States; Pacific Coast Groundfish Fishery; Pacific Coast Ground |
+| 100 | critical | 2026-26112 | RULE | related_action, delay_notice | 2026-12-23 |  | Trichloroethylene (TCE); Regulation Under the Toxic Substances Control Act (TSCA); Compliance Date Extensions |
+| 90 | critical | 2026-26197 | RULE | new | 2026-12-23 |  | Procedures for Chemical Risk Evaluation Under the Toxic Substances Control Act (TSCA) |
 | 80 | high | 2026-24609 | RULE | new | 2027-01-04 |  | Water Quality Standards To Protect Human Health in Florida |
+| 80 | high | 2026-24421 | RULE | new | 2027-01-01 |  | Special Registrations for Telemedicine and Limited State Telemedicine Registrations |
+| 80 | high | 2026-23859 | PRORULE | new |  | 2026-12-24 | Oil and Gas and Sulfur Operations in the Outer Continental Shelf-Documents Incorporated by Reference |
 
 ## 3. GET /v1/changes with `change_type=effective_date_changed,comment_deadline_changed,delay_notice,correction`
 
@@ -565,89 +539,97 @@ curl -s "$BASE_URL/v1/changes?days=30&limit=5&change_type=effective_date_changed
 ```json
 {
   "summary": {
-    "documents_scanned": 417,
-    "upstream_document_count": 417,
-    "families": 411,
-    "matched_documents": 47,
+    "documents_scanned": 447,
+    "upstream_document_count": 447,
+    "families": 440,
+    "matched_documents": 46,
     "documents_returned": 5,
     "change_type_counts": {
       "new": 7,
-      "related_action": 40,
-      "effective_date_changed": 16,
-      "comment_deadline_changed": 12,
-      "delay_notice": 18,
-      "correction": 18
+      "related_action": 39,
+      "effective_date_changed": 6,
+      "comment_deadline_changed": 13,
+      "delay_notice": 14,
+      "withdrawn": 0,
+      "partially_withdrawn": 0,
+      "correction": 21
     },
     "urgency_band_counts": {
-      "critical": 3,
-      "high": 23,
-      "medium": 19,
-      "low": 2,
+      "critical": 1,
+      "high": 10,
+      "medium": 30,
+      "low": 5,
       "informational": 0
     },
     "highest_urgency_score": 100,
-    "critical_count": 3,
-    "high_or_above_count": 26,
-    "history_resolved_documents": 35
+    "critical_count": 1,
+    "high_or_above_count": 11,
+    "history_resolved_documents": 36
   }
 }
 ```
 
 | score | band | doc | type | change_types | delta | title |
 | --- | --- | --- | --- | --- | --- | --- |
-| 100 | critical | 2026-25282 | RULE | related_action, correction | — | Health Data, Technology, and Interoperability: ONC Deregulatory Actions To Unleash Prosperity; Correction |
-| 90 | critical | 2026-23818 | RULE | related_action, delay_notice, effective_date_changed | — | Horse Protection Amendments; Extension of Postponement of Regulations |
-| 85 | critical | 2026-25487 | RULE | related_action, correction, effective_date_changed | — | Differential Pay for Prescribed Wildland Fire Activities; Correction |
-| 80 | high | 2026-26057 | RULE | related_action, correction | — | Magnuson-Stevens Act Provisions; Fisheries Off West Coast States; Pacific Coast Groundfish Fishery; Pacific Coast Ground |
+| 100 | critical | 2026-26112 | RULE | related_action, delay_notice | — | Trichloroethylene (TCE); Regulation Under the Toxic Substances Control Act (TSCA); Compliance Date Extensions |
 | 78 | high | 2026-25449 | RULE | related_action, delay_notice, effective_date_changed | — | Safety Zone; Mississippi River, New Orleans, LA |
+| 78 | high | 2026-24887 | RULE | new, delay_notice | — | Imposition of Special Measure Prohibiting Certain Transmittal of Funds Involving MEXC Global; Extension of Effective Dat |
+| 70 | high | 2026-25913 | RULE | related_action, delay_notice | — | Organic Certification Cost Share Program (OCCSP); Extension of Application Deadline |
+| 70 | high | 2026-25469 | RULE | related_action, delay_notice | — | Rescinding the Requirement for Electronic Logging Device Operator's Manual Located in Commercial Motor Vehicles; Technic |
 
 Full record of the top change:
 
 ```json
 {
-  "document_number": "2026-25282",
-  "title": "Health Data, Technology, and Interoperability: ONC Deregulatory Actions To Unleash Prosperity; Correction",
+  "document_number": "2026-26112",
+  "title": "Trichloroethylene (TCE); Regulation Under the Toxic Substances Control Act (TSCA); Compliance Date Extensions",
   "type": "Rule",
-  "publication_date": "2026-12-11",
-  "citation": "91 FR 81404",
-  "effective_on": "2026-12-28",
-  "days_until_effective": 5,
+  "publication_date": "2026-12-23",
+  "citation": "91 FR 85221",
+  "effective_on": "2026-12-23",
+  "days_until_effective": 0,
   "effective_status": "effective_soon",
   "comments_close_on": "",
   "days_until_comment_close": null,
   "comment_status": "none",
-  "significant": true,
+  "significant": null,
   "agencies": [
-    "Health and Human Services Department",
-    "Office of the Secretary"
+    "Environmental Protection Agency"
   ],
-  "docket_ids": [],
+  "docket_ids": [
+    "EPA-HQ-OPPT-2026-7327",
+    "FRL-13574-02-OCSPP"
+  ],
   "rin_ids": [
-    "0955-AA09"
+    "2070-AL45"
   ],
   "cfr_references": [
-    "45 CFR 170"
+    "40 CFR 751"
   ],
-  "family_key": "rin:0955-AA09",
+  "family_key": "rin:2070-AL45",
   "family_basis": "rin",
   "change_types": [
     "related_action",
-    "correction"
+    "delay_notice"
   ],
-  "previous_document_number": "2026-21943",
+  "previous_document_number": "2026-20964",
   "effective_date_change": null,
   "comment_deadline_change": null,
-  "delay_signal_terms": [],
-  "is_correction": true,
+  "delay_signal_terms": [
+    "extension"
+  ],
+  "is_correction": false,
   "correction_of": "",
   "history": {
     "resolved": true,
     "lookup": "rin",
-    "lookup_value": "0955-AA09",
-    "upstream_document_count": 3,
+    "lookup_value": "2070-AL45",
+    "upstream_document_count": 2,
     "truncated": false
   },
-  "data_warnings": [],
+  "data_warnings": [
+    "Delay/postponement language is present but no new effective date could be read from the `dates` text — no effective-date delta is reported; verify the new date manually."
+  ],
   "compliance_urgency_score": 100,
   "urgency_band": "critical",
   "urgency": {
@@ -655,29 +637,27 @@ Full record of the top change:
     "urgency_band": "critical",
     "components": {
       "base_event": {
-        "points": 35,
-        "event": "correction",
-        "reason": "correction document (corrects an earlier document)"
+        "points": 45,
+        "event": "delay_notice",
+        "reason": "delay/postponement signal: extension"
       },
       "timing_pressure": {
         "points": 50,
         "field": "effective_on",
-        "basis": "effective date in 5 day(s)"
+        "basis": "effective date in 0 day(s)"
       },
       "scope_boost": {
-        "points": 20,
+        "points": 5,
         "reasons": [
-          "E.O. 12866 significant",
           "final rule (binding)"
         ]
       },
-      "raw_total": 105,
-      "capped": true
+      "raw_total": 100,
+      "capped": false
     },
     "reasons": [
-      "correction document (corrects an earlier document)",
-      "effective date in 5 day(s)",
-      "E.O. 12866 significant",
+      "delay/postponement signal: extension",
+      "effective date in 0 day(s)",
       "final rule (binding)"
     ]
   },
@@ -687,11 +667,11 @@ Full record of the top change:
     "urgency_band": "critical",
     "summary": "Immediate action: a compliance date or deadline is in effect or lands within days, or a final rule was just changed.",
     "steps": [
-      "Check the correction text against the original document and update any internal summary or policy that relied on it.",
+      "Read the delay/postponement notice and pause or reschedule the affected implementation tasks.",
       "Escalate to the legal/compliance owner today and record the decision."
     ]
   },
-  "html_url": "https://www.federalregister.gov/documents/2026/12/11/2026-25282/health-data-technology-and-interoperability-onc-deregulatory-actions-to-unleash-prosperity"
+  "html_url": "https://www.federalregister.gov/documents/2026/12/23/2026-26112/trichloroethylene-tce-regulation-under-the-toxic-substances-control-act-tsca-compliance-date"
 }
 ```
 
@@ -728,6 +708,8 @@ Summary:
     "effective_date_changed": 0,
     "comment_deadline_changed": 1,
     "delay_notice": 0,
+    "withdrawn": 0,
+    "partially_withdrawn": 0,
     "correction": 0
   },
   "highest_urgency_score": 42,
@@ -909,14 +891,16 @@ Summary:
   "latest_document_number": "2026-25324",
   "latest_effective_on": null,
   "latest_comments_close_on": "2027-01-19",
-  "change_event_count": 2,
+  "change_event_count": 1,
   "change_type_counts": {
     "effective_date_changed": 0,
-    "comment_deadline_changed": 2,
+    "comment_deadline_changed": 1,
     "delay_notice": 0,
+    "withdrawn": 0,
+    "partially_withdrawn": 0,
     "correction": 0
   },
-  "highest_urgency_score": 67,
+  "highest_urgency_score": 57,
   "latest_effective_status": "unknown",
   "latest_comment_status": "open",
   "days_until_effective": null,
@@ -955,20 +939,13 @@ Timeline:
     "effective_on": "",
     "comments_close_on": "2027-01-04",
     "change_types": [
-      "related_action",
-      "comment_deadline_changed"
+      "related_action"
     ],
     "effective_date_change": null,
-    "comment_deadline_change": {
-      "previous": "2025-07-07",
-      "current": "2027-01-04",
-      "delta_days": 546,
-      "direction": "extended",
-      "previous_document_number": "2025-07606"
-    },
+    "comment_deadline_change": null,
     "previous_document_number": "2025-07606",
-    "compliance_urgency_score": 67,
-    "urgency_band": "high",
+    "compliance_urgency_score": 52,
+    "urgency_band": "medium",
     "html_url": "https://www.federalregister.gov/documents/2026/11/03/2026-22396/pipeline-safety-amendments-to-liquefied-natural-gas-facilities"
   },
   {
@@ -1132,12 +1109,14 @@ Summary:
   "latest_comments_close_on": "2026-12-17",
   "change_event_count": 2,
   "change_type_counts": {
-    "effective_date_changed": 1,
+    "effective_date_changed": 0,
     "comment_deadline_changed": 0,
     "delay_notice": 0,
+    "withdrawn": 0,
+    "partially_withdrawn": 0,
     "correction": 2
   },
-  "highest_urgency_score": 70,
+  "highest_urgency_score": 40,
   "latest_effective_status": "in_effect",
   "latest_comment_status": "closed",
   "days_until_effective": -8,
@@ -1200,7 +1179,7 @@ Timeline:
     "effective_date_change": null,
     "comment_deadline_change": null,
     "previous_document_number": "2026-23343",
-    "compliance_urgency_score": 55,
+    "compliance_urgency_score": 40,
     "urgency_band": "medium",
     "html_url": "https://www.federalregister.gov/documents/2026/12/15/2026-25488/advisory-committee-on-reactor-safeguards-correction"
   },
@@ -1214,20 +1193,13 @@ Timeline:
     "comments_close_on": "",
     "change_types": [
       "related_action",
-      "effective_date_changed",
       "correction"
     ],
-    "effective_date_change": {
-      "previous": "2027-02-01",
-      "current": "2026-12-15",
-      "delta_days": -48,
-      "direction": "accelerated",
-      "previous_document_number": "2026-25488"
-    },
+    "effective_date_change": null,
     "comment_deadline_change": null,
     "previous_document_number": "2026-25488",
-    "compliance_urgency_score": 70,
-    "urgency_band": "high",
+    "compliance_urgency_score": 35,
+    "urgency_band": "low",
     "html_url": "https://www.federalregister.gov/documents/2026/12/15/2026-25489/advisory-committee-on-reactor-safeguards-correction"
   }
 ]
@@ -1270,60 +1242,51 @@ Timeline:
   "family_basis": "rin",
   "change_types": [
     "related_action",
-    "effective_date_changed",
     "correction"
   ],
   "previous_document_number": "2026-25488",
-  "effective_date_change": {
-    "previous": "2027-02-01",
-    "current": "2026-12-15",
-    "delta_days": -48,
-    "direction": "accelerated",
-    "previous_document_number": "2026-25488"
-  },
+  "effective_date_change": null,
   "comment_deadline_change": null,
   "delay_signal_terms": [],
   "is_correction": true,
   "correction_of": "",
   "history": null,
   "data_warnings": [],
-  "compliance_urgency_score": 70,
-  "urgency_band": "high",
+  "compliance_urgency_score": 35,
+  "urgency_band": "low",
   "urgency": {
-    "compliance_urgency_score": 70,
-    "urgency_band": "high",
+    "compliance_urgency_score": 35,
+    "urgency_band": "low",
     "components": {
       "base_event": {
-        "points": 50,
-        "event": "effective_date_accelerated",
-        "reason": "effective date moved EARLIER 2027-02-01 -> 2026-12-15 (-48 days)"
+        "points": 35,
+        "event": "correction",
+        "reason": "correction document (corrects an earlier document)"
       },
       "timing_pressure": {
-        "points": 20,
+        "points": 0,
         "field": "effective_on",
-        "basis": "effective date passed 8 day(s) ago (in effect)"
+        "basis": "correction document — no new compliance deadline"
       },
       "scope_boost": {
         "points": 0,
         "reasons": []
       },
-      "raw_total": 70,
+      "raw_total": 35,
       "capped": false
     },
     "reasons": [
-      "effective date moved EARLIER 2027-02-01 -> 2026-12-15 (-48 days)",
-      "effective date passed 8 day(s) ago (in effect)"
+      "correction document (corrects an earlier document)",
+      "correction document — no new compliance deadline"
     ]
   },
   "action_required": {
-    "code": "REVIEW_NOW",
-    "priority": "P1",
-    "urgency_band": "high",
-    "summary": "Review now: a date/deadline change or a significant rule needs an owner this week.",
+    "code": "MONITOR",
+    "priority": "P3",
+    "urgency_band": "low",
+    "summary": "Monitor: note the document and re-check whether your obligations are affected.",
     "steps": [
-      "Effective date moved EARLIER from 2027-02-01 to 2026-12-15 (-48 days). Update compliance calendars, controls and owner sign-offs before 2026-12-15.",
-      "Check the correction text against the original document and update any internal summary or policy that relied on it.",
-      "Assign an owner and confirm the impact within this week."
+      "Check the correction text against the original document and update any internal summary or policy that relied on it."
     ]
   },
   "html_url": "https://www.federalregister.gov/documents/2026/12/15/2026-25489/advisory-committee-on-reactor-safeguards-correction"
@@ -1345,19 +1308,19 @@ curl -s "$BASE_URL/v1/deadlines?days_ahead=30&limit=5"
     "comment_scan_publication_to": "2026-12-23"
   },
   "summary": {
-    "effective_deadline_count": 181,
-    "comment_deadline_count": 156,
-    "effective_within_7_days": 45,
+    "effective_deadline_count": 198,
+    "comment_deadline_count": 162,
+    "effective_within_7_days": 55,
     "comments_closing_within_7_days": 33,
     "urgency_band_counts": {
-      "critical": 2,
-      "high": 138,
-      "medium": 116,
-      "low": 81,
+      "critical": 4,
+      "high": 149,
+      "medium": 120,
+      "low": 87,
       "informational": 0
     },
-    "critical_count": 2,
-    "high_or_above_count": 140
+    "critical_count": 4,
+    "high_or_above_count": 153
   },
   "evidence": {
     "sources_checked": [
@@ -1367,15 +1330,15 @@ curl -s "$BASE_URL/v1/deadlines?days_ahead=30&limit=5"
     "api_requests": 10,
     "cache_hits": 0,
     "effective_scan": {
-      "documents_scanned": 181,
+      "documents_scanned": 198,
       "pages_fetched": 2,
-      "upstream_count": 181,
+      "upstream_count": 198,
       "truncated": false
     },
     "comment_scan": {
-      "documents_scanned": 758,
+      "documents_scanned": 788,
       "pages_fetched": 8,
-      "upstream_count": 758,
+      "upstream_count": 788,
       "truncated": false
     },
     "scoring_model": "v1.0"
@@ -1387,11 +1350,11 @@ Effective-date deadlines (top 5):
 
 | score | band | doc | type | effective_on | days_left | sig | title |
 | --- | --- | --- | --- | --- | --- | --- | --- |
+| 90 | critical | 2026-26197 | RULE | 2026-12-23 | 0 | True | Procedures for Chemical Risk Evaluation Under the Toxic Substances Control Act (TSCA) |
 | 90 | critical | 2026-21943 | RULE | 2026-12-28 | 5 | True | Health Data, Technology, and Interoperability: ONC Deregulatory Actions To Unleash Prosperity |
 | 90 | critical | 2026-25282 | RULE | 2026-12-28 | 5 | True | Health Data, Technology, and Interoperability: ONC Deregulatory Actions To Unleash Prosperity; Correction |
+| 85 | critical | 2026-26178 | PRORULE | 2026-12-23 | 0 | True | Pipeline Safety: Repair Criteria for Hazardous Liquid and Gas Transmission Pipelines; Correction |
 | 80 | high | 2026-01648 | RULE | 2026-12-31 | 8 | True | Horse Protection Amendments; Further Postponement of Regulations |
-| 80 | high | 2026-24421 | RULE | 2027-01-01 | 9 | True | Special Registrations for Telemedicine and Limited State Telemedicine Registrations |
-| 80 | high | 2026-22306 | RULE | 2027-01-04 | 12 | True | Improving Transparency Into Pharmacy Benefit Manager Fee Disclosure |
 
 Comment-period deadlines (top 5):
 
@@ -1408,31 +1371,32 @@ Full record of the top effective-date deadline:
 ```json
 {
   "deadline_type": "effective_date",
-  "deadline_date": "2026-12-28",
-  "days_remaining": 5,
-  "document_number": "2026-21943",
-  "title": "Health Data, Technology, and Interoperability: ONC Deregulatory Actions To Unleash Prosperity",
+  "deadline_date": "2026-12-23",
+  "days_remaining": 0,
+  "document_number": "2026-26197",
+  "title": "Procedures for Chemical Risk Evaluation Under the Toxic Substances Control Act (TSCA)",
   "type": "Rule",
   "type_code": "RULE",
-  "publication_date": "2026-10-28",
-  "citation": "91 FR 67916",
-  "effective_on": "2026-12-28",
+  "publication_date": "2026-12-23",
+  "citation": "91 FR 85962",
+  "effective_on": "2026-12-23",
   "comments_close_on": "",
   "significant": true,
   "agencies": [
-    "Health and Human Services Department",
-    "Office of the Secretary"
+    "Environmental Protection Agency"
   ],
   "agency_slugs": [
-    "health-and-human-services-department"
+    "environmental-protection-agency"
   ],
-  "docket_ids": [],
+  "docket_ids": [
+    "EPA-HQ-OPPT-2025-0260",
+    "FRL-8529.1-02-OCSPP"
+  ],
   "rin_ids": [
-    "0955-AA09"
+    "2070-AL27"
   ],
   "cfr_references": [
-    "45 CFR 170",
-    "45 CFR 172"
+    "40 CFR 702"
   ],
   "family_key": "",
   "compliance_urgency_score": 90,
@@ -1444,12 +1408,12 @@ Full record of the top effective-date deadline:
       "base_event": {
         "points": 20,
         "event": "effective_deadline",
-        "reason": "effective date 2026-12-28 on the calendar"
+        "reason": "effective date 2026-12-23 on the calendar"
       },
       "timing_pressure": {
         "points": 50,
         "field": "effective_on",
-        "basis": "effective date in 5 day(s)"
+        "basis": "effective date in 0 day(s)"
       },
       "scope_boost": {
         "points": 20,
@@ -1462,8 +1426,8 @@ Full record of the top effective-date deadline:
       "capped": false
     },
     "reasons": [
-      "effective date 2026-12-28 on the calendar",
-      "effective date in 5 day(s)",
+      "effective date 2026-12-23 on the calendar",
+      "effective date in 0 day(s)",
       "E.O. 12866 significant",
       "final rule (binding)"
     ]
@@ -1474,12 +1438,12 @@ Full record of the top effective-date deadline:
     "urgency_band": "critical",
     "summary": "Immediate action: a compliance date or deadline is in effect or lands within days, or a final rule was just changed.",
     "steps": [
-      "Effective date 2026-12-28 (5 day(s) away). Confirm implementation readiness and ownership now.",
+      "Effective date 2026-12-23 (0 day(s) away). Confirm implementation readiness and ownership now.",
       "Escalate to the legal/compliance owner today and record the decision."
     ]
   },
-  "abstract": "This final rule focuses on deregulatory actions identified in HHS regulations regarding health information technology standards, implementation specifications, and certification criteria and regarding certification programs for health information technology. This final rule reduces burden, offers flexibility to both developers and providers, and supports innovation through the removal and revision of certain certification criteria and regulatory provisions.",
-  "html_url": "https://www.federalregister.gov/documents/2026/10/28/2026-21943/health-data-technology-and-interoperability-onc-deregulatory-actions-to-unleash-prosperity"
+  "abstract": "The U.S. Environmental Protection Agency (EPA) is finalizing amendments to the procedural framework rule for conducting risk evaluations under the Toxic Substances Control Act (TSCA). Specifically, EPA is amending rule provisions related to certain regulatory definitions, the scoping of risk evaluations, the scope of risk determinations, what EPA considers in conducting risk evaluations and making risk determinations, the process for revising risk evaluation documents, and the requirements for manufacturer-requested risk evaluations. These changes are intended to align the procedural framework rule with the best reading of the statute and to ensure that the procedural framework rule does not impede the timely completion of risk evaluations or impair the effective and efficient protection of health and the environment.",
+  "html_url": "https://www.federalregister.gov/documents/2026/12/23/2026-26197/procedures-for-chemical-risk-evaluation-under-the-toxic-substances-control-act-tsca"
 }
 ```
 

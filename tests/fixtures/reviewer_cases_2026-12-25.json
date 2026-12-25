@@ -1,0 +1,255 @@
+{
+ "2026-26017": {
+  "document_number": "2026-26017",
+  "title": "Rescinding Regulations for Loans for Minority Business Enterprises Seeking DOE Contracts and Assistance",
+  "type": "Rule",
+  "subtype": null,
+  "publication_date": "2026-12-22",
+  "effective_on": "2027-06-21",
+  "comments_close_on": null,
+  "abstract": "The U.S. Department of Energy (DOE) is further extending the effective date of the direct final rule \"Rescinding Regulations for Loans for Minority Business Enterprises Seeking DOE Contracts and Assistance,\" published on May 16, 2025.",
+  "action": "Direct final rule; further delay of effective date.",
+  "dates": "As of December 22, 2026, the effective date of the direct final rule published May 16, 2025, at 90 FR 20769, delayed until September 12, 2025 (90 FR 31137), further delayed until December 9, 2025 (90 FR 43539), again delayed until March 9, 2026 (90 FR 56967) and then June 4, 2026 (91 FR 10954), and then further delayed until September 1, 2026 (91 FR 33069), and again delayed until December 24, 2026 (91 FR 54946), is further delayed until June 21, 2027.",
+  "agencies": [
+   {
+    "raw_name": "DEPARTMENT OF ENERGY",
+    "name": "Energy Department",
+    "id": 136,
+    "url": "https://www.federalregister.gov/agencies/energy-department",
+    "json_url": "https://www.federalregister.gov/api/v1/agencies/136",
+    "parent_id": null,
+    "slug": "energy-department"
+   }
+  ],
+  "docket_ids": [
+   "DOE-HQ-2025-0014"
+  ],
+  "regulation_id_numbers": [
+   "1903-AA23"
+  ],
+  "cfr_references": [
+   {
+    "chapter": null,
+    "citation_url": null,
+    "part": "800",
+    "title": 10
+   }
+  ],
+  "significant": true,
+  "html_url": "https://www.federalregister.gov/documents/2026/12/22/2026-26017/rescinding-regulations-for-loans-for-minority-business-enterprises-seeking-doe-contracts-and",
+  "pdf_url": "https://www.govinfo.gov/content/pkg/FR-2026-12-22/pdf/2026-26017.pdf",
+  "raw_text_url": "https://www.federalregister.gov/documents/full_text/text/2026/12/22/2026-26017.txt",
+  "citation": "91 FR 84470",
+  "topics": [],
+  "correction_of": null,
+  "president": {
+   "identifier": "donald-trump",
+   "name": "Donald Trump"
+  },
+  "executive_order_number": null
+ },
+ "2026-17381": {
+  "document_number": "2026-17381",
+  "title": "Rescinding Regulations for Loans for Minority Business Enterprises Seeking DOE Contracts and Assistance",
+  "type": "Rule",
+  "subtype": null,
+  "publication_date": "2026-08-26",
+  "effective_on": "2025-05-16",
+  "comments_close_on": null,
+  "abstract": "The U.S. Department of Energy (DOE) is further extending the effective date of the direct final rule \"Rescinding Regulations for Loans for Minority Business Enterprises Seeking DOE Contracts and Assistance,\" published on May 16, 2025.",
+  "action": "Direct final rule; further delay of effective date.",
+  "dates": "As of August 26, 2026, the effective date of the direct final rule published May 16, 2025, at 90 FR 20769, delayed until September 12, 2025 (90 FR 31137), further delayed until December 9, 2025 (90 FR 43539), again delayed until March 9, 2026 (90 FR 56967) and then June 4, 2026 (91 FR 10954), and then delayed until September 1, 2026 (91 FR 33069) is further delayed until December 24, 2026.",
+  "agencies": [
+   {
+    "raw_name": "DEPARTMENT OF ENERGY",
+    "name": "Energy Department",
+    "id": 136,
+    "url": "https://www.federalregister.gov/agencies/energy-department",
+    "json_url": "https://www.federalregister.gov/api/v1/agencies/136",
+    "parent_id": null,
+    "slug": "energy-department"
+   }
+  ],
+  "docket_ids": [
+   "DOE-HQ-2025-0014"
+  ],
+  "regulation_id_numbers": [
+   "1903-AA23"
+  ],
+  "cfr_references": [
+   {
+    "chapter": null,
+    "citation_url": null,
+    "part": "800",
+    "title": 10
+   }
+  ],
+  "significant": true,
+  "html_url": "https://www.federalregister.gov/documents/2026/08/26/2026-17381/rescinding-regulations-for-loans-for-minority-business-enterprises-seeking-doe-contracts-and",
+  "pdf_url": "https://www.govinfo.gov/content/pkg/FR-2026-08-26/pdf/2026-17381.pdf",
+  "raw_text_url": "https://www.federalregister.gov/documents/full_text/text/2026/08/26/2026-17381.txt",
+  "citation": "91 FR 54946",
+  "topics": [],
+  "correction_of": null,
+  "president": {
+   "identifier": "donald-trump",
+   "name": "Donald Trump"
+  },
+  "executive_order_number": null
+ },
+ "2026-24612": {
+  "document_number": "2026-24612",
+  "title": "Exemptions From Materials Licensing",
+  "type": "Rule",
+  "subtype": null,
+  "publication_date": "2026-12-04",
+  "effective_on": null,
+  "comments_close_on": null,
+  "abstract": "The U.S. Nuclear Regulatory Commission (NRC) is withdrawing a portion of the direct final rule that was published in the Federal Register on October 5, 2026, that would have revised certain exempt quantities of byproduct material in NRC's regulations and is confirming the effective date for that portion of the rule concerning exemptions for Department of Energy contractors.",
+  "action": "Direct final rule; confirmation of effective date; partial withdrawal.",
+  "dates": "Partial withdrawal: As of December 4, 2026, amendatory instructions 1, 2, and 5 published on October 5, 2026, at 91 FR 63133, are withdrawn.",
+  "agencies": [
+   {
+    "raw_name": "NUCLEAR REGULATORY COMMISSION",
+    "name": "Nuclear Regulatory Commission",
+    "id": 383,
+    "url": "https://www.federalregister.gov/agencies/nuclear-regulatory-commission",
+    "json_url": "https://www.federalregister.gov/api/v1/agencies/383",
+    "parent_id": null,
+    "slug": "nuclear-regulatory-commission"
+   }
+  ],
+  "docket_ids": [
+   "NRC-2025-1568"
+  ],
+  "regulation_id_numbers": [
+   "3150-AL61"
+  ],
+  "cfr_references": [
+   {
+    "chapter": null,
+    "citation_url": null,
+    "part": "20",
+    "title": 10
+   },
+   {
+    "chapter": null,
+    "citation_url": null,
+    "part": "30",
+    "title": 10
+   },
+   {
+    "chapter": null,
+    "citation_url": null,
+    "part": "40",
+    "title": 10
+   },
+   {
+    "chapter": null,
+    "citation_url": null,
+    "part": "70",
+    "title": 10
+   }
+  ],
+  "significant": null,
+  "html_url": "https://www.federalregister.gov/documents/2026/12/04/2026-24612/exemptions-from-materials-licensing",
+  "pdf_url": "https://www.govinfo.gov/content/pkg/FR-2026-12-04/pdf/2026-24612.pdf",
+  "raw_text_url": "https://www.federalregister.gov/documents/full_text/text/2026/12/04/2026-24612.txt",
+  "citation": "91 FR 79470",
+  "topics": [],
+  "correction_of": null,
+  "president": {
+   "identifier": "donald-trump",
+   "name": "Donald Trump"
+  },
+  "executive_order_number": null
+ },
+ "2026-20336": {
+  "document_number": "2026-20336",
+  "title": "Exemptions From Materials Licensing",
+  "type": "Rule",
+  "subtype": null,
+  "publication_date": "2026-10-05",
+  "effective_on": "2026-12-21",
+  "comments_close_on": "2026-11-04",
+  "abstract": "The U.S. Nuclear Regulatory Commission (NRC) is amending several regulations for byproduct, source, and special nuclear material by expanding how certain nuclear material can be safely used without a license. This action is responsive to the NRC's mission to enable safe, efficient, and reliable licensing and consistent with several Executive orders. These changes are deregulatory in nature, eliminating the need to obtain licenses for certain materials uses and quantities.",
+  "action": "Direct final rule.",
+  "dates": "This direct final rule is effective December 21, 2026, unless significant adverse comments are received by November 4, 2026. If this direct final rule is withdrawn as a result of such comments, timely notice of the withdrawal will be published in the Federal Register. Comments received on this direct final rule will also be considered to be comments on a companion proposed rule published in the Proposed Rules section of this issue of the Federal Register.",
+  "agencies": [
+   {
+    "raw_name": "NUCLEAR REGULATORY COMMISSION",
+    "name": "Nuclear Regulatory Commission",
+    "id": 383,
+    "url": "https://www.federalregister.gov/agencies/nuclear-regulatory-commission",
+    "json_url": "https://www.federalregister.gov/api/v1/agencies/383",
+    "parent_id": null,
+    "slug": "nuclear-regulatory-commission"
+   }
+  ],
+  "docket_ids": [
+   "NRC-2025-1568"
+  ],
+  "regulation_id_numbers": [
+   "3150-AL61"
+  ],
+  "cfr_references": [
+   {
+    "chapter": null,
+    "citation_url": null,
+    "part": "20",
+    "title": 10
+   },
+   {
+    "chapter": null,
+    "citation_url": null,
+    "part": "30",
+    "title": 10
+   },
+   {
+    "chapter": null,
+    "citation_url": null,
+    "part": "40",
+    "title": 10
+   },
+   {
+    "chapter": null,
+    "citation_url": null,
+    "part": "70",
+    "title": 10
+   }
+  ],
+  "significant": null,
+  "html_url": "https://www.federalregister.gov/documents/2026/10/05/2026-20336/exemptions-from-materials-licensing",
+  "pdf_url": "https://www.govinfo.gov/content/pkg/FR-2026-10-05/pdf/2026-20336.pdf",
+  "raw_text_url": "https://www.federalregister.gov/documents/full_text/text/2026/10/05/2026-20336.txt",
+  "citation": "91 FR 63133",
+  "topics": [
+   "Classified information",
+   "Emergency medical services",
+   "Exports",
+   "Government contracts",
+   "Hazardous materials transportation",
+   "Hazardous waste",
+   "Intergovernmental relations",
+   "Nuclear energy",
+   "Nuclear materials",
+   "Nuclear power plants and reactors",
+   "Occupational safety and health",
+   "Packaging and containers",
+   "Penalties",
+   "Radiation protection",
+   "Reporting and recordkeeping requirements",
+   "Scientific equipment",
+   "Security measures",
+   "Uranium",
+   "Waste treatment and disposal",
+   "Whistleblowing"
+  ],
+  "correction_of": null,
+  "president": {
+   "identifier": "donald-trump",
+   "name": "Donald Trump"
+  },
+  "executive_order_number": null
+ }
+}

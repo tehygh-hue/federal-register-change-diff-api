@@ -54,9 +54,17 @@ CHANGE_TYPES: tuple[str, ...] = (
     "comment_deadline_changed",
     "delay_notice",
     "withdrawn",
+    "partially_withdrawn",
     "correction",
 )
-EVENT_CHANGE_TYPES = {"effective_date_changed", "comment_deadline_changed", "delay_notice", "withdrawn", "correction"}
+EVENT_CHANGE_TYPES = {
+    "effective_date_changed",
+    "comment_deadline_changed",
+    "delay_notice",
+    "withdrawn",
+    "partially_withdrawn",
+    "correction",
+}
 STRONG_DELAY_TERMS = {"delay", "postpone", "stay", "suspend", "withdraw", "rescind", "vacatur", "defer", "toll"}
 SOFT_DELAY_TERMS = {"extension", "reopen"}
 _DELAY_CONTEXT_RE = re.compile(
@@ -89,6 +97,7 @@ EVENT_POINTS: dict[str, int] = {
     "comment_deadline_extended": 30,
     "delay_notice": 45,
     "withdrawn": 35,
+    "partially_withdrawn": 30,
     "correction": 35,
     "new": 20,
     "related_action": 15,
@@ -298,30 +307,99 @@ def parse_month_date(expr: str) -> str:
     return ""
 
 
+def _delayed_until_dates(dates_text: str) -> list[str]:
+    """All parseable `delayed until <date>` dates in chronological (text) order."""
+    text = clean_text(dates_text)
+    if not text or not re.search(r"\beffective\b", text, re.I):
+        return []
+    out: list[str] = []
+    for m in _DELAY_UNTIL_RE.finditer(text):
+        window = text[max(0, m.start() - 60): m.end()]
+        if "comment" in window.lower() and "effective" not in window.lower():
+            continue
+        parsed = parse_month_date(m.group(1))
+        if parsed:
+            out.append(parsed)
+    return out
+
+
 def parse_delayed_until_date(dates_text: str) -> str:
     """Read the NEW effective date from a postponement's `dates` text (the last `delayed until <date>`).
 
     Only applied when the text talks about an effective date, so a comment-period extension
     ("comments extended until ...") is never mistaken for an effective-date change.
     """
-    text = clean_text(dates_text)
-    if not text or not re.search(r"\beffective\b", text, re.I):
-        return ""
-    matches = list(_DELAY_UNTIL_RE.finditer(text))
-    for m in reversed(matches):
-        window = text[max(0, m.start() - 60): m.end()]
-        if "comment" in window.lower() and "effective" not in window.lower():
-            continue
-        parsed = parse_month_date(m.group(1))
-        if parsed:
-            return parsed
+    candidates = _delayed_until_dates(dates_text)
+    return candidates[-1] if candidates else ""
+
+
+def parse_previous_delayed_until_date(dates_text: str) -> str:
+    """Read the PREVIOUS effective date from a postponement's `dates` text.
+
+    A delay notice often recites the whole chain ("... again delayed until December 24, 2026 ... is
+    further delayed until June 21, 2027"). The second-to-last date in that chain is the date the
+    current notice replaces; the Federal Register API `effective_on` on the earlier notice is often
+    still the original 2025 date, so it cannot be used as the previous effective date.
+    """
+    candidates = _delayed_until_dates(dates_text)
+    if len(candidates) >= 2:
+        return candidates[-2]
     return ""
 
 
-def is_withdrawal_doc(doc: dict[str, Any]) -> bool:
-    """Withdrawal of a rule (direct/indirect final rule): the rule will NOT take effect."""
-    return bool(_WITHDRAWAL_ACTION_RE.search(doc.get("action") or ""))
+_PARTIAL_WITHDRAWAL_RE = re.compile(
+    r"\bpartial(?:ly)?\s+withdraw(?:al|s|n)?\b|\bamendatory instructions?\b[^.;]{0,160}\b(?:are|is)\s+withdrawn\b",
+    re.I,
+)
+_AMENDATORY_RE = re.compile(r"amendatory instructions?\s+([0-9][0-9,\s]*(?:and\s+\d+)?)", re.I)
 
+
+def is_partial_withdrawal_doc(doc: dict[str, Any]) -> bool:
+    """A partial withdrawal: only some amendatory instructions are withdrawn, the rest of the rule stands."""
+    text = " ".join([
+        clean_text(doc.get("action")),
+        clean_text(doc.get("title")),
+        clean_text(doc.get("dates_text") or doc.get("dates")),
+    ])
+    return bool(_PARTIAL_WITHDRAWAL_RE.search(text))
+
+
+def partial_withdrawal_details(doc: dict[str, Any]) -> dict[str, Any] | None:
+    """Structured scope for a partial withdrawal: which amendatory instructions are withdrawn."""
+    if not is_partial_withdrawal_doc(doc):
+        return None
+    text = " ".join([
+        clean_text(doc.get("action")),
+        clean_text(doc.get("dates_text") or doc.get("dates")),
+    ])
+    m = _AMENDATORY_RE.search(text)
+    nums = re.findall(r"\d+", m.group(1)) if m else []
+    affected = [f"amendatory instruction {n}" for n in nums]
+    if nums:
+        joined = nums[0] if len(nums) == 1 else ", ".join(nums[:-1]) + " and " + nums[-1]
+        statement = (
+            f"Partial withdrawal: only amendatory instructions {joined} are withdrawn. The rest of the rule is not "
+            "withdrawn and the agency confirms the effective date for the remaining provisions."
+        )
+    else:
+        statement = (
+            "Partial withdrawal: only part of the rule is withdrawn. The rest of the rule is not withdrawn — "
+            "the agency confirms the effective date for the remaining provisions."
+        )
+    return {
+        "scope": "partial",
+        "affected_instructions": nums,
+        "affected_parts": affected,
+        "statement": statement,
+        "source_text": clean_text(doc.get("dates_text") or doc.get("dates") or ""),
+    }
+
+
+def is_withdrawal_doc(doc: dict[str, Any]) -> bool:
+    """Full withdrawal of a rule (direct/indirect final rule): the rule will NOT take effect."""
+    if is_partial_withdrawal_doc(doc):
+        return False
+    return bool(_WITHDRAWAL_ACTION_RE.search(doc.get("action") or ""))
 
 def changes_effective_date(doc: dict[str, Any]) -> bool:
     """Does this document actually change an earlier document's effective date?
@@ -330,7 +408,7 @@ def changes_effective_date(doc: dict[str, Any]) -> bool:
     language counts. A correction's or deadline-extension's own effective_on is NOT a change to
     the earlier rule's effective date.
     """
-    if is_withdrawal_doc(doc):
+    if is_withdrawal_doc(doc) or is_partial_withdrawal_doc(doc):
         return False
     if doc.get("effective_on_from_dates"):
         return True
@@ -484,9 +562,11 @@ def normalize_document(raw: dict[str, Any], today: date) -> dict[str, Any] | Non
     title_action_text = " ".join([title, action_text])
     delay_signal_terms = detect_delay_signals(title_action_text)
     is_correction = detect_correction(correction_of, title, action_text)
-    is_withdrawal = bool(_WITHDRAWAL_ACTION_RE.search(action_text))
+    partial_withdrawal = partial_withdrawal_details({"action": action_text, "title": title, "dates_text": dates_text})
+    is_partial_withdrawal = partial_withdrawal is not None
+    is_withdrawal = (not is_partial_withdrawal) and bool(_WITHDRAWAL_ACTION_RE.search(action_text))
     effective_on_from_dates = False
-    if not is_withdrawal:
+    if not is_withdrawal and not is_partial_withdrawal:
         delayed_until = parse_delayed_until_date(dates_text)
         if delayed_until and any(t in ("delay", "postpone", "stay", "suspend", "defer", "toll") for t in delay_signal_terms):
             # Postponement notices often carry a placeholder effective_on in the API;
@@ -559,6 +639,8 @@ def normalize_document(raw: dict[str, Any], today: date) -> dict[str, Any] | Non
         "executive_order_number": clean_text(eo) if eo not in (None, "") else "",
         "is_correction": is_correction,
         "is_withdrawal": is_withdrawal,
+        "is_partial_withdrawal": is_partial_withdrawal,
+        "partial_withdrawal": partial_withdrawal,
         "effective_on_from_dates": effective_on_from_dates,
         "correction_of": correction_of,
         "delay_signal_terms": delay_signal_terms,
@@ -697,21 +779,31 @@ def annotate_timeline(docs: list[dict[str, Any]], truncated_start: bool = False)
         eff_change = None
         cc_change = None
         withdrawal = is_withdrawal_doc(doc)
+        partial_withdrawal = bool(doc.get("is_partial_withdrawal")) or is_partial_withdrawal_doc(doc)
 
         if withdrawal:
             # A withdrawal notice means the rule will NOT take effect: no effective-date change.
             types.append("withdrawn")
+        elif partial_withdrawal:
+            # Only some amendatory instructions are withdrawn; the rest of the rule stands.
+            types.append("partially_withdrawn")
         else:
-            if eff and prev_eff and eff != prev_eff and changes_effective_date(doc):
-                delta = diff_days(eff, prev_eff)
-                eff_change = {
-                    "previous": prev_eff,
-                    "current": eff,
-                    "delta_days": delta,
-                    "direction": "delayed" if delta > 0 else "accelerated",
-                    "previous_document_number": prev_eff_doc or prev_docnum,
-                }
-                types.append("effective_date_changed")
+            if eff and prev_docnum and changes_effective_date(doc):
+                # A postponement notice recites the earlier effective date in its own `dates` text
+                # ("... again delayed until December 24, 2026 ... is further delayed until June 21, 2027");
+                # the earlier document's API effective_on is often still the original 2025 date.
+                own_prev = parse_previous_delayed_until_date(doc.get("dates_text") or "")
+                base_prev = own_prev or prev_eff
+                if base_prev and base_prev != eff:
+                    delta = diff_days(eff, base_prev)
+                    eff_change = {
+                        "previous": base_prev,
+                        "current": eff,
+                        "delta_days": delta,
+                        "direction": "delayed" if delta > 0 else "accelerated",
+                        "previous_document_number": prev_eff_doc or prev_docnum,
+                    }
+                    types.append("effective_date_changed")
 
             if cc and prev_cc and cc != prev_cc and changes_comment_deadline(doc):
                 delta = diff_days(cc, prev_cc)
@@ -788,15 +880,29 @@ def apply_history(doc: dict[str, Any], hist: dict[str, Any]) -> None:
     pe = hist.get("previous_effective_on") or ""
     pc = hist.get("previous_comments_close_on") or ""
     withdrawal = is_withdrawal_doc(doc)
+    partial_withdrawal = bool(doc.get("is_partial_withdrawal")) or is_partial_withdrawal_doc(doc)
 
     if withdrawal:
         if "withdrawn" not in types:
             types.append("withdrawn")
+    elif partial_withdrawal:
+        if "partially_withdrawn" not in types:
+            types.append("partially_withdrawn")
     else:
-        if eff and pe and eff != pe and "effective_date_changed" not in types and changes_effective_date(doc):
-            delta = diff_days(eff, pe)
+        own_prev = parse_previous_delayed_until_date(doc.get("dates_text") or "")
+        postponement = bool(doc.get("effective_on_from_dates")) or bool(own_prev)
+        # For a postponement the previous effective date must come from a `dates` text, not from the
+        # earlier document's placeholder effective_on (which can still be the original rule date).
+        if own_prev:
+            pe_basis = own_prev
+        elif postponement and not hist.get("previous_effective_from_dates"):
+            pe_basis = ""
+        else:
+            pe_basis = pe
+        if eff and pe_basis and eff != pe_basis and "effective_date_changed" not in types and changes_effective_date(doc):
+            delta = diff_days(eff, pe_basis)
             doc["effective_date_change"] = {
-                "previous": pe,
+                "previous": pe_basis,
                 "current": eff,
                 "delta_days": delta,
                 "direction": "delayed" if delta > 0 else "accelerated",
@@ -819,7 +925,7 @@ def apply_history(doc: dict[str, Any], hist: dict[str, Any]) -> None:
     if prev_num:
         doc["previous_document_number"] = prev_num
     # a comment-period extension or a withdrawal resolved through history is not a delay notice
-    if "delay_notice" in doc["change_types"] and (withdrawal or not is_delay_notice(
+    if "delay_notice" in doc["change_types"] and (withdrawal or partial_withdrawal or not is_delay_notice(
         doc.get("delay_signal_terms") or [],
         doc.get("title", "") + " " + doc.get("action", ""),
         doc.get("comment_deadline_change"),
@@ -937,6 +1043,17 @@ def _base_event(doc: dict[str, Any]) -> tuple[int, str, str]:
                 f"withdrawal notice — the rule will not take effect ({doc.get('action') or 'withdrawn'})",
             )
         )
+    if "partially_withdrawn" in types:
+        pwd = doc.get("partial_withdrawal") or {}
+        affected = pwd.get("affected_parts") or []
+        scope = ", ".join(affected) if affected else "part of the rule"
+        events.append(
+            (
+                EVENT_POINTS["partially_withdrawn"],
+                "partially_withdrawn",
+                f"partial withdrawal — only {scope} withdrawn; the rest of the rule is not withdrawn",
+            )
+        )
     if "delay_notice" in types:
         terms = ", ".join(doc.get("delay_signal_terms") or []) or "delay"
         events.append((EVENT_POINTS["delay_notice"], "delay_notice", f"delay/postponement signal: {terms}"))
@@ -974,6 +1091,7 @@ def score_change(doc: dict[str, Any]) -> dict[str, Any]:
         and not doc.get("comment_deadline_change")
         and "delay_notice" not in types_now
         and "withdrawn" not in types_now
+        and "partially_withdrawn" not in types_now
     )
     if correction_only:
         # A correction does not create a new compliance deadline: its own effective date is not timing pressure.
@@ -1098,6 +1216,19 @@ def build_action(
             "This rule was withdrawn and will not take effect. Stop or pause implementation work planned against it "
             "and confirm the withdrawal notice before closing compliance records."
         )
+    if "partially_withdrawn" in types:
+        pwd = doc.get("partial_withdrawal") or {}
+        nums = pwd.get("affected_instructions") or []
+        scope = (
+            f"amendatory instructions {nums[0]}" if len(nums) == 1
+            else f"amendatory instructions {', '.join(nums[:-1])} and {nums[-1]}" if nums
+            else "some provisions of the rule"
+        )
+        steps.append(
+            f"PARTIAL withdrawal: only {scope} are withdrawn; the rest of the rule is not withdrawn and the "
+            "agency confirms the effective date for the remaining provisions. Do not stop work on the whole "
+            "rule; check whether your obligations rely on the withdrawn parts and update only those."
+        )
     if "delay_notice" in types and not (eff_change or cc_change):
         steps.append(
             "Read the delay/postponement notice and pause or reschedule the affected implementation tasks."
@@ -1107,10 +1238,17 @@ def build_action(
             "Check the correction text against the original document and update any internal summary or policy that "
             "relied on it."
         )
-    if "new" in types and not (eff_change or cc_change or "withdrawn" in types):
+    if "new" in types and not (
+        eff_change or cc_change or "withdrawn" in types or "partially_withdrawn" in types
+    ):
         steps.append("Review the document summary and confirm whether it applies to your organization.")
     if "related_action" in types and not (
-        eff_change or cc_change or "delay_notice" in types or "withdrawn" in types or "correction" in types
+        eff_change
+        or cc_change
+        or "delay_notice" in types
+        or "withdrawn" in types
+        or "partially_withdrawn" in types
+        or "correction" in types
     ):
         steps.append("Read this follow-up document alongside the earlier document in the same rulemaking family.")
 
@@ -1180,6 +1318,8 @@ def public_record(doc: dict[str, Any]) -> dict[str, Any]:
         "delay_signal_terms": doc["delay_signal_terms"],
         "is_correction": doc["is_correction"],
         "correction_of": doc["correction_of"],
+        "is_partial_withdrawal": bool(doc.get("is_partial_withdrawal")),
+        "partial_withdrawal": doc.get("partial_withdrawal"),
         "history": doc["history"],
         "data_warnings": doc["data_warnings"],
         "compliance_urgency_score": doc["compliance_urgency_score"],
@@ -1328,6 +1468,25 @@ def _fetch_pages(
     return raw_docs, meta
 
 
+def _history_effective_date(raw: dict[str, Any]) -> tuple[str, bool]:
+    """Effective date of a prior document -> (date, read_from_dates_text).
+
+    Postponement notices keep the original rule's effective date in the API `effective_on` field, so
+    for a prior delay notice the real effective date is read from its `dates` text ("further delayed
+    until December 24, 2026").
+    """
+    raw_eff = clean_text(raw.get("effective_on"))
+    dates_text = clean_text(raw.get("dates"))
+    if dates_text:
+        title_action = " ".join([clean_text(raw.get("title")), clean_text(raw.get("action"))])
+        signals = detect_delay_signals(title_action)
+        if any(t in ("delay", "postpone", "stay", "suspend", "defer", "toll") for t in signals):
+            delayed = parse_delayed_until_date(dates_text)
+            if delayed:
+                return delayed, True
+    return (raw_eff if is_iso_date(raw_eff) else ""), False
+
+
 def lookup_history(sc: SourceClient, kind: str, value: str, target: dict[str, Any]) -> dict[str, Any] | None:
     """Fetch earlier documents of a family (by RIN or docket) and find prior date values."""
     params: list[tuple[str, str]] = [
@@ -1360,11 +1519,13 @@ def lookup_history(sc: SourceClient, kind: str, value: str, target: dict[str, An
     prior.sort(key=lambda item: item[0], reverse=True)
 
     prev_eff = prev_eff_doc = prev_cc = prev_cc_doc = ""
+    prev_eff_from_dates = False
     for _, r in prior:
-        e = clean_text(r.get("effective_on"))
+        e, e_from_dates = _history_effective_date(r)
         c = clean_text(r.get("comments_close_on"))
-        if not prev_eff and is_iso_date(e):
+        if not prev_eff and e:
             prev_eff, prev_eff_doc = e, clean_text(r.get("document_number"))
+            prev_eff_from_dates = e_from_dates
         if not prev_cc and is_iso_date(c):
             prev_cc, prev_cc_doc = c, clean_text(r.get("document_number"))
         if prev_eff and prev_cc:
@@ -1377,6 +1538,7 @@ def lookup_history(sc: SourceClient, kind: str, value: str, target: dict[str, An
         "truncated": count > len(results),
         "previous_document_number": prior[0][0][1],
         "previous_effective_on": prev_eff,
+        "previous_effective_from_dates": prev_eff_from_dates,
         "previous_effective_document_number": prev_eff_doc,
         "previous_comments_close_on": prev_cc,
         "previous_comments_close_document_number": prev_cc_doc,
@@ -1481,6 +1643,8 @@ def changes_core(
             continue
         types_now = doc["change_types"]
         if "correction" in types_now:
+            prio = 3
+        elif "partially_withdrawn" in types_now:
             prio = 3
         elif "delay_notice" in types_now:
             prio = 3 if any(t in STRONG_DELAY_TERMS for t in doc["delay_signal_terms"]) else 2
@@ -1702,7 +1866,14 @@ def rin_timeline_core(
         "change_event_count": len(change_docs),
         "change_type_counts": {
             ct: sum(1 for d in docs if ct in d["change_types"])
-            for ct in ("effective_date_changed", "comment_deadline_changed", "delay_notice", "withdrawn", "correction")
+            for ct in (
+                "effective_date_changed",
+                "comment_deadline_changed",
+                "delay_notice",
+                "withdrawn",
+                "partially_withdrawn",
+                "correction",
+            )
         },
         "highest_urgency_score": max((d["compliance_urgency_score"] for d in docs), default=0),
     }

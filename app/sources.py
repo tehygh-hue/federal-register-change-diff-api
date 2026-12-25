@@ -59,6 +59,8 @@ HISTORY_FIELDS: list[str] = [
     "publication_date",
     "effective_on",
     "comments_close_on",
+    "action",
+    "dates",
     "docket_ids",
     "regulation_id_numbers",
 ]
